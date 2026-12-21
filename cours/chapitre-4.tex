@@ -902,7 +902,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 \item \textbf{Diagnostics} sur les résidus standardisés $e_t = F_t^{-1/2} v_t$ :
   \begin{itemize}
   \item test de normalité : Jarque-Bera,
-  \item test d'autocorrélation : Ljung-Box $Q(m) = T(T+2)\sum_{k=1}^m \frac{\hat{\rho}(k)^2}{T-k}$,
+  \item test d'autocorrélation : Ljung-Box $Q(m) = T(T+2)\sum_{k=1}^m \frac{\hat{\rho}(k)^2}{T-k}$, de loi $\chi^2(m - p - q)$ pour un ARMA($p$,$q$) (chapitre 3),
   \item test ARCH sur $e_t^2$.
   \end{itemize}
 
