@@ -6,3 +6,4 @@ ds/auto
 
 cours/auto/*
 cours/git.hash
+__pycache__/

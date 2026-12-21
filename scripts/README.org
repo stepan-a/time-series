@@ -1,0 +1,31 @@
+* Scripts des figures et tableaux simulés
+
+Ces scripts produisent les données des figures et tableaux des transparents
+qui reposent sur des simulations. Leurs résultats sont recopiés en dur dans
+les fichiers =.tex= : les PDF se compilent sans Python. Chaque script décrit
+dans sa documentation le transparent qu'il alimente, le modèle simulé et la
+façon de reporter sa sortie dans le =.tex=. Les graines sont fixées : les
+scripts redonnent exactement les chiffres des transparents.
+
+| Script                          | Chapitre | Transparents                                                                   |
+|---------------------------------+----------+--------------------------------------------------------------------------------|
+| =chapitre-2-prevision.py=       |        2 | Exemple : prévision d'un AR(2) à racines complexes ; Marche aléatoire : illustration |
+| =chapitre-3-ljung-box.py=       |        3 | Exemple : diagnostic sur un AR(2) simulé                                       |
+| =chapitre-3-racine-unitaire.py= |        3 | Le test de Student échoue en φ = 1                                             |
+
+Les autres graphiques du cours ne reposent pas sur des simulations : les
+courbes théoriques (autocorrélations, densités spectrales, triangle de
+stabilité) sont calculées par =pgfplots= à la compilation, et les
+illustrations de prévision du chapitre 4 partent de quelques observations
+choisies à la main.
+
+** Utilisation
+
+#+begin_src sh
+python3 chapitre-2-prevision.py
+python3 chapitre-3-ljung-box.py               # tableau seul
+python3 chapitre-3-ljung-box.py --puissance   # avec les taux de rejet (environ 20 s)
+python3 chapitre-3-racine-unitaire.py
+#+end_src
+
+Dépendances : =numpy=, =scipy= et =statsmodels=.
