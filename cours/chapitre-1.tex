@@ -1306,11 +1306,11 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Le polynôme retard $\phi(L) = 1 - \lambda L$ est inversible dès lors que $|\lambda| < 1$.\newline
+\item Le polynôme retard $\Phi(L) = 1 - \lambda L$ est inversible dès lors que $|\lambda| < 1$.\newline
 
 \item Démonstration : Posons $a_i = \lambda^i$ pour $i \geq 0$. La suite $(a_i)$ est absolument sommable (série géométrique convergente car $|\lambda| < 1$).\newline
 
-\item En multipliant par $\phi(L) = 1 - \lambda L$ :
+\item En multipliant par $\Phi(L) = 1 - \lambda L$ :
   \begin{align*}
   (1 - \lambda L) \sum_{i=0}^{\infty} \lambda^i L^i &= \sum_{i=0}^{\infty} \lambda^i L^i - \sum_{i=0}^{\infty} \lambda^{i+1} L^{i+1} \\
   &= 1 + \sum_{i=1}^{\infty} \lambda^i L^i - \sum_{i=1}^{\infty} \lambda^i L^i = 1
@@ -1351,13 +1351,13 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \item Soit la fonction polynomiale :
   \[
-  \phi(z) = 1 + \phi_1 z + \phi_2 z^2 + \cdots + \phi_p z^p
+  \Phi(z) = 1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p
   \]
-  dont les racines $z_j = \frac{1}{\lambda_j}$ sont plus grandes que 1 en module.\newline
+  dont les racines $z_1, \ldots, z_p$ sont plus grandes que 1 en module.\newline
 
-\item Il existe une série $\psi(z) = \sum_{i=0}^{\infty} \psi_i z^i$ telle que $\phi(z) \cdot \psi(z) = 1$.\newline
+\item Il existe une série $\psi(z) = \sum_{i=0}^{\infty} \psi_i z^i$ telle que $\Phi(z) \cdot \psi(z) = 1$.\newline
 
-\item Le polynôme retard $\phi(L) = 1 + \phi_1 L + \phi_2 L^2 + \cdots + \phi_p L^p$ est inversible et admet pour inverse $\psi(L)$.
+\item Le polynôme retard $\Phi(L) = 1 - \phi_1 L - \phi_2 L^2 - \cdots - \phi_p L^p$ est inversible et admet pour inverse $\psi(L)$.
 
 \end{itemize}
 
@@ -1367,18 +1367,18 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item On cherche $\psi(z) = \sum_{i=0}^{\infty} \psi_i z^i$ tel que $\phi(z) \cdot \psi(z) = 1$.\newline
+\item On cherche $\psi(z) = \sum_{i=0}^{\infty} \psi_i z^i$ tel que $\Phi(z) \cdot \psi(z) = 1$.\newline
 
 \item Développons le produit :
   \[
-  (1 + \phi_1 z + \phi_2 z^2 + \cdots + \phi_p z^p)(\psi_0 + \psi_1 z + \psi_2 z^2 + \cdots) = 1
+  (1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p)(\psi_0 + \psi_1 z + \psi_2 z^2 + \cdots) = 1
   \]\newline
 
 \item En regroupant par puissances de $z$ :
   \begin{align*}
   z^0 &: \quad \psi_0 = 1 \\
-  z^1 &: \quad \psi_1 + \phi_1 \psi_0 = 0 \quad \Rightarrow \quad \psi_1 = -\phi_1 \\
-  z^2 &: \quad \psi_2 + \phi_1 \psi_1 + \phi_2 \psi_0 = 0 \quad \Rightarrow \quad \psi_2 = -\phi_1 \psi_1 - \phi_2
+  z^1 &: \quad \psi_1 - \phi_1 \psi_0 = 0 \quad \Rightarrow \quad \psi_1 = \phi_1 \\
+  z^2 &: \quad \psi_2 - \phi_1 \psi_1 - \phi_2 \psi_0 = 0 \quad \Rightarrow \quad \psi_2 = \phi_1 \psi_1 + \phi_2
   \end{align*}
 
 \end{itemize}
@@ -1391,15 +1391,15 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \item \textbf{Formule de récurrence générale :} Pour $k \geq 1$ :
   \[
-  \boxed{\psi_k = -\sum_{j=1}^{\min(k,p)} \phi_j \psi_{k-j}}
+  \boxed{\psi_k = \sum_{j=1}^{\min(k,p)} \phi_j \psi_{k-j}}
   \]
   avec la convention $\psi_0 = 1$ et $\phi_j = 0$ pour $j > p$.\newline
 
-\item \textbf{Exemple :} Pour $\phi(L) = 1 - 0.8L$ (AR(1) avec $\phi_1 = -0.8$) :
+\item \textbf{Exemple :} Pour $\Phi(L) = 1 - 0.8L$ (AR(1) avec $\phi_1 = 0.8$) :
   \begin{align*}
   \psi_0 &= 1 \\
-  \psi_1 &= -(-0.8) \cdot 1 = 0.8 \\
-  \psi_2 &= -(-0.8) \cdot 0.8 = 0.64 = 0.8^2 \\
+  \psi_1 &= 0.8 \cdot 1 = 0.8 \\
+  \psi_2 &= 0.8 \cdot 0.8 = 0.64 = 0.8^2 \\
   \psi_k &= 0.8^k
   \end{align*}\newline
 
@@ -1413,11 +1413,11 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Que se passe-t-il si le polynôme $\phi(z)$ admet une ou plusieurs racines de module 1 (racines unitaires) ?\newline
+\item Que se passe-t-il si le polynôme $\Phi(z)$ admet une ou plusieurs racines de module 1 (racines unitaires) ?\newline
 
-\item Si $\phi(z)$ admet une racine $z_0$ avec $|z_0| = 1$, alors le polynôme retard $\phi(L)$ n'est \textbf{pas inversible} au sens usuel : il n'existe pas de série $\psi(L) = \sum_{i=0}^{\infty} \psi_i L^i$ avec $(\psi_i)$ absolument sommable telle que $\phi(L) \psi(L) = 1$.\newline
+\item Si $\Phi(z)$ admet une racine $z_0$ avec $|z_0| = 1$, alors le polynôme retard $\Phi(L)$ n'est \textbf{pas inversible} au sens usuel : il n'existe pas de série $\psi(L) = \sum_{i=0}^{\infty} \psi_i L^i$ avec $(\psi_i)$ absolument sommable telle que $\Phi(L) \psi(L) = 1$.\newline
 
-\item \textbf{Exemple :} Le polynôme $\phi(L) = 1 - L$ a pour racine $z = 1$ (racine unitaire).\newline
+\item \textbf{Exemple :} Le polynôme $\Phi(L) = 1 - L$ a pour racine $z = 1$ (racine unitaire).\newline
 
 \item L'inverse formel serait $\sum_{i=0}^{\infty} L^i$, mais la suite $(1, 1, 1, \ldots)$ n'est pas absolument sommable.
 
@@ -1429,22 +1429,22 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Supposons que $\phi(z)$ admette $k$ racines unitaires. On peut factoriser :
+\item Supposons que $\Phi(z)$ admette $k$ racines unitaires. On peut factoriser :
   \[
-  \phi(z) = (1-z)^k \tilde{\phi}(z)
+  \Phi(z) = (1-z)^k \tilde{\Phi}(z)
   \]
-  où $\tilde{\phi}(z)$ est un polynôme dont toutes les racines sont de module $> 1$.\newline
+  où $\tilde{\Phi}(z)$ est un polynôme dont toutes les racines sont de module $> 1$.\newline
 
 \item En termes d'opérateur retard :
   \[
-  \phi(L) = (1-L)^k \tilde{\phi}(L)
+  \Phi(L) = (1-L)^k \tilde{\Phi}(L)
   \]\newline
 
 \item Remarques :
   \begin{itemize}
     \item $(1-L)$ est l'\textbf{opérateur de différenciation} : $(1-L)X_t = X_t - X_{t-1} = \Delta X_t$\newline
     \item $(1-L)^k$ correspond à la différenciation d'ordre $k$ : $\Delta^k X_t$\newline
-    \item $\tilde{\phi}(L)$ est inversible car ses racines sont de module $> 1$
+    \item $\tilde{\Phi}(L)$ est inversible car ses racines sont de module $> 1$
   \end{itemize}
 
 \end{itemize}
@@ -1455,19 +1455,19 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Bien que $\phi(L)$ ne soit pas globalement inversible, on peut écrire :
+\item Bien que $\Phi(L)$ ne soit pas globalement inversible, on peut écrire :
   \[
-  \phi(L) = (1-L)^k \tilde{\phi}(L)
+  \Phi(L) = (1-L)^k \tilde{\Phi}(L)
   \]
-  et inverser la partie $\tilde{\phi}(L)$ :
+  et inverser la partie $\tilde{\Phi}(L)$ :
   \[
-  \tilde{\phi}(L)^{-1} = \tilde{\psi}(L) = \sum_{i=0}^{\infty} \tilde{\psi}_i L^i
+  \tilde{\Phi}(L)^{-1} = \tilde{\psi}(L) = \sum_{i=0}^{\infty} \tilde{\psi}_i L^i
   \]
   avec $(\tilde{\psi}_i)$ absolument sommable.\newline
 
-\item Si $\phi(L) Y_t = X_t$, alors :
+\item Si $\Phi(L) Y_t = X_t$, alors :
   \[
-  (1-L)^k \tilde{\phi}(L) Y_t = X_t \quad \Rightarrow \quad (1-L)^k Y_t = \tilde{\psi}(L) X_t
+  (1-L)^k \tilde{\Phi}(L) Y_t = X_t \quad \Rightarrow \quad (1-L)^k Y_t = \tilde{\psi}(L) X_t
   \]\newline
 
 \item On peut exprimer $\Delta^k Y_t$ en fonction de $X_t$, mais pas $Y_t$ directement.
@@ -1501,14 +1501,14 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Si $\phi(L)$ a $k$ racines unitaires, on ne peut pas inverser $\phi(L)$ directement, mais on peut :\newline
+\item Si $\Phi(L)$ a $k$ racines unitaires, on ne peut pas inverser $\Phi(L)$ directement, mais on peut :\newline
 
 \item \textbf{1. Différencier} le processus $k$ fois pour éliminer les racines unitaires :
   \[
-  \phi(L) Y_t = X_t \quad \Rightarrow \quad \tilde{\phi}(L) \Delta^k Y_t = X_t
+  \Phi(L) Y_t = X_t \quad \Rightarrow \quad \tilde{\Phi}(L) \Delta^k Y_t = X_t
   \]\newline
 
-\item \textbf{2. Inverser} $\tilde{\phi}(L)$ (qui n'a plus de racines unitaires) :
+\item \textbf{2. Inverser} $\tilde{\Phi}(L)$ (qui n'a plus de racines unitaires) :
   \[
   \Delta^k Y_t = \tilde{\psi}(L) X_t = \sum_{i=0}^{\infty} \tilde{\psi}_i X_{t-i}
   \]\newline
@@ -1551,7 +1551,7 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 \item Points clés :
   \begin{itemize}
     \item Un polynôme avec $k$ racines unitaires ne peut pas être inversé en une série absolument sommable\newline
-    \item On factorise : $\phi(L) = (1-L)^k \tilde{\phi}(L)$ où $\tilde{\phi}(L)$ est inversible\newline
+    \item On factorise : $\Phi(L) = (1-L)^k \tilde{\Phi}(L)$ où $\tilde{\Phi}(L)$ est inversible\newline
     \item Le processus différencié $\Delta^k Y_t$ admet une représentation stationnaire\newline
     \item Les $k$ conditions initiales déterminent le niveau mais pas la dynamique
   \end{itemize}
