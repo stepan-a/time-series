@@ -1322,6 +1322,72 @@
 \end{frame}
 
 %==============================================================================
+\section{Racine unitaire : un avertissement}
+%==============================================================================
+
+\begin{frame}{Faut-il différencier la série ?}
+
+\begin{itemize}
+
+\item La première étape de la démarche de Box-Jenkins (section suivante) demande de décider si la série est stationnaire ou intégrée d'ordre 1 (chapitre 1). Les deux erreurs ont un coût.
+
+\item \textbf{Différencier une série stationnaire :} le filtre $\Delta = 1 - L$ introduit une racine unitaire dans la partie MA. Le modèle de $\Delta Y_t$ n'est plus inversible (chapitre 2) et la vraisemblance conditionnelle n'est plus utilisable.
+
+\item \textbf{Ne pas différencier une série $I(1)$ :} la normalité asymptotique de l'EMV et les tests de ce chapitre supposent la stationnarité. En $\phi = 1$, on est à la frontière de la région de stationnarité et ces résultats ne s'appliquent plus.
+
+\item \textbf{Réflexe naturel :} dans $Y_t = c + \phi Y_{t-1} + \varepsilon_t$, tester $H_0 : \phi = 1$ contre $H_1 : \phi < 1$ en comparant $t = (\hat{\phi} - 1)/\hat{\sigma}_{\hat{\phi}}$ aux quantiles de la loi $N(0,1)$. Ce test est faux.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Le test de Student échoue en $\phi = 1$}
+
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\small
+\begin{itemize}
+
+\item Si $|\phi| < 1$, $\sqrt{T}(\hat{\phi} - \phi) \xrightarrow{d} N(0, 1 - \phi^2)$ : en $\phi = 1$, la variance limite est nulle.
+
+\item Sous $\phi = 1$, $\hat{\phi}$ converge à la vitesse $T$ et non $\sqrt{T}$, et $t$ ne suit pas une loi $N(0,1)$ : sa loi est décalée vers la gauche.
+
+\item Avec la valeur critique $-1{,}645$, on rejette à tort $H_0$ dans 45\,\% des cas au lieu de 5\,\%.
+
+\item Des tests reposent sur des lois tabulées : \textbf{Dickey-Fuller} et \textbf{Schmidt-Phillips} ($H_0$ : racine unitaire), \textbf{KPSS} ($H_0$ : stationnarité). Leur dérivation relève de l'asymptotique des processus non stationnaires.
+
+\end{itemize}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{tikzpicture}
+\begin{axis}[
+    width=6.6cm, height=5cm,
+    xmin=-4.5, xmax=3, ymin=0, ymax=0.55,
+    xtick={-4,-3,-2,-1,0,1,2,3},
+    ytick={0,0.2,0.4},
+    xlabel={$t$},
+    legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    title style={font=\scriptsize},
+    title={Densité de $t$ sous $\phi = 1$ ($T = 100$)},
+]
+\addplot[darkblue, very thick, smooth] coordinates {(-4.5,0.0010) (-4.4,0.0015) (-4.3,0.0024) (-4.2,0.0036) (-4.1,0.0052) (-4.0,0.0068) (-3.9,0.0088) (-3.8,0.0121) (-3.7,0.0170) (-3.6,0.0228) (-3.5,0.0295) (-3.4,0.0382) (-3.3,0.0499) (-3.2,0.0646) (-3.1,0.0817) (-3.0,0.0993) (-2.9,0.1177) (-2.8,0.1413) (-2.7,0.1708) (-2.6,0.2037) (-2.5,0.2407) (-2.4,0.2807) (-2.3,0.3185) (-2.2,0.3539) (-2.1,0.3923) (-2.0,0.4290) (-1.9,0.4552) (-1.8,0.4755) (-1.7,0.4952) (-1.6,0.5066) (-1.5,0.5020) (-1.4,0.4849) (-1.3,0.4610) (-1.2,0.4327) (-1.1,0.3981) (-1.0,0.3557) (-0.9,0.3119) (-0.8,0.2745) (-0.7,0.2443) (-0.6,0.2182) (-0.5,0.1941) (-0.4,0.1709) (-0.3,0.1500) (-0.2,0.1327) (-0.1,0.1158) (0.0,0.0971) (0.1,0.0798) (0.2,0.0668) (0.3,0.0565) (0.4,0.0477) (0.5,0.0400) (0.6,0.0324) (0.7,0.0250) (0.8,0.0191) (0.9,0.0149) (1.0,0.0114) (1.1,0.0089) (1.2,0.0069) (1.3,0.0052) (1.4,0.0040) (1.5,0.0032) (1.6,0.0023) (1.7,0.0013) (1.8,0.0007) (1.9,0.0004) (2.0,0.0002)};
+\addlegendentry{simulée}
+\addplot[darkred, thick, dashed, domain=-4.5:3, samples=100] {exp(-x^2/2)/sqrt(2*pi)};
+\addlegendentry{$N(0,1)$}
+\draw[darkblue, thick] (axis cs:-2.89,0) -- (axis cs:-2.89,0.25);
+\draw[darkred, thick] (axis cs:-1.645,0) -- (axis cs:-1.645,0.25);
+\end{axis}
+\end{tikzpicture}
+
+{\scriptsize Traits verticaux : quantiles à 5\,\%, {\color{darkblue}$-2{,}89$} (simulé) et {\color{darkred}$-1{,}645$} ($N(0,1)$). AR(1) avec constante, 20\,000 simulations.}
+\end{column}
+\end{columns}
+
+\end{frame}
+
+%==============================================================================
 \section{Identification et sélection de modèles}
 %==============================================================================
 
@@ -1329,9 +1395,9 @@
 
 \begin{itemize}
 
-\item Box et Jenkins (1976) proposent une procédure en quatre étapes :\newline
+\item Box et Jenkins (1976) proposent une procédure en quatre étapes :
 
-\item \textbf{(1) Transformation :} Transformer les données pour obtenir une série approximativement stationnaire (différenciation, logarithme).\newline
+\item \textbf{(1) Transformation :} Transformer les données pour obtenir une série approximativement stationnaire (différenciation, logarithme ; voir la section précédente sur la racine unitaire).\newline
 
 \item \textbf{(2) Identification :} Choisir les ordres $p$ et $q$ à l'aide des autocorrélations et autocorrélations partielles empiriques.\newline
 
@@ -1533,6 +1599,8 @@ ARMA(1,1) & $\hat{\phi} = 0{,}85$, $\hat{\theta} = -0{,}36$ & 9,25 & 8 & 0,32 & 
 \item Les tests de \textbf{Wald}, du \textbf{rapport de vraisemblance} et du \textbf{multiplicateur de Lagrange} permettent de tester des hypothèses sur les paramètres.
 
 \item Les critères \textbf{AIC} et \textbf{BIC} complètent l'identification par les autocorrélations pour la sélection de modèles.
+
+\item En $\phi = 1$, le test de Student n'a plus sa loi usuelle : décider s'il faut différencier demande des tests de \textbf{racine unitaire} spécifiques.
 
 \item Le test de \textbf{Ljung-Box} sur les résidus, à $m - p - q$ degrés de liberté, vérifie que le modèle retenu a capté la dynamique.
 
