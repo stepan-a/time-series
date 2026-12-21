@@ -587,10 +587,10 @@
 
 \item Définissons un nouveau processus stochastique $(Y_t, t \in \Z)$ :
   \[
-  Y_t = \lambda X_t + \rho X_{t-1}
+  Y_t = X_t + \theta X_{t-1}
   \]\newline
 
-\item En termes du théorème précédent : $a_0 = \lambda$, $a_1 = \rho$, $a_i = 0$ pour $i \notin \{0, 1\}$.\newline
+\item En termes du théorème précédent : $a_0 = 1$, $a_1 = \theta$, $a_i = 0$ pour $i \notin \{0, 1\}$.\newline
 
 \item On montre facilement qu'il s'agit d'un processus stochastique stationnaire au second ordre.
 
@@ -604,9 +604,9 @@
 
 \item L'espérance est nulle pour tout $t$ :
   \begin{align*}
-  \E[Y_t] &= \E[\lambda X_t + \rho X_{t-1}] \\
-  &= \lambda \E[X_t] + \rho \E[X_{t-1}] \\
-  &= \lambda \cdot 0 + \rho \cdot 0 \\
+  \E[Y_t] &= \E[X_t + \theta X_{t-1}] \\
+  &= \E[X_t] + \theta \E[X_{t-1}] \\
+  &= 0 + \theta \cdot 0 \\
   &= 0
   \end{align*}
 
@@ -620,11 +620,11 @@
 
 \item La variance est finie et constante :
   \begin{align*}
-  \Var[Y_t] &= \Var[\lambda X_t + \rho X_{t-1}] \\
-  &= \E\left[(\lambda X_t + \rho X_{t-1})^2\right] \quad \text{(car } \E[Y_t] = 0\text{)} \\
-  &= \E\left[\lambda^2 X_t^2 + 2\lambda\rho X_t X_{t-1} + \rho^2 X_{t-1}^2\right] \\
-  &= \lambda^2 \E[X_t^2] + 2\lambda\rho \underbrace{\E[X_t X_{t-1}]}_{= 0 \text{ (indép.)}} + \rho^2 \E[X_{t-1}^2] \\
-  &= (\lambda^2 + \rho^2) \sigma^2
+  \Var[Y_t] &= \Var[X_t + \theta X_{t-1}] \\
+  &= \E\left[(X_t + \theta X_{t-1})^2\right] \quad \text{(car } \E[Y_t] = 0\text{)} \\
+  &= \E\left[X_t^2 + 2\theta X_t X_{t-1} + \theta^2 X_{t-1}^2\right] \\
+  &= \E[X_t^2] + 2\theta \underbrace{\E[X_t X_{t-1}]}_{= 0 \text{ (indép.)}} + \theta^2 \E[X_{t-1}^2] \\
+  &= (1 + \theta^2) \sigma^2
   \end{align*}
 
 \end{itemize}
@@ -637,16 +637,16 @@
 
 \item Calculons la fonction d'autocovariance $\gamma(h) = \Cov(Y_t, Y_{t-h})$ :
   \begin{align*}
-  \gamma(h) &= \Cov(\lambda X_t + \rho X_{t-1}, \lambda X_{t-h} + \rho X_{t-h-1}) \\
-  &= \lambda^2 \Cov(X_t, X_{t-h}) + \lambda\rho \Cov(X_t, X_{t-h-1}) \\
-  &\quad + \rho\lambda \Cov(X_{t-1}, X_{t-h}) + \rho^2 \Cov(X_{t-1}, X_{t-h-1})
+  \gamma(h) &= \Cov(X_t + \theta X_{t-1}, X_{t-h} + \theta X_{t-h-1}) \\
+  &= \Cov(X_t, X_{t-h}) + \theta \Cov(X_t, X_{t-h-1}) \\
+  &\quad + \theta \Cov(X_{t-1}, X_{t-h}) + \theta^2 \Cov(X_{t-1}, X_{t-h-1})
   \end{align*}\newline
 
 \item Au total :
   \[
   \gamma(h) = \begin{cases}
-  (\lambda^2 + \rho^2)\sigma^2 & \text{si } h = 0 \\
-  \lambda\rho\sigma^2 & \text{si } h = \pm 1 \\
+  (1 + \theta^2)\sigma^2 & \text{si } h = 0 \\
+  \theta\sigma^2 & \text{si } h = \pm 1 \\
   0 & \text{sinon}
   \end{cases}
   \]
@@ -661,7 +661,7 @@
 
 \item Contrairement au processus d'origine $(X_t, t \in \Z)$ (bruit blanc), le processus $(Y_t, t \in \Z)$ admet de la \textbf{dépendance} (relativement limitée).\newline
 
-\item La covariance entre $Y_t$ et $Y_{t-1}$ est non nulle : $\gamma(1) = \lambda\rho\sigma^2$.\newline
+\item La covariance entre $Y_t$ et $Y_{t-1}$ est non nulle : $\gamma(1) = \theta\sigma^2$.\newline
 
 \item Mais cette dépendance est de \textbf{courte mémoire} : $\gamma(h) = 0$ pour $|h| > 1$.\newline
 

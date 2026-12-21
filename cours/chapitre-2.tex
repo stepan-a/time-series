@@ -97,7 +97,7 @@
 
 \item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$ et d'espérance nulle. On définit le processus MA(1) $(Y_t, t \in \Z)$ par :
 \[
-Y_t = \varepsilon_t - \theta \varepsilon_{t-1}
+Y_t = \varepsilon_t + \theta \varepsilon_{t-1}
 \]
 où $\theta$ est une constante réelle.\newline
 
@@ -114,9 +114,9 @@ où $\theta$ est une constante réelle.\newline
 
 \item \textbf{Calcul de l'espérance :}
 \begin{align*}
-\E[Y_t] &= \E[\varepsilon_t - \theta \varepsilon_{t-1}] \\
-&= \E[\varepsilon_t] - \theta \E[\varepsilon_{t-1}] \quad \text{(linéarité de l'espérance)} \\
-&= 0 - \theta \cdot 0 \\
+\E[Y_t] &= \E[\varepsilon_t + \theta \varepsilon_{t-1}] \\
+&= \E[\varepsilon_t] + \theta \E[\varepsilon_{t-1}] \quad \text{(linéarité de l'espérance)} \\
+&= 0 + \theta \cdot 0 \\
 &= 0
 \end{align*}
 
@@ -132,9 +132,9 @@ où $\theta$ est une constante réelle.\newline
 \item \textbf{Calcul de la variance :}
 \begin{align*}
 \Var[Y_t] &= \E[Y_t^2] \quad \text{(car } \E[Y_t] = 0\text{)} \\
-&= \E[(\varepsilon_t - \theta \varepsilon_{t-1})^2] \\
-&= \E[\varepsilon_t^2 - 2\theta \varepsilon_t \varepsilon_{t-1} + \theta^2 \varepsilon_{t-1}^2] \\
-&= \E[\varepsilon_t^2] - 2\theta \underbrace{\E[\varepsilon_t \varepsilon_{t-1}]}_{= 0 \text{ (bruit blanc)}} + \theta^2 \E[\varepsilon_{t-1}^2] \\
+&= \E[(\varepsilon_t + \theta \varepsilon_{t-1})^2] \\
+&= \E[\varepsilon_t^2 + 2\theta \varepsilon_t \varepsilon_{t-1} + \theta^2 \varepsilon_{t-1}^2] \\
+&= \E[\varepsilon_t^2] + 2\theta \underbrace{\E[\varepsilon_t \varepsilon_{t-1}]}_{= 0 \text{ (bruit blanc)}} + \theta^2 \E[\varepsilon_{t-1}^2] \\
 &= \sigma^2 + \theta^2 \sigma^2 \\
 &= (1 + \theta^2) \sigma^2
 \end{align*}
@@ -151,15 +151,15 @@ où $\theta$ est une constante réelle.\newline
 \item \textbf{Calcul de $\gamma(1)$ :}
 \begin{align*}
 \gamma(1) &= \E[Y_t Y_{t-1}] \\
-&= \E[(\varepsilon_t - \theta \varepsilon_{t-1})(\varepsilon_{t-1} - \theta \varepsilon_{t-2})] \\
-&= \E[\varepsilon_t \varepsilon_{t-1}] - \theta \E[\varepsilon_t \varepsilon_{t-2}] - \theta \E[\varepsilon_{t-1}^2] + \theta^2 \E[\varepsilon_{t-1} \varepsilon_{t-2}]
+&= \E[(\varepsilon_t + \theta \varepsilon_{t-1})(\varepsilon_{t-1} + \theta \varepsilon_{t-2})] \\
+&= \E[\varepsilon_t \varepsilon_{t-1}] + \theta \E[\varepsilon_t \varepsilon_{t-2}] + \theta \E[\varepsilon_{t-1}^2] + \theta^2 \E[\varepsilon_{t-1} \varepsilon_{t-2}]
 \end{align*}
 
 \item Les termes $\E[\varepsilon_t \varepsilon_{t-1}]$, $\E[\varepsilon_t \varepsilon_{t-2}]$ et $\E[\varepsilon_{t-1} \varepsilon_{t-2}]$ sont nuls (bruit blanc).\newline
 
 \item Donc :
 \[
-\gamma(1) = -\theta \E[\varepsilon_{t-1}^2] = -\theta \sigma^2
+\gamma(1) = \theta \E[\varepsilon_{t-1}^2] = \theta \sigma^2
 \]
 
 \end{itemize}
@@ -172,13 +172,13 @@ où $\theta$ est une constante réelle.\newline
 \item \textbf{Calcul de $\gamma(h)$ pour $|h| \geq 2$ :}
 Pour $|h| \geq 2$, les produits $Y_t$ et $Y_{t-h}$ n'ont aucune innovation $\varepsilon$ en commun :
 \[
-\gamma(h) = \E[(\varepsilon_t - \theta \varepsilon_{t-1})(\varepsilon_{t-h} - \theta \varepsilon_{t-h-1})] = 0
+\gamma(h) = \E[(\varepsilon_t + \theta \varepsilon_{t-1})(\varepsilon_{t-h} + \theta \varepsilon_{t-h-1})] = 0
 \]
 
 \item \textbf{Résumé :} \[
 \gamma(h) = \begin{cases}
 (1 + \theta^2) \sigma^2 & \text{si } h = 0 \\
--\theta \sigma^2 & \text{si } |h| = 1 \\
+\theta \sigma^2 & \text{si } |h| = 1 \\
 0 & \text{si } |h| \geq 2
 \end{cases}
 \]
@@ -196,14 +196,14 @@ Pour $|h| \geq 2$, les produits $Y_t$ et $Y_{t-h}$ n'ont aucune innovation $\var
 \[
 \rho(h) = \frac{\gamma(h)}{\gamma(0)} = \begin{cases}
 1 & \text{si } h = 0 \\[0.2cm]
-\dfrac{-\theta}{1 + \theta^2} & \text{si } |h| = 1 \\[0.3cm]
+\dfrac{\theta}{1 + \theta^2} & \text{si } |h| = 1 \\[0.3cm]
 0 & \text{si } |h| \geq 2
 \end{cases}
 \]
 
 \item \textbf{Propriété importante :} On peut vérifier que $|\rho(1)| \leq \frac{1}{2}$ pour tout $\theta \in \R$.
 
-En effet, en étudiant la fonction $f(\theta) = \frac{-\theta}{1+\theta^2}$, on montre que son maximum est $\frac{1}{2}$ (atteint en $\theta = -1$) et son minimum est $-\frac{1}{2}$ (atteint en $\theta = 1$).
+En effet, en étudiant la fonction $f(\theta) = \frac{\theta}{1+\theta^2}$, on montre que son maximum est $\frac{1}{2}$ (atteint en $\theta = 1$) et son minimum est $-\frac{1}{2}$ (atteint en $\theta = -1$).
 
 \end{itemize}
 \end{frame}
@@ -211,18 +211,18 @@ En effet, en étudiant la fonction $f(\theta) = \frac{-\theta}{1+\theta^2}$, on 
 \begin{frame}{Démonstration : $|\rho(1)| \leq \frac{1}{2}$}
 \begin{columns}[T]
 \begin{column}{0.55\textwidth}
-Soit $f(\theta) = \dfrac{-\theta}{1+\theta^2}$. Calculons les extrema.
+Soit $f(\theta) = \dfrac{\theta}{1+\theta^2}$. Calculons les extrema.
 
 
 
-$f'(\theta) = \dfrac{-(1+\theta^2) + \theta \cdot 2\theta}{(1+\theta^2)^2} = \dfrac{\theta^2 - 1}{(1+\theta^2)^2}$
+$f'(\theta) = \dfrac{(1+\theta^2) - \theta \cdot 2\theta}{(1+\theta^2)^2} = \dfrac{1 - \theta^2}{(1+\theta^2)^2}$
 
 
 
 \begin{itemize}
 \item $f'(\theta) = 0 \Leftrightarrow \theta = \pm 1$
-\item $f(-1) = \dfrac{1}{2}$ \quad (maximum)
-\item $f(1) = -\dfrac{1}{2}$ \quad (minimum)
+\item $f(1) = \dfrac{1}{2}$ \quad (maximum)
+\item $f(-1) = -\dfrac{1}{2}$ \quad (minimum)
 \item $\lim_{\theta \to \pm\infty} f(\theta) = 0$
 \end{itemize}
 
@@ -249,12 +249,12 @@ Donc $\boxed{-\frac{1}{2} \leq \rho(1) \leq \frac{1}{2}}$ pour tout $\theta \in 
     legend pos=south east,
     legend style={font=\small},
 ]
-\addplot[blue, very thick] {-x/(1+x^2)};
+\addplot[blue, very thick] {x/(1+x^2)};
 \addplot[red, dashed, thick] coordinates {(-4,0.5) (4,0.5)};
 \addplot[red, dashed, thick] coordinates {(-4,-0.5) (4,-0.5)};
-\addplot[only marks, mark=*, mark size=2pt, fill=darkblue] coordinates {(-1,0.5) (1,-0.5)};
-\node at (axis cs:-1.5,0.6) {\small $\theta=-1$};
-\node at (axis cs:1.5,-0.6) {\small $\theta=1$};
+\addplot[only marks, mark=*, mark size=2pt, fill=darkblue] coordinates {(1,0.5) (-1,-0.5)};
+\node at (axis cs:1.5,0.6) {\small $\theta=1$};
+\node at (axis cs:-1.5,-0.6) {\small $\theta=-1$};
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -268,7 +268,7 @@ Donc $\boxed{-\frac{1}{2} \leq \rho(1) \leq \frac{1}{2}}$ pour tout $\theta \in 
 
 \item \textbf{Définition :} On peut ajouter une constante dans la définition :
 \[
-Y_t = \mu + \varepsilon_t - \theta \varepsilon_{t-1}
+Y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1}
 \]
 
 \item Cela n'affecte que l'espérance, pas les moments d'ordre 2 puisque nous ne faisons que rajouter une constante (déterministe):\newline
@@ -288,9 +288,9 @@ Y_t = \mu + \varepsilon_t - \theta \varepsilon_{t-1}
 
 \begin{itemize}
 
-\item \textbf{Observation :} Si $\theta = a$, alors $\rho(1) = \dfrac{-a}{1+a^2}$.
+\item \textbf{Observation :} Si $\theta = a$, alors $\rho(1) = \dfrac{a}{1+a^2}$.
 
-Si $\theta = \dfrac{1}{a}$, alors $\rho(1) = \dfrac{-1/a}{1+1/a^2} = \dfrac{-1/a}{(a^2+1)/a^2} = \dfrac{-a}{1+a^2}$.\newline
+Si $\theta = \dfrac{1}{a}$, alors $\rho(1) = \dfrac{1/a}{1+1/a^2} = \dfrac{1/a}{(a^2+1)/a^2} = \dfrac{a}{1+a^2}$.\newline
 
 \item Autrement dit, pour $\theta = a$ et $\theta = 1/a$, le processus a les \textbf{mêmes propriétés} en termes de dépendance !\newline
 
@@ -329,8 +329,8 @@ f(\omega) = \frac{1}{2\pi} \sum_{h=-\infty}^{+\infty} \gamma(h) e^{-i\omega h}
 \item Puisque $\gamma(h) = 0$ pour $|h| \geq 2$, on a :
 \begin{align*}
 f(\omega) &= \frac{1}{2\pi} \left[ \gamma(-1) e^{i\omega} + \gamma(0) + \gamma(1) e^{-i\omega} \right] \\
-&= \frac{\sigma^2}{2\pi} \left[ -\theta e^{i\omega} + (1+\theta^2) - \theta e^{-i\omega} \right] \\
-&= \frac{\sigma^2}{2\pi} \left[ 1 + \theta^2 - 2\theta \cos(\omega) \right]
+&= \frac{\sigma^2}{2\pi} \left[ \theta e^{i\omega} + (1+\theta^2) + \theta e^{-i\omega} \right] \\
+&= \frac{\sigma^2}{2\pi} \left[ 1 + \theta^2 + 2\theta \cos(\omega) \right]
 \end{align*}
 
 \end{itemize}
@@ -354,10 +354,10 @@ f(\omega) &= \frac{1}{2\pi} \left[ \gamma(-1) e^{i\omega} + \gamma(0) + \gamma(1
     domain=0:3.14159,
     legend style={at={(0.5,-0.15)}, anchor=north, legend columns=5, font=\small},
 ]
-\addplot[blue, very thick] {1 + 0.81 - 2*0.9*cos(deg(x))};
-\addplot[red, very thick] {1 + 0.25 - 2*0.5*cos(deg(x))};
-\addplot[green!60!black, very thick] {1 + 0.25 - 2*(-0.5)*cos(deg(x))};
-\addplot[orange, very thick] {1 + 0.81 - 2*(-0.9)*cos(deg(x))};
+\addplot[blue, very thick] {1 + 0.81 + 2*0.9*cos(deg(x))};
+\addplot[red, very thick] {1 + 0.25 + 2*0.5*cos(deg(x))};
+\addplot[green!60!black, very thick] {1 + 0.25 + 2*(-0.5)*cos(deg(x))};
+\addplot[orange, very thick] {1 + 0.81 + 2*(-0.9)*cos(deg(x))};
 \addplot[black, dashed] {1};
 \legend{$\theta = 0.9$, $\theta = 0.5$, $\theta = -0.5$, $\theta = -0.9$, $\theta = 0$}
 \end{axis}
@@ -367,8 +367,8 @@ f(\omega) &= \frac{1}{2\pi} \left[ \gamma(-1) e^{i\omega} + \gamma(0) + \gamma(1
 
 
 \small
-$\theta > 0$ : énergie concentrée aux \textbf{hautes fréquences} ($\omega \approx \pi$). \quad
-$\theta < 0$ : énergie concentrée aux \textbf{basses fréquences} ($\omega \approx 0$).
+$\theta > 0$ : énergie concentrée aux \textbf{basses fréquences} ($\omega \approx 0$). \quad
+$\theta < 0$ : énergie concentrée aux \textbf{hautes fréquences} ($\omega \approx \pi$).
 \end{frame}
 
 \begin{frame}{Le modèle MA(2)}
@@ -377,7 +377,7 @@ $\theta < 0$ : énergie concentrée aux \textbf{basses fréquences} ($\omega \ap
 
 \item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA(2) $(Y_t, t \in \Z)$ par :
 \[
-Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}
+Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2}
 \]
 
 \item On enrichit la structure d'autocorrélation en rajoutant des retards sur les innovations $\varepsilon$.\newline
@@ -393,13 +393,13 @@ Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}
 
 \item \textbf{Espérance :}
 \[
-\E[Y_t] = \E[\varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}] = 0
+\E[Y_t] = \E[\varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2}] = 0
 \]
 
 \item \textbf{Variance :}
 \begin{align*}
-\Var[Y_t] &= \E[(\varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2})^2] \\
-&= \E[\varepsilon_t^2 + \theta_1^2 \varepsilon_{t-1}^2 + \theta_2^2 \varepsilon_{t-2}^2 - 2\theta_1 \varepsilon_t \varepsilon_{t-1} - 2\theta_2 \varepsilon_t \varepsilon_{t-2} + 2\theta_1 \theta_2 \varepsilon_{t-1} \varepsilon_{t-2}]
+\Var[Y_t] &= \E[(\varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2})^2] \\
+&= \E[\varepsilon_t^2 + \theta_1^2 \varepsilon_{t-1}^2 + \theta_2^2 \varepsilon_{t-2}^2 + 2\theta_1 \varepsilon_t \varepsilon_{t-1} + 2\theta_2 \varepsilon_t \varepsilon_{t-2} + 2\theta_1 \theta_2 \varepsilon_{t-1} \varepsilon_{t-2}]
 \end{align*}
 
 \item Les termes croisés sont nuls (bruit blanc), donc :
@@ -417,18 +417,18 @@ Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}
 \item \textbf{Calcul de $\gamma(1)$ :}
 \begin{align*}
 \gamma(1) &= \E[Y_t Y_{t-1}] \\
-&= \E[(\varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2})(\varepsilon_{t-1} - \theta_1 \varepsilon_{t-2} - \theta_2 \varepsilon_{t-3})]
+&= \E[(\varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2})(\varepsilon_{t-1} + \theta_1 \varepsilon_{t-2} + \theta_2 \varepsilon_{t-3})]
 \end{align*}
 
 \item Seuls les produits d'innovations de même date sont non nuls :\newline
 
-\item $-\theta_1 \varepsilon_{t-1} \cdot \varepsilon_{t-1} = -\theta_1 \varepsilon_{t-1}^2$\newline
+\item $\theta_1 \varepsilon_{t-1} \cdot \varepsilon_{t-1} = \theta_1 \varepsilon_{t-1}^2$\newline
 
-\item $-\theta_2 \varepsilon_{t-2} \cdot (-\theta_1 \varepsilon_{t-2}) = \theta_1 \theta_2 \varepsilon_{t-2}^2$\newline
+\item $\theta_2 \varepsilon_{t-2} \cdot \theta_1 \varepsilon_{t-2} = \theta_1 \theta_2 \varepsilon_{t-2}^2$\newline
 
 \item Donc :
 \[
-\gamma(1) = -\theta_1 \E[\varepsilon_{t-1}^2] + \theta_1 \theta_2 \E[\varepsilon_{t-2}^2] = (-\theta_1 + \theta_1 \theta_2) \sigma^2
+\gamma(1) = \theta_1 \E[\varepsilon_{t-1}^2] + \theta_1 \theta_2 \E[\varepsilon_{t-2}^2] = (\theta_1 + \theta_1 \theta_2) \sigma^2
 \]
 
 \end{itemize}
@@ -441,12 +441,12 @@ Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}
 \item \textbf{Calcul de $\gamma(2)$ :}
 \begin{align*}
 \gamma(2) &= \E[Y_t Y_{t-2}] \\
-&= \E[(\varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2})(\varepsilon_{t-2} - \theta_1 \varepsilon_{t-3} - \theta_2 \varepsilon_{t-4})]
+&= \E[(\varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2})(\varepsilon_{t-2} + \theta_1 \varepsilon_{t-3} + \theta_2 \varepsilon_{t-4})]
 \end{align*}
 
-\item Seul le produit $-\theta_2 \varepsilon_{t-2} \cdot \varepsilon_{t-2}$ est non nul :
+\item Seul le produit $\theta_2 \varepsilon_{t-2} \cdot \varepsilon_{t-2}$ est non nul :
 \[
-\gamma(2) = -\theta_2 \E[\varepsilon_{t-2}^2] = -\theta_2 \sigma^2
+\gamma(2) = \theta_2 \E[\varepsilon_{t-2}^2] = \theta_2 \sigma^2
 \]
 
 \item \textbf{Pour $|h| \geq 3$ :} Il n'y a plus d'innovations communes entre $Y_t$ et $Y_{t-h}$, donc :
@@ -464,14 +464,14 @@ Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}
 \item \textbf{Fonction d'autocovariance :} \[
 \gamma(h) = \begin{cases}
 (1 + \theta_1^2 + \theta_2^2) \sigma^2 & \text{si } h = 0 \\
-(-\theta_1 + \theta_1 \theta_2) \sigma^2 & \text{si } |h| = 1 \\
--\theta_2 \sigma^2 & \text{si } |h| = 2 \\
+(\theta_1 + \theta_1 \theta_2) \sigma^2 & \text{si } |h| = 1 \\
+\theta_2 \sigma^2 & \text{si } |h| = 2 \\
 0 & \text{si } |h| \geq 3
 \end{cases}
 \]
 
 \item \textbf{Fonction d'autocorrélation :} \[
-\rho(1) = \frac{-\theta_1 + \theta_1 \theta_2}{1 + \theta_1^2 + \theta_2^2}, \quad \rho(2) = \frac{-\theta_2}{1 + \theta_1^2 + \theta_2^2}, \quad \rho(h) = 0 \text{ si } |h| \geq 3
+\rho(1) = \frac{\theta_1 + \theta_1 \theta_2}{1 + \theta_1^2 + \theta_2^2}, \quad \rho(2) = \frac{\theta_2}{1 + \theta_1^2 + \theta_2^2}, \quad \rho(h) = 0 \text{ si } |h| \geq 3
 \]
 
 \item $\Rightarrow$ La fonction d'autocovariance d'un MA(2) est nulle au-delà du rang 2.\newline
@@ -487,7 +487,7 @@ Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}
 \begin{center}
 \textbf{Autocorrélation d'ordre 1}
 
-$\rho(1) = \dfrac{-\theta_1 + \theta_1 \theta_2}{1 + \theta_1^2 + \theta_2^2}$
+$\rho(1) = \dfrac{\theta_1 + \theta_1 \theta_2}{1 + \theta_1^2 + \theta_2^2}$
 
 
 
@@ -509,8 +509,8 @@ $\rho(1) = \dfrac{-\theta_1 + \theta_1 \theta_2}{1 + \theta_1^2 + \theta_2^2}$
     unbounded coords=jump,
 ]
 \addplot3[surf, shader=interp, point meta min=-0.5, point meta max=0.5]
-    {ifthenelse(and(and(y>-1, x+y<1), y-x<1), (-x+x*y)/(1+x^2+y^2), nan)};
-\draw[thick, dashed, black] (axis cs:-2,-1) -- (axis cs:0,1) -- (axis cs:2,-1) -- cycle;
+    {ifthenelse(and(and(y<1, x+y>-1), x-y<1), (x+x*y)/(1+x^2+y^2), nan)};
+\draw[thick, dashed, black] (axis cs:-2,1) -- (axis cs:0,-1) -- (axis cs:2,1) -- cycle;
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -519,7 +519,7 @@ $\rho(1) = \dfrac{-\theta_1 + \theta_1 \theta_2}{1 + \theta_1^2 + \theta_2^2}$
 \begin{center}
 \textbf{Autocorrélation d'ordre 2}
 
-$\rho(2) = \dfrac{-\theta_2}{1 + \theta_1^2 + \theta_2^2}$
+$\rho(2) = \dfrac{\theta_2}{1 + \theta_1^2 + \theta_2^2}$
 
 
 
@@ -541,8 +541,8 @@ $\rho(2) = \dfrac{-\theta_2}{1 + \theta_1^2 + \theta_2^2}$
     unbounded coords=jump,
 ]
 \addplot3[surf, shader=interp, point meta min=-0.5, point meta max=0.5]
-    {ifthenelse(and(and(y>-1, x+y<1), y-x<1), (-y)/(1+x^2+y^2), nan)};
-\draw[thick, dashed, black] (axis cs:-2,-1) -- (axis cs:0,1) -- (axis cs:2,-1) -- cycle;
+    {ifthenelse(and(and(y<1, x+y>-1), x-y<1), (y)/(1+x^2+y^2), nan)};
+\draw[thick, dashed, black] (axis cs:-2,1) -- (axis cs:0,-1) -- (axis cs:2,1) -- cycle;
 \end{axis}
 \end{tikzpicture}
 \end{center}
@@ -552,7 +552,7 @@ $\rho(2) = \dfrac{-\theta_2}{1 + \theta_1^2 + \theta_2^2}$
 
 
 \begin{center}
-\small Triangle d'inversibilité : $\theta_2 > -1$, $\theta_1 + \theta_2 < 1$, $\theta_2 - \theta_1 < 1$.
+\small Triangle d'inversibilité : $\theta_2 < 1$, $\theta_1 + \theta_2 > -1$, $\theta_1 - \theta_2 < 1$.
 \end{center}
 \end{frame}
 
@@ -560,19 +560,19 @@ $\rho(2) = \dfrac{-\theta_2}{1 + \theta_1^2 + \theta_2^2}$
 
 \begin{itemize}
 
-\item \textbf{Calcul :} Pour le MA(2), $Y_t = \varepsilon_t - \theta_1 \varepsilon_{t-1} - \theta_2 \varepsilon_{t-2}$, on a :
+\item \textbf{Calcul :} Pour le MA(2), $Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2}$, on a :
 \[
-f(\omega) = \frac{\sigma^2}{2\pi} \left| 1 - \theta_1 e^{-i\omega} - \theta_2 e^{-2i\omega} \right|^2
+f(\omega) = \frac{\sigma^2}{2\pi} \left| 1 + \theta_1 e^{-i\omega} + \theta_2 e^{-2i\omega} \right|^2
 \]
 
 \item En développant le module au carré :
 \begin{align*}
-\left| 1 - \theta_1 e^{-i\omega} - \theta_2 e^{-2i\omega} \right|^2 &= 1 + \theta_1^2 + \theta_2^2 - 2\theta_1 \cos(\omega) + 2\theta_1 \theta_2 \cos(\omega) - 2\theta_2 \cos(2\omega) \\
-&= 1 + \theta_1^2 + \theta_2^2 + 2\theta_1(\theta_2 - 1) \cos(\omega) - 2\theta_2 \cos(2\omega)
+\left| 1 + \theta_1 e^{-i\omega} + \theta_2 e^{-2i\omega} \right|^2 &= 1 + \theta_1^2 + \theta_2^2 + 2\theta_1 \cos(\omega) + 2\theta_1 \theta_2 \cos(\omega) + 2\theta_2 \cos(2\omega) \\
+&= 1 + \theta_1^2 + \theta_2^2 + 2\theta_1(1 + \theta_2) \cos(\omega) + 2\theta_2 \cos(2\omega)
 \end{align*}
 
 \item \textbf{Densité spectrale du MA(2) :} \[
-f(\omega) = \frac{\sigma^2}{2\pi} \left[ 1 + \theta_1^2 + \theta_2^2 + 2\theta_1(\theta_2 - 1) \cos(\omega) - 2\theta_2 \cos(2\omega) \right]
+f(\omega) = \frac{\sigma^2}{2\pi} \left[ 1 + \theta_1^2 + \theta_2^2 + 2\theta_1(1 + \theta_2) \cos(\omega) + 2\theta_2 \cos(2\omega) \right]
 \]
 
 \end{itemize}
@@ -596,13 +596,13 @@ f(\omega) = \frac{\sigma^2}{2\pi} \left[ 1 + \theta_1^2 + \theta_2^2 + 2\theta_1
     domain=0:3.14159,
     legend style={at={(0.5,-0.15)}, anchor=north, legend columns=3, font=\small},
 ]
-\addplot[blue, very thick] {1 + 0.25 + 0.09 + 2*0.5*(0.3-1)*cos(deg(x)) - 2*0.3*cos(2*deg(x))};
+\addplot[blue, very thick] {1 + 0.25 + 0.09 + 2*0.5*(1+(0.3))*cos(deg(x)) + 2*0.3*cos(2*deg(x))};
 \addlegendentry{$\theta_1 = 0.5$; $\theta_2 = 0.3$}
-\addplot[red, very thick] {1 + 0.25 + 0.09 + 2*(-0.5)*(0.3-1)*cos(deg(x)) - 2*0.3*cos(2*deg(x))};
+\addplot[red, very thick] {1 + 0.25 + 0.09 + 2*(-0.5)*(1+(0.3))*cos(deg(x)) + 2*0.3*cos(2*deg(x))};
 \addlegendentry{$\theta_1 = -0.5$; $\theta_2 = 0.3$}
-\addplot[green!60!black, very thick] {1 + 0.64 + 0.25 + 2*0.8*(-0.5-1)*cos(deg(x)) - 2*(-0.5)*cos(2*deg(x))};
+\addplot[green!60!black, very thick] {1 + 0.64 + 0.25 + 2*0.8*(1+(-0.5))*cos(deg(x)) + 2*(-0.5)*cos(2*deg(x))};
 \addlegendentry{$\theta_1 = 0.8$; $\theta_2 = -0.5$}
-\addplot[orange, very thick] {1 + 0.64 + 0.25 + 2*(-0.8)*(-0.5-1)*cos(deg(x)) - 2*(-0.5)*cos(2*deg(x))};
+\addplot[orange, very thick] {1 + 0.64 + 0.25 + 2*(-0.8)*(1+(-0.5))*cos(deg(x)) + 2*(-0.5)*cos(2*deg(x))};
 \addlegendentry{$\theta_1 = -0.8$; $\theta_2 = -0.5$}
 \addplot[black, dashed] {1};
 \addlegendentry{$\theta_1 = \theta_2 = 0$}
@@ -624,8 +624,6 @@ Le paramètre $\theta_2$ contrôle la composante en $\cos(2\omega)$, introduisan
 \[
 Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2} + \cdots + \theta_q \varepsilon_{t-q}
 \]
-
-\item \textbf{Remarque sur la paramétrisation :} On a changé le signe des coefficients par rapport au MA(1) et MA(2). Ce choix de paramétrisation affecte l'expression de la fonction d'autocovariance mais pas les propriétés fondamentales du modèle.\newline
 
 \item On pourrait ajouter une constante $\mu$ ou un autre terme déterministe ; cela n'affecterait que l'espérance.
 
@@ -1002,9 +1000,9 @@ f(\omega) = \frac{\sigma^2}{2\pi} \cdot \frac{1}{1 + \phi^2 - 2\phi \cos(\omega)
 
 \item \textbf{Remarque :} Comparer avec la densité spectrale du MA(1) :
 \[
-f_{\text{MA}(1)}(\omega) = \frac{\sigma^2}{2\pi} \left( 1 + \theta^2 - 2\theta \cos(\omega) \right)
+f_{\text{MA}(1)}(\omega) = \frac{\sigma^2}{2\pi} \left( 1 + \theta^2 + 2\theta \cos(\omega) \right)
 \]
-Le AR(1) et le MA(1) ont des spectres \textbf{inverses} l'un de l'autre.
+Avec $\theta = -\phi$, le AR(1) et le MA(1) ont des spectres \textbf{inverses} l'un de l'autre (à une constante multiplicative près).
 
 \end{itemize}
 \end{frame}
@@ -2176,11 +2174,11 @@ où $S_t$ est un processus MA(1).
   \gamma_S(1) &= -\phi_X \sigma_Y^2 - \phi_Y \sigma_X^2 \\
   \gamma_S(h) &= 0 \quad \text{pour } |h| > 1
   \end{align*}
-  C'est bien la structure d'un MA(1) : $S_t = \eta_t - \theta \eta_{t-1}$.\newline
+  C'est bien la structure d'un MA(1) : $S_t = \eta_t + \theta \eta_{t-1}$.\newline
 
 \item \textbf{Conclusion :} La somme des deux AR(1) s'écrit :
 \[
-Z_t = \phi_1 Z_{t-1} + \phi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
+Z_t = \phi_1 Z_{t-1} + \phi_2 Z_{t-2} + \eta_t + \theta \eta_{t-1}
 \]
 
 \item C'est un processus \textbf{ARMA(2,1)} : deux retards sur la partie AR, un retard sur la partie MA.
@@ -2192,12 +2190,12 @@ Z_t = \phi_1 Z_{t-1} + \phi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
 
 \begin{itemize}
 
-\item Pour un MA(1) $S_t = \eta_t - \theta \eta_{t-1}$ avec $\eta_t \sim BB(0, \sigma_\eta^2)$ :
+\item Pour un MA(1) $S_t = \eta_t + \theta \eta_{t-1}$ avec $\eta_t \sim BB(0, \sigma_\eta^2)$ :
   \[
-  \gamma_S(0) = (1+\theta^2)\sigma_\eta^2, \qquad \gamma_S(1) = -\theta \sigma_\eta^2
+  \gamma_S(0) = (1+\theta^2)\sigma_\eta^2, \qquad \gamma_S(1) = \theta \sigma_\eta^2
   \]\newline
 
-\item Posons $A = (1+\phi_Y^2)\sigma_X^2 + (1+\phi_X^2)\sigma_Y^2$ et $B = \phi_X \sigma_Y^2 + \phi_Y \sigma_X^2$. En identifiant :
+\item Posons $A = (1+\phi_Y^2)\sigma_X^2 + (1+\phi_X^2)\sigma_Y^2$ et $B = -(\phi_X \sigma_Y^2 + \phi_Y \sigma_X^2) = \gamma_S(1)$. En identifiant :
   \[
   (1+\theta^2)\sigma_\eta^2 = A, \qquad \theta \sigma_\eta^2 = B
   \]\newline
@@ -2237,16 +2235,16 @@ Z_t = \phi_1 Z_{t-1} + \phi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
 
 \item \textbf{Cas symétrique :} $\phi_X = \phi_Y = \phi$, $\sigma_X^2 = \sigma_Y^2 = \sigma^2$.\newline
 
-\item On obtient $A = 2(1+\phi^2)\sigma^2$ et $B = 2\phi\sigma^2$.\newline
+\item On obtient $A = 2(1+\phi^2)\sigma^2$ et $B = -2\phi\sigma^2$.\newline
 
 \item L'équation $B\theta^2 - A\theta + B = 0$ donne :
   \[
-  \theta = \frac{2(1+\phi^2) \pm 2(1-\phi^2)}{4\phi} = \frac{(1+\phi^2) \pm (1-\phi^2)}{2\phi}
+  \theta = \frac{2(1+\phi^2) \pm 2(1-\phi^2)}{-4\phi} = -\frac{(1+\phi^2) \pm (1-\phi^2)}{2\phi}
   \]\newline
 
-\item Les deux solutions sont $\theta = \phi$ et $\theta = 1/\phi$. Comme $|\phi| < 1$, la solution inversible est $\theta = \phi$.\newline
+\item Les deux solutions sont $\theta = -\phi$ et $\theta = -1/\phi$. Comme $|\phi| < 1$, la solution inversible est $\theta = -\phi$.\newline
 
-\item La variance de l'innovation est $\sigma_\eta^2 = B / \theta = 2\phi\sigma^2 / \phi = 2\sigma^2$.
+\item La variance de l'innovation est $\sigma_\eta^2 = B / \theta = -2\phi\sigma^2 / (-\phi) = 2\sigma^2$.
 
 \end{itemize}
 
@@ -2364,7 +2362,7 @@ Y_t = \varepsilon_t
 
 \item Soit le processus ARMA(1,1) :
 \[
-Y_t - \phi Y_{t-1} = \xi + \varepsilon_t - \theta \varepsilon_{t-1}
+Y_t - \phi Y_{t-1} = \xi + \varepsilon_t + \theta \varepsilon_{t-1}
 \]
 avec $|\phi| < 1$, $|\theta| < 1$, $\phi \neq \theta$.\newline
 
@@ -2375,7 +2373,7 @@ avec $|\phi| < 1$, $|\theta| < 1$, $\phi \neq \theta$.\newline
 
 \item \textbf{Processus centré :} $\tilde{Y}_t = Y_t - \mu$ vérifie :
 \[
-\tilde{Y}_t = \phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}
+\tilde{Y}_t = \phi \tilde{Y}_{t-1} + \varepsilon_t + \theta \varepsilon_{t-1}
 \]
 
 \end{itemize}
@@ -2387,13 +2385,13 @@ avec $|\phi| < 1$, $|\theta| < 1$, $\phi \neq \theta$.\newline
 
 \item En multipliant l'équation centrée par $\tilde{Y}_t$ et en prenant l'espérance :
 \[
-\gamma(0) = \phi \gamma(1) + \E[(\tilde{Y}_t) \varepsilon_t] - \theta \E[(\tilde{Y}_t) \varepsilon_{t-1}]
+\gamma(0) = \phi \gamma(1) + \E[(\tilde{Y}_t) \varepsilon_t] + \theta \E[(\tilde{Y}_t) \varepsilon_{t-1}]
 \]
 
 \item \textbf{Calcul de $\E[\tilde{Y}_t \varepsilon_t]$ :}
-Puisque $\tilde{Y}_t = \phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}$ :
+Puisque $\tilde{Y}_t = \phi \tilde{Y}_{t-1} + \varepsilon_t + \theta \varepsilon_{t-1}$ :
 \[
-\E[\tilde{Y}_t \varepsilon_t] = \E[(\phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}) \varepsilon_t] = \sigma^2
+\E[\tilde{Y}_t \varepsilon_t] = \E[(\phi \tilde{Y}_{t-1} + \varepsilon_t + \theta \varepsilon_{t-1}) \varepsilon_t] = \sigma^2
 \]
 car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
@@ -2406,15 +2404,15 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item \textbf{Calcul de $\E[\tilde{Y}_t \varepsilon_{t-1}]$ :}
 \begin{align*}
-\E[\tilde{Y}_t \varepsilon_{t-1}] &= \E[(\phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}) \varepsilon_{t-1}] \\
-&= \phi \E[\tilde{Y}_{t-1} \varepsilon_{t-1}] - \theta \sigma^2 \\
-&= \phi \E[(\phi \tilde{Y}_{t-2} + \varepsilon_{t-1} - \theta \varepsilon_{t-2}) \varepsilon_{t-1}] - \theta \sigma^2 \\
-&= \phi \sigma^2 - \theta \sigma^2 = (\phi - \theta) \sigma^2
+\E[\tilde{Y}_t \varepsilon_{t-1}] &= \E[(\phi \tilde{Y}_{t-1} + \varepsilon_t + \theta \varepsilon_{t-1}) \varepsilon_{t-1}] \\
+&= \phi \E[\tilde{Y}_{t-1} \varepsilon_{t-1}] + \theta \sigma^2 \\
+&= \phi \E[(\phi \tilde{Y}_{t-2} + \varepsilon_{t-1} + \theta \varepsilon_{t-2}) \varepsilon_{t-1}] + \theta \sigma^2 \\
+&= \phi \sigma^2 + \theta \sigma^2 = (\phi + \theta) \sigma^2
 \end{align*}
 
 \item Ainsi :
 \[
-\boxed{\gamma(0) = \phi \gamma(1) + \sigma^2 (1 + \theta^2 - \phi \theta)}
+\boxed{\gamma(0) = \phi \gamma(1) + \sigma^2 (1 + \theta^2 + \phi \theta)}
 \]
 
 \end{itemize}
@@ -2426,7 +2424,7 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item En multipliant l'équation centrée par $\tilde{Y}_{t-1}$ et en prenant l'espérance :
 \[
-\gamma(1) = \phi \gamma(0) + \E[\tilde{Y}_{t-1} \varepsilon_t] - \theta \E[\tilde{Y}_{t-1} \varepsilon_{t-1}]
+\gamma(1) = \phi \gamma(0) + \E[\tilde{Y}_{t-1} \varepsilon_t] + \theta \E[\tilde{Y}_{t-1} \varepsilon_{t-1}]
 \]
 
 \item $\E[\tilde{Y}_{t-1} \varepsilon_t] = 0$ car $\tilde{Y}_{t-1}$ ne dépend pas de $\varepsilon_t$\newline
@@ -2435,7 +2433,7 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item Donc :
 \[
-\boxed{\gamma(1) = \phi \gamma(0) - \theta \sigma^2}
+\boxed{\gamma(1) = \phi \gamma(0) + \theta \sigma^2}
 \]
 
 \end{itemize}
@@ -2448,24 +2446,24 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 \item Nous avons le système :
 \[
 \begin{cases}
-\gamma(0) = \phi \gamma(1) + \sigma^2 (1 + \theta^2 - \phi \theta) \\
-\gamma(1) = \phi \gamma(0) - \theta \sigma^2
+\gamma(0) = \phi \gamma(1) + \sigma^2 (1 + \theta^2 + \phi \theta) \\
+\gamma(1) = \phi \gamma(0) + \theta \sigma^2
 \end{cases}
 \]
 
 \item En substituant la deuxième équation dans la première :
 \[
-\gamma(0) = \phi (\phi \gamma(0) - \theta \sigma^2) + \sigma^2 (1 + \theta^2 - \phi \theta)
+\gamma(0) = \phi (\phi \gamma(0) + \theta \sigma^2) + \sigma^2 (1 + \theta^2 + \phi \theta)
 \]
 
 \item Soit :
 \[
-(1 - \phi^2) \gamma(0) = \sigma^2 (1 + \theta^2 - 2\phi \theta)
+(1 - \phi^2) \gamma(0) = \sigma^2 (1 + \theta^2 + 2\phi \theta)
 \]
 
 \item D'où :
 \[
-\boxed{\gamma(0) = \sigma^2 \frac{\theta^2 - 2\phi\theta + 1}{1 - \phi^2}}
+\boxed{\gamma(0) = \sigma^2 \frac{\theta^2 + 2\phi\theta + 1}{1 - \phi^2}}
 \]
 
 \end{itemize}
@@ -2477,8 +2475,8 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item \textbf{Résultat :} \[
 \begin{cases}
-\gamma(0) = \sigma^2 \dfrac{\theta^2 - 2\phi\theta + 1}{1 - \phi^2} \\[0.3cm]
-\gamma(1) = \phi \gamma(0) - \theta \sigma^2 \\[0.3cm]
+\gamma(0) = \sigma^2 \dfrac{\theta^2 + 2\phi\theta + 1}{1 - \phi^2} \\[0.3cm]
+\gamma(1) = \phi \gamma(0) + \theta \sigma^2 \\[0.3cm]
 \gamma(h) = \phi \gamma(h-1) \quad \forall |h| > 1
 \end{cases}
 \]
