@@ -820,13 +820,13 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{itemize}
 
-\item Les matrices du système dépendent de paramètres inconnus $\bm{\theta} = (\theta_1, \ldots, \theta_k)'$.\newline
+\item Les matrices du système dépendent de paramètres inconnus $\bm{\beta} = (\beta_1, \ldots, \beta_k)'$.\newline
 
-\item \textbf{Exemple ARMA(1,1) :} $\bm{\theta} = (\phi, \theta, \sigma^2)'$.\newline
+\item \textbf{Exemple ARMA(1,1) :} $\bm{\beta} = (\phi, \theta, \sigma^2)'$.\newline
 
 \item \textbf{Objectif :}
   \[
-  \hat{\bm{\theta}}_{\mathrm{MV}} = \arg\max_{\bm{\theta}} \mathcal{L}(\bm{\theta}; Y_T)
+  \hat{\bm{\beta}}_{\mathrm{MV}} = \arg\max_{\bm{\beta}} \mathcal{L}(\bm{\beta}; Y_T)
   \]
 
 \end{itemize}
@@ -839,7 +839,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Décomposition de l'erreur de prédiction :}
   \[
-  f(y_1, \ldots, y_T; \bm{\theta}) = f(y_1; \bm{\theta}) \prod_{t=2}^{T} f(y_t | Y_{t-1}; \bm{\theta})
+  f(y_1, \ldots, y_T; \bm{\beta}) = f(y_1; \bm{\beta}) \prod_{t=2}^{T} f(y_t | Y_{t-1}; \bm{\beta})
   \]\newline
 
 \item Puisque $\bm{y}_t | Y_{t-1} \sim N(\bm{Z}_t \bm{a}_{t|t-1} + \bm{d}_t, \bm{F}_t)$, on a :
@@ -857,14 +857,14 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item La \textbf{log-vraisemblance} s'écrit :
   \[
-  \boxed{\mathcal{L}(\bm{\theta}) = -\frac{pT}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log |\bm{F}_t| - \frac{1}{2} \sum_{t=1}^{T} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t}
+  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{pT}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log |\bm{F}_t| - \frac{1}{2} \sum_{t=1}^{T} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t}
   \]\newline
 
-\item Pour évaluer $\mathcal{L}(\bm{\theta})$, il suffit d'exécuter le \textbf{filtre de Kalman} qui produit les innovations $\bm{v}_t$ et leurs variances $\bm{F}_t$.\newline
+\item Pour évaluer $\mathcal{L}(\bm{\beta})$, il suffit d'exécuter le \textbf{filtre de Kalman} qui produit les innovations $\bm{v}_t$ et leurs variances $\bm{F}_t$.\newline
 
 \item \textbf{Cas scalaire} ($p=1$) :
   \[
-  \mathcal{L}(\bm{\theta}) = -\frac{T}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log F_t - \frac{1}{2} \sum_{t=1}^{T} \frac{v_t^2}{F_t}
+  \mathcal{L}(\bm{\beta}) = -\frac{T}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log F_t - \frac{1}{2} \sum_{t=1}^{T} \frac{v_t^2}{F_t}
   \]
 
 \end{itemize}
@@ -877,11 +877,11 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item Si $\bm{Q} = \sigma^2 \bm{Q}^*$ et $\bm{H} = \sigma^2 \bm{H}^*$, la condition du premier ordre par rapport à $\sigma^2$ donne :
   \[
-  \hat{\sigma}^2(\bm{\theta}^*) = \frac{1}{pT} \sum_{t=1}^{T} v_t^{*\prime} F_t^{*-1} v_t^*
+  \hat{\sigma}^2(\bm{\beta}^*) = \frac{1}{pT} \sum_{t=1}^{T} v_t^{*\prime} F_t^{*-1} v_t^*
   \]
   où les quantités $*$ sont calculées avec $\sigma^2 = 1$.\newline
 
-\item On substitue $\hat{\sigma}^2$ dans la log-vraisemblance pour obtenir la \textbf{vraisemblance concentrée} $\mathcal{L}_c(\bm{\theta}^*)$ qui ne dépend plus de $\sigma^2$.\newline
+\item On substitue $\hat{\sigma}^2$ dans la log-vraisemblance pour obtenir la \textbf{vraisemblance concentrée} $\mathcal{L}_c(\bm{\beta}^*)$ qui ne dépend plus de $\sigma^2$.\newline
 
 \item Cela réduit la dimension du problème d'optimisation.
 
@@ -895,9 +895,9 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Information observée :}
   \[
-  \mathcal{J}_T(\bm{\theta}) = -\frac{\partial^2 \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}\, \partial \bm{\theta}'}
+  \mathcal{J}_T(\bm{\beta}) = -\frac{\partial^2 \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}\, \partial \bm{\beta}'}
   \]
-  Asymptotiquement : $\sqrt{T}(\hat{\bm{\theta}}_{\mathrm{MV}} - \bm{\theta}_0) \xrightarrow{d} N(\bm{0}, \mathcal{I}(\bm{\theta}_0)^{-1})$, où $\mathcal{I}(\bm{\theta}_0) = \operatorname{plim} \frac{1}{T}\mathcal{J}_T(\bm{\theta}_0)$ est l'information par observation. En pratique : $\widehat{\Var}(\hat{\bm{\theta}}_{\mathrm{MV}}) = \mathcal{J}_T(\hat{\bm{\theta}}_{\mathrm{MV}})^{-1}$.\newline
+  Asymptotiquement : $\sqrt{T}(\hat{\bm{\beta}}_{\mathrm{MV}} - \bm{\beta}_0) \xrightarrow{d} N(\bm{0}, \mathcal{I}(\bm{\beta}_0)^{-1})$, où $\mathcal{I}(\bm{\beta}_0) = \operatorname{plim} \frac{1}{T}\mathcal{J}_T(\bm{\beta}_0)$ est l'information par observation. En pratique : $\widehat{\Var}(\hat{\bm{\beta}}_{\mathrm{MV}}) = \mathcal{J}_T(\hat{\bm{\beta}}_{\mathrm{MV}})^{-1}$.\newline
 
 \item \textbf{Diagnostics} sur les résidus standardisés $e_t = F_t^{-1/2} v_t$ :
   \begin{itemize}
@@ -916,12 +916,12 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Critère d'Akaike} (AIC) :
   \[
-  \mathrm{AIC} = -2\mathcal{L}(\hat{\bm{\theta}}) + 2k
+  \mathrm{AIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + 2k
   \]\newline
 
 \item \textbf{Critère bayésien de Schwarz} (BIC) :
   \[
-  \mathrm{BIC} = -2\mathcal{L}(\hat{\bm{\theta}}) + k \log(T)
+  \mathrm{BIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + k \log(T)
   \]
   où $k$ est le nombre de paramètres et $T$ le nombre d'observations.\newline
 

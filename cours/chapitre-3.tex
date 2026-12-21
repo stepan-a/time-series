@@ -84,17 +84,17 @@
 
 \begin{itemize}
 
-\item On note $\bm{\theta} = (c, \phi_1, \ldots, \phi_p, \theta_1, \ldots, \theta_q, \sigma^2)'$ le vecteur des paramètres.\newline
+\item On note $\bm{\beta} = (c, \phi_1, \ldots, \phi_p, \theta_1, \ldots, \theta_q, \sigma^2)'$ le vecteur des paramètres.\newline
 
 \item On suppose que $\varepsilon_t \sim \text{i.i.d.} \; N(0, \sigma^2)$.\newline
 
 \item On calcule la densité jointe de l'échantillon observé :
   \[
-  f_{Y_T, Y_{T-1}, \ldots, Y_1}(y_T, y_{T-1}, \ldots, y_1; \bm{\theta})
+  f_{Y_T, Y_{T-1}, \ldots, Y_1}(y_T, y_{T-1}, \ldots, y_1; \bm{\beta})
   \]
-  vue comme une fonction de $\bm{\theta}$ pour les données observées.\newline
+  vue comme une fonction de $\bm{\beta}$ pour les données observées.\newline
 
-\item L'\textbf{estimateur du maximum de vraisemblance} (EMV) est la valeur $\hat{\bm{\theta}}$ qui maximise cette fonction, c'est-à-dire la valeur des paramètres pour laquelle l'échantillon observé est le plus probable.
+\item L'\textbf{estimateur du maximum de vraisemblance} (EMV) est la valeur $\hat{\bm{\beta}}$ qui maximise cette fonction, c'est-à-dire la valeur des paramètres pour laquelle l'échantillon observé est le plus probable.
 
 \end{itemize}
 
@@ -120,14 +120,14 @@
 
 \item En conditionnant successivement sur le passé, avec $\mathcal{Y}_{t-1} = (Y_{t-1}, \ldots, Y_1)$, la densité jointe se factorise :
   \[
-  f_{Y_T, \ldots, Y_1}(y_T, \ldots, y_1; \bm{\theta}) = f_{Y_1}(y_1; \bm{\theta}) \cdot \prod_{t=2}^{T} f_{Y_t | \mathcal{Y}_{t-1}}(y_t | y_{t-1}, \ldots, y_1; \bm{\theta})
+  f_{Y_T, \ldots, Y_1}(y_T, \ldots, y_1; \bm{\beta}) = f_{Y_1}(y_1; \bm{\beta}) \cdot \prod_{t=2}^{T} f_{Y_t | \mathcal{Y}_{t-1}}(y_t | y_{t-1}, \ldots, y_1; \bm{\beta})
   \]\newline
 
 \item La \textbf{log-vraisemblance} est donc :
   \[
-  \mathcal{L}(\bm{\theta}) = \log f_{Y_1}(y_1; \bm{\theta}) + \sum_{t=2}^{T} \log f_{Y_t | \mathcal{Y}_{t-1}}(y_t | y_{t-1}, \ldots, y_1; \bm{\theta})
+  \mathcal{L}(\bm{\beta}) = \log f_{Y_1}(y_1; \bm{\beta}) + \sum_{t=2}^{T} \log f_{Y_t | \mathcal{Y}_{t-1}}(y_t | y_{t-1}, \ldots, y_1; \bm{\beta})
   \]
-  Pour un AR(1), $Y_t$ ne dépend du passé qu'à travers $Y_{t-1}$ et la densité conditionnelle se réduit à $f_{Y_t | Y_{t-1}}(y_t | y_{t-1}; \bm{\theta})$.\newline
+  Pour un AR(1), $Y_t$ ne dépend du passé qu'à travers $Y_{t-1}$ et la densité conditionnelle se réduit à $f_{Y_t | Y_{t-1}}(y_t | y_{t-1}; \bm{\beta})$.\newline
 
 \item Cette décomposition est connue sous le nom de \textbf{décomposition en erreurs de prévision} (\emph{prediction-error decomposition}).
 
@@ -149,7 +149,7 @@
   \]
   avec $\varepsilon_t \sim \text{i.i.d.} \; N(0, \sigma^2)$ et $|\phi| < 1$.\newline
 
-\item Le vecteur de paramètres est $\bm{\theta} = (c, \phi, \sigma^2)'$.\newline
+\item Le vecteur de paramètres est $\bm{\beta} = (c, \phi, \sigma^2)'$.\newline
 
 \item L'espérance du processus stationnaire est $\mu = c/(1 - \phi)$.\newline
 
@@ -170,7 +170,7 @@
 
 \item La densité de $Y_1$ est donc :
   \[
-  f_{Y_1}(y_1; \bm{\theta}) = \frac{1}{\sqrt{2\pi \sigma^2 / (1 - \phi^2)}} \exp\left[ \frac{-\{y_1 - c/(1 - \phi)\}^2}{2\sigma^2/(1 - \phi^2)} \right]
+  f_{Y_1}(y_1; \bm{\beta}) = \frac{1}{\sqrt{2\pi \sigma^2 / (1 - \phi^2)}} \exp\left[ \frac{-\{y_1 - c/(1 - \phi)\}^2}{2\sigma^2/(1 - \phi^2)} \right]
   \]
 
 \end{itemize}
@@ -188,7 +188,7 @@
 
 \item La densité conditionnelle est :
   \[
-  f_{Y_t | Y_{t-1}}(y_t | y_{t-1}; \bm{\theta}) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left[ \frac{-(y_t - c - \phi y_{t-1})^2}{2\sigma^2} \right]
+  f_{Y_t | Y_{t-1}}(y_t | y_{t-1}; \bm{\beta}) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left[ \frac{-(y_t - c - \phi y_{t-1})^2}{2\sigma^2} \right]
   \]\newline
 
 \item Cette expression est valable pour $t = 2, 3, \ldots, T$.
@@ -203,14 +203,14 @@
 
 \item La log-vraisemblance exacte de l'AR(1) gaussien est :
   \begin{align*}
-  \mathcal{L}(\bm{\theta}) &= -\frac{1}{2}\log(2\pi) - \frac{1}{2}\log\!\left(\frac{\sigma^2}{1 - \phi^2}\right) - \frac{\{y_1 - c/(1 - \phi)\}^2}{2\sigma^2/(1 - \phi^2)} \\
+  \mathcal{L}(\bm{\beta}) &= -\frac{1}{2}\log(2\pi) - \frac{1}{2}\log\!\left(\frac{\sigma^2}{1 - \phi^2}\right) - \frac{\{y_1 - c/(1 - \phi)\}^2}{2\sigma^2/(1 - \phi^2)} \\
   &\quad - \frac{T-1}{2}\log(2\pi) - \frac{T-1}{2}\log(\sigma^2) \\
   &\quad - \sum_{t=2}^{T} \frac{(y_t - c - \phi y_{t-1})^2}{2\sigma^2}
   \end{align*}
 
 \item On regroupe les termes pour obtenir :
   \begin{align*}
-  \mathcal{L}(\bm{\theta}) &= -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log(1 - \phi^2) \\
+  \mathcal{L}(\bm{\beta}) &= -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log(1 - \phi^2) \\
   &\quad - \frac{(1 - \phi^2)}{2\sigma^2}\left(y_1 - \frac{c}{1 - \phi}\right)^2 - \sum_{t=2}^{T} \frac{(y_t - c - \phi y_{t-1})^2}{2\sigma^2}
   \end{align*}
 
@@ -224,7 +224,7 @@
 
 \item Une alternative consiste à conditionner sur la première observation $y_1$ et à maximiser :
   \[
-  \mathcal{L}_c(\bm{\theta}) = -\frac{T-1}{2}\log(2\pi) - \frac{T-1}{2}\log(\sigma^2) - \sum_{t=2}^{T} \frac{(y_t - c - \phi y_{t-1})^2}{2\sigma^2}
+  \mathcal{L}_c(\bm{\beta}) = -\frac{T-1}{2}\log(2\pi) - \frac{T-1}{2}\log(\sigma^2) - \sum_{t=2}^{T} \frac{(y_t - c - \phi y_{t-1})^2}{2\sigma^2}
   \]\newline
 
 \item La maximisation par rapport à $c$ et $\phi$ revient à minimiser :
@@ -322,12 +322,12 @@
 
 \item La densité du vecteur gaussien $\mathbf{y}$ s'écrit :
   \[
-  f_{\mathbf{Y}}(\mathbf{y}; \bm{\theta}) = (2\pi)^{-T/2} |\bm{\Omega}|^{-1/2} \exp\!\left[-\tfrac{1}{2}(\mathbf{y} - \bm{\mu})'\bm{\Omega}^{-1}(\mathbf{y} - \bm{\mu})\right]
+  f_{\mathbf{Y}}(\mathbf{y}; \bm{\beta}) = (2\pi)^{-T/2} |\bm{\Omega}|^{-1/2} \exp\!\left[-\tfrac{1}{2}(\mathbf{y} - \bm{\mu})'\bm{\Omega}^{-1}(\mathbf{y} - \bm{\mu})\right]
   \]\newline
 
 \item La log-vraisemblance est donc :
   \[
-  \boxed{\mathcal{L}(\bm{\theta}) = -\frac{T}{2}\log(2\pi) + \frac{1}{2}\log|\bm{\Omega}^{-1}| - \frac{1}{2}(\mathbf{y} - \bm{\mu})'\bm{\Omega}^{-1}(\mathbf{y} - \bm{\mu})}
+  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{T}{2}\log(2\pi) + \frac{1}{2}\log|\bm{\Omega}^{-1}| - \frac{1}{2}(\mathbf{y} - \bm{\mu})'\bm{\Omega}^{-1}(\mathbf{y} - \bm{\mu})}
   \]\newline
 
 \item Cette expression fait intervenir l'inverse et le déterminant de la matrice $\bm{\Omega}$ de taille $(T \times T)$. En apparence, le calcul est coûteux, mais la structure de $\bm{\Omega}$ permet de le simplifier.
@@ -395,7 +395,7 @@
 
 \item La log-vraisemblance s'écrit alors :
   \[
-  \boxed{\mathcal{L}(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log(1-\phi^2) - \frac{1}{2\sigma^2}\sum_{t=1}^{T} \tilde{y}_t^2}
+  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log(1-\phi^2) - \frac{1}{2\sigma^2}\sum_{t=1}^{T} \tilde{y}_t^2}
   \]\newline
 
 \item On retrouve exactement l'expression de la log-vraisemblance exacte obtenue par la décomposition en erreurs de prévision.
@@ -418,7 +418,7 @@
   \]
   avec $\varepsilon_t \sim \text{i.i.d.}\; N(0, \sigma^2)$.\newline
 
-\item Le vecteur de paramètres est $\bm{\theta} = (c, \phi_1, \phi_2, \ldots, \phi_p, \sigma^2)'$.\newline
+\item Le vecteur de paramètres est $\bm{\beta} = (c, \phi_1, \phi_2, \ldots, \phi_p, \sigma^2)'$.\newline
 
 \item L'espérance du processus stationnaire est :
   \[
@@ -442,7 +442,7 @@
 
 \item La log-vraisemblance exacte est :
   \begin{align*}
-  \mathcal{L}(\bm{\theta}) &= -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log|\mathbf{V}_p^{-1}| \\
+  \mathcal{L}(\bm{\beta}) &= -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log|\mathbf{V}_p^{-1}| \\
   &\quad - \frac{1}{2\sigma^2}(\mathbf{y}_p - \bm{\mu}_p)'\mathbf{V}_p^{-1}(\mathbf{y}_p - \bm{\mu}_p) \\
   &\quad - \sum_{t=p+1}^{T} \frac{(y_t - c - \phi_1 y_{t-1} - \cdots - \phi_p y_{t-p})^2}{2\sigma^2}
   \end{align*}
@@ -457,7 +457,7 @@
 
 \item La log-vraisemblance conditionnelle (sur les $p$ premières observations) est :
   \begin{align*}
-  \mathcal{L}_c(\bm{\theta}) &= -\frac{T-p}{2}\log(2\pi) - \frac{T-p}{2}\log(\sigma^2) \\
+  \mathcal{L}_c(\bm{\beta}) &= -\frac{T-p}{2}\log(2\pi) - \frac{T-p}{2}\log(\sigma^2) \\
   &\quad - \sum_{t=p+1}^{T} \frac{(y_t - c - \phi_1 y_{t-1} - \cdots - \phi_p y_{t-p})^2}{2\sigma^2}
   \end{align*}\newline
 
@@ -562,7 +562,7 @@
   \]
   avec $\varepsilon_t \sim \text{i.i.d.}\; N(0, \sigma^2)$.\newline
 
-\item Le vecteur de paramètres est $\bm{\theta} = (\mu, \theta, \sigma^2)'$.\newline
+\item Le vecteur de paramètres est $\bm{\beta} = (\mu, \theta, \sigma^2)'$.\newline
 
 \item Contrairement à l'AR, la vraisemblance du MA ne se réduit \textbf{pas} à un problème de moindres carrés.\newline
 
@@ -578,7 +578,7 @@
 
 \item On conditionne sur la valeur initiale $\varepsilon_0 = 0$. Sachant $\varepsilon_{t-1}$, la densité de $Y_t$ est :
   \[
-  f_{Y_t | \varepsilon_{t-1}}(y_t | \varepsilon_{t-1}; \bm{\theta}) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left[\frac{-(y_t - \mu - \theta \varepsilon_{t-1})^2}{2\sigma^2}\right]
+  f_{Y_t | \varepsilon_{t-1}}(y_t | \varepsilon_{t-1}; \bm{\beta}) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left[\frac{-(y_t - \mu - \theta \varepsilon_{t-1})^2}{2\sigma^2}\right]
   \]\newline
 
 \item Sachant $\varepsilon_0 = 0$, on déduit $\varepsilon_1$ de l'observation $y_1$ :
@@ -602,7 +602,7 @@
 
 \item La log-vraisemblance conditionnelle est :
   \[
-  \mathcal{L}_c(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^{T} \frac{\varepsilon_t^2}{2\sigma^2}
+  \mathcal{L}_c(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^{T} \frac{\varepsilon_t^2}{2\sigma^2}
   \]
   où $\varepsilon_t = y_t - \mu - \theta \varepsilon_{t-1}$ avec $\varepsilon_0 = 0$.\newline
 
@@ -649,7 +649,7 @@
 
 \item La log-vraisemblance exacte est :
   \[
-  \mathcal{L}(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{1}{2}\log|\bm{\Omega}| - \frac{1}{2}(\mathbf{y} - \bm{\mu})'\bm{\Omega}^{-1}(\mathbf{y} - \bm{\mu})
+  \mathcal{L}(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{1}{2}\log|\bm{\Omega}| - \frac{1}{2}(\mathbf{y} - \bm{\mu})'\bm{\Omega}^{-1}(\mathbf{y} - \bm{\mu})
   \]
 
 \end{itemize}
@@ -743,7 +743,7 @@
 
 \item La log-vraisemblance exacte s'écrit alors :
   \[
-  \boxed{\mathcal{L}(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{1}{2}\sum_{t=1}^{T}\log(d_t) - \frac{1}{2}\sum_{t=1}^{T}\frac{\tilde{y}_t^2}{d_t}}
+  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{1}{2}\sum_{t=1}^{T}\log(d_t) - \frac{1}{2}\sum_{t=1}^{T}\frac{\tilde{y}_t^2}{d_t}}
   \]
   avec $d_t = \sigma^2 S_{t+1}/S_t$ et $S_t = 1 + \theta^2 + \cdots + \theta^{2(t-1)}$.\newline
 
@@ -771,7 +771,7 @@
   \]
   avec $\varepsilon_t \sim \text{i.i.d.}\; N(0, \sigma^2)$.\newline
 
-\item Le vecteur de paramètres est $\bm{\theta} = (\mu, \theta_1, \ldots, \theta_q, \sigma^2)'$.\newline
+\item Le vecteur de paramètres est $\bm{\beta} = (\mu, \theta_1, \ldots, \theta_q, \sigma^2)'$.\newline
 
 \item La matrice de variance-covariance $\bm{\Omega}$ est une matrice bande de largeur $q$ :
   les autocovariances $\gamma(k)$ sont nulles pour $k > q$.
@@ -794,7 +794,7 @@
 
 \item La log-vraisemblance conditionnelle est :
   \[
-  \mathcal{L}_c(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^{T}\frac{\varepsilon_t^2}{2\sigma^2}
+  \mathcal{L}_c(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^{T}\frac{\varepsilon_t^2}{2\sigma^2}
   \]\newline
 
 \item Cette approximation est valide si toutes les racines de $1 + \theta_1 z + \cdots + \theta_q z^q = 0$ sont de module $> 1$ (inversibilité).
@@ -815,7 +815,7 @@
 
 \item La log-vraisemblance exacte est :
   \[
-  \mathcal{L}(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{1}{2}\sum_{t=1}^{T}\log(d_{tt}) - \frac{1}{2}\sum_{t=1}^{T}\frac{\tilde{y}_t^2}{d_{tt}}
+  \mathcal{L}(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{1}{2}\sum_{t=1}^{T}\log(d_{tt}) - \frac{1}{2}\sum_{t=1}^{T}\frac{\tilde{y}_t^2}{d_{tt}}
   \]\newline
 
 \item Contrairement à la vraisemblance conditionnelle, l'expression exacte est valide pour toute valeur de $(\theta_1, \ldots, \theta_q)$.
@@ -838,7 +838,7 @@
   \]
   avec $\varepsilon_t \sim \text{i.i.d.}\; N(0, \sigma^2)$.\newline
 
-\item Le vecteur de paramètres est $\bm{\theta} = (c, \phi_1, \ldots, \phi_p, \theta_1, \ldots, \theta_q, \sigma^2)'$.\newline
+\item Le vecteur de paramètres est $\bm{\beta} = (c, \phi_1, \ldots, \phi_p, \theta_1, \ldots, \theta_q, \sigma^2)'$.\newline
 
 \item Le nombre de paramètres est $p + q + 2$.
 
@@ -864,7 +864,7 @@
 
 \item La log-vraisemblance conditionnelle est :
   \[
-  \mathcal{L}_c(\bm{\theta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^{T} \frac{\varepsilon_t^2}{2\sigma^2}
+  \mathcal{L}_c(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) - \sum_{t=1}^{T} \frac{\varepsilon_t^2}{2\sigma^2}
   \]
 
 \end{itemize}
@@ -883,7 +883,7 @@
   \]
   La log-vraisemblance conditionnelle est alors :
   \[
-  \mathcal{L}_c(\bm{\theta}) = -\frac{T-p}{2}\log(2\pi) - \frac{T-p}{2}\log(\sigma^2) - \sum_{t=p+1}^{T}\frac{\varepsilon_t^2}{2\sigma^2}
+  \mathcal{L}_c(\bm{\beta}) = -\frac{T-p}{2}\log(2\pi) - \frac{T-p}{2}\log(\sigma^2) - \sum_{t=p+1}^{T}\frac{\varepsilon_t^2}{2\sigma^2}
   \]\newline
 
 \item Ces approximations sont valides si toutes les racines de $\Phi(z) = 0$ et $\Theta(z) = 0$ sont de module $> 1$.
@@ -916,16 +916,16 @@
 
 \begin{itemize}
 
-\item La log-vraisemblance est une fonction non linéaire de $\bm{\theta}$. Il faut trouver :
+\item La log-vraisemblance est une fonction non linéaire de $\bm{\beta}$. Il faut trouver :
   \[
-  \hat{\bm{\theta}} = \arg\max_{\bm{\theta}} \mathcal{L}(\bm{\theta})
+  \hat{\bm{\beta}} = \arg\max_{\bm{\beta}} \mathcal{L}(\bm{\beta})
   \]\newline
 
 \item \textbf{Exception :} pour un processus AR pur, les estimateurs ont une solution analytique (MCO).\newline
 
 \item Dans le cas général (MA ou ARMA), il faut recourir à des méthodes d'\textbf{optimisation numérique}.\newline
 
-\item Idée : calculer numériquement $\mathcal{L}(\bm{\theta})$ pour différentes valeurs de $\bm{\theta}$ et chercher la valeur qui maximise cette fonction.
+\item Idée : calculer numériquement $\mathcal{L}(\bm{\beta})$ pour différentes valeurs de $\bm{\beta}$ et chercher la valeur qui maximise cette fonction.
 
 \end{itemize}
 
@@ -935,7 +935,7 @@
 
 \begin{itemize}
 
-\item La méthode la plus simple : évaluer $\mathcal{L}(\bm{\theta})$ sur une grille de valeurs de $\bm{\theta}$.\newline
+\item La méthode la plus simple : évaluer $\mathcal{L}(\bm{\beta})$ sur une grille de valeurs de $\bm{\beta}$.\newline
 
 \item \textbf{Exemple :} Pour un AR(1) avec $c = 0$ et $\sigma^2 = 1$, on évalue $\mathcal{L}(\phi)$ pour $\phi \in \{-0.9, -0.8, \ldots, 0.8, 0.9\}$.\newline
 
@@ -955,17 +955,17 @@
 
 \item On définit le \textbf{gradient} de la log-vraisemblance :
   \[
-  \mathbf{g}(\bm{\theta}) = \frac{\partial \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}}
+  \mathbf{g}(\bm{\beta}) = \frac{\partial \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}}
   \]
   C'est un vecteur qui pointe dans la direction d'augmentation la plus rapide de $\mathcal{L}$.\newline
 
 \item \textbf{Méthode de plus forte pente} (\emph{steepest ascent}) :
   \[
-  \bm{\theta}^{(n+1)} = \bm{\theta}^{(n)} + \lambda_n \mathbf{g}(\bm{\theta}^{(n)})
+  \bm{\beta}^{(n+1)} = \bm{\beta}^{(n)} + \lambda_n \mathbf{g}(\bm{\beta}^{(n)})
   \]
   où $\lambda_n > 0$ est le \textbf{pas} de l'algorithme.\newline
 
-\item On itère jusqu'à convergence : $\|\bm{\theta}^{(n+1)} - \bm{\theta}^{(n)}\| < \epsilon$ ou $\|\mathbf{g}(\bm{\theta}^{(n)})\| < \epsilon$.
+\item On itère jusqu'à convergence : $\|\bm{\beta}^{(n+1)} - \bm{\beta}^{(n)}\| < \epsilon$ ou $\|\mathbf{g}(\bm{\beta}^{(n)})\| < \epsilon$.
 
 \end{itemize}
 
@@ -977,11 +977,11 @@
 
 \item Le gradient peut être calculé de deux manières.\newline
 
-\item \textbf{Analytiquement :} On différencie $\mathcal{L}(\bm{\theta})$ par rapport à chaque élément de $\bm{\theta}$. C'est possible pour les modèles AR et MA, mais les expressions deviennent complexes pour les modèles ARMA.\newline
+\item \textbf{Analytiquement :} On différencie $\mathcal{L}(\bm{\beta})$ par rapport à chaque élément de $\bm{\beta}$. C'est possible pour les modèles AR et MA, mais les expressions deviennent complexes pour les modèles ARMA.\newline
 
 \item \textbf{Numériquement :} On approxime les dérivées partielles par différences finies :
   \[
-  \frac{\partial \mathcal{L}}{\partial \theta_i} \approx \frac{\mathcal{L}(\bm{\theta} + h \mathbf{e}_i) - \mathcal{L}(\bm{\theta} - h \mathbf{e}_i)}{2h}
+  \frac{\partial \mathcal{L}}{\partial \beta_i} \approx \frac{\mathcal{L}(\bm{\beta} + h \mathbf{e}_i) - \mathcal{L}(\bm{\beta} - h \mathbf{e}_i)}{2h}
   \]
   où $\mathbf{e}_i$ est le $i$-ème vecteur de la base canonique et $h$ est un petit incrément.\newline
 
@@ -997,13 +997,13 @@
 
 \item Si la log-vraisemblance est \textbf{unimodale}, les méthodes itératives convergent vers le maximum global, quel que soit le point de départ.\newline
 
-\item En général, $\mathcal{L}(\bm{\theta})$ peut avoir plusieurs \textbf{maxima locaux}. L'algorithme converge alors vers le maximum local le plus proche du point de départ.\newline
+\item En général, $\mathcal{L}(\bm{\beta})$ peut avoir plusieurs \textbf{maxima locaux}. L'algorithme converge alors vers le maximum local le plus proche du point de départ.\newline
 
 \item \textbf{Stratégies pratiques :}
   \begin{itemize}
     \item Essayer plusieurs points de départ différents\newline
     \item Utiliser d'abord une recherche sur grille grossière, puis affiner avec une méthode de gradient\newline
-    \item Comparer les valeurs de $\mathcal{L}(\hat{\bm{\theta}})$ obtenues à partir de différents points de départ
+    \item Comparer les valeurs de $\mathcal{L}(\hat{\bm{\beta}})$ obtenues à partir de différents points de départ
   \end{itemize}
 
 \end{itemize}
@@ -1020,13 +1020,13 @@
 
 \item On appelle \textbf{fonction de score} le gradient de la log-vraisemblance :
   \[
-  \mathbf{s}(\bm{\theta}) = \frac{\partial \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}}
+  \mathbf{s}(\bm{\beta}) = \frac{\partial \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}}
   \]
   C'est un vecteur de dimension $(p+q+2) \times 1$.\newline
 
 \item Sous des conditions de régularité (échange dérivée/intégrale), le score a une espérance nulle évaluée en la vraie valeur :
   \[
-  \E_{\bm{\theta}_0}\!\left[\mathbf{s}(\bm{\theta}_0)\right] = \mathbf{0}
+  \E_{\bm{\beta}_0}\!\left[\mathbf{s}(\bm{\beta}_0)\right] = \mathbf{0}
   \]\newline
 
 \item Intuition : à la vraie valeur des paramètres, la log-vraisemblance est en moyenne à son maximum.
@@ -1041,16 +1041,16 @@
 
 \item La \textbf{matrice d'information de Fisher} de l'échantillon est définie par :
   \[
-  \mathcal{I}_T(\bm{\theta}) = \Var_{\bm{\theta}}\!\left[\mathbf{s}(\bm{\theta})\right] = \E_{\bm{\theta}}\!\left[\mathbf{s}(\bm{\theta})\mathbf{s}(\bm{\theta})'\right]
+  \mathcal{I}_T(\bm{\beta}) = \Var_{\bm{\beta}}\!\left[\mathbf{s}(\bm{\beta})\right] = \E_{\bm{\beta}}\!\left[\mathbf{s}(\bm{\beta})\mathbf{s}(\bm{\beta})'\right]
   \]\newline
 
 \item Sous les conditions de régularité, on a l'\textbf{égalité de l'information} :
   \[
-  \mathcal{I}_T(\bm{\theta}) = -\E_{\bm{\theta}}\!\left[\frac{\partial^2 \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}\, \partial \bm{\theta}'}\right] = -\E_{\bm{\theta}}\!\left[\mathbf{H}(\bm{\theta})\right]
+  \mathcal{I}_T(\bm{\beta}) = -\E_{\bm{\beta}}\!\left[\frac{\partial^2 \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}\, \partial \bm{\beta}'}\right] = -\E_{\bm{\beta}}\!\left[\mathbf{H}(\bm{\beta})\right]
   \]
-  où $\mathbf{H}(\bm{\theta})$ est la matrice \textbf{hessienne} de la log-vraisemblance.\newline
+  où $\mathbf{H}(\bm{\beta})$ est la matrice \textbf{hessienne} de la log-vraisemblance.\newline
 
-\item $\mathcal{I}_T$ mesure l'information que l'échantillon contient sur les paramètres ; elle croît avec $T$. On note $\mathcal{I}(\bm{\theta}) = \lim_{T \to \infty} \frac{1}{T}\mathcal{I}_T(\bm{\theta})$ l'information moyenne \textbf{par observation}.
+\item $\mathcal{I}_T$ mesure l'information que l'échantillon contient sur les paramètres ; elle croît avec $T$. On note $\mathcal{I}(\bm{\beta}) = \lim_{T \to \infty} \frac{1}{T}\mathcal{I}_T(\bm{\beta})$ l'information moyenne \textbf{par observation}.
 
 \end{itemize}
 
@@ -1060,15 +1060,15 @@
 
 \begin{itemize}
 
-\item \textbf{Borne de Cramér-Rao :} Pour tout estimateur sans biais $\hat{\bm{\theta}}$ de $\bm{\theta}$ :
+\item \textbf{Borne de Cramér-Rao :} Pour tout estimateur sans biais $\hat{\bm{\beta}}$ de $\bm{\beta}$ :
   \[
-  \Var(\hat{\bm{\theta}}) \geq \mathcal{I}_T(\bm{\theta})^{-1}
+  \Var(\hat{\bm{\beta}}) \geq \mathcal{I}_T(\bm{\beta})^{-1}
   \]
   au sens des matrices (la différence est semi-définie positive).\newline
 
 \item L'estimateur du maximum de vraisemblance \textbf{atteint} cette borne asymptotiquement : c'est l'estimateur le plus précis (asymptotiquement) parmi les estimateurs réguliers.\newline
 
-\item Plus la courbure de la log-vraisemblance est forte autour de $\bm{\theta}_0$ (information de Fisher élevée), plus l'estimation est précise.
+\item Plus la courbure de la log-vraisemblance est forte autour de $\bm{\beta}_0$ (information de Fisher élevée), plus l'estimation est précise.
 
 \end{itemize}
 
@@ -1078,21 +1078,21 @@
 
 \begin{itemize}
 
-\item Sous des conditions de régularité (stationnarité, ergodicité, identifiabilité, $\bm{\theta}_0$ intérieur à l'espace des paramètres), l'EMV vérifie :\newline
+\item Sous des conditions de régularité (stationnarité, ergodicité, identifiabilité, $\bm{\beta}_0$ intérieur à l'espace des paramètres), l'EMV vérifie :\newline
 
 \item \textbf{Convergence :}
   \[
-  \hat{\bm{\theta}} \xrightarrow{p} \bm{\theta}_0 \quad \text{quand } T \to \infty
+  \hat{\bm{\beta}} \xrightarrow{p} \bm{\beta}_0 \quad \text{quand } T \to \infty
   \]\newline
 
 \item \textbf{Normalité asymptotique :}
   \[
-  \boxed{\sqrt{T}\left(\hat{\bm{\theta}} - \bm{\theta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathcal{I}(\bm{\theta}_0)^{-1}\right)}
+  \boxed{\sqrt{T}\left(\hat{\bm{\beta}} - \bm{\beta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathcal{I}(\bm{\beta}_0)^{-1}\right)}
   \]\newline
 
 \item En d'autres termes, pour $T$ grand :
   \[
-  \hat{\bm{\theta}} \;\overset{a}{\sim}\; N\!\left(\bm{\theta}_0,\; \frac{1}{T}\mathcal{I}(\bm{\theta}_0)^{-1}\right) \approx N\!\left(\bm{\theta}_0,\; \mathcal{I}_T(\bm{\theta}_0)^{-1}\right)
+  \hat{\bm{\beta}} \;\overset{a}{\sim}\; N\!\left(\bm{\beta}_0,\; \frac{1}{T}\mathcal{I}(\bm{\beta}_0)^{-1}\right) \approx N\!\left(\bm{\beta}_0,\; \mathcal{I}_T(\bm{\beta}_0)^{-1}\right)
   \]
 
 \end{itemize}
@@ -1103,19 +1103,19 @@
 
 \begin{itemize}
 
-\item En pratique, on estime la matrice de variance-covariance en remplaçant la matrice d'information $\mathcal{I}_T(\bm{\theta}_0)$ par l'opposé de la \textbf{hessienne observée} :
+\item En pratique, on estime la matrice de variance-covariance en remplaçant la matrice d'information $\mathcal{I}_T(\bm{\beta}_0)$ par l'opposé de la \textbf{hessienne observée} :
   \[
-  \widehat{\Var}(\hat{\bm{\theta}}) = \left[-\mathbf{H}(\hat{\bm{\theta}})\right]^{-1} = \left[-\frac{\partial^2 \mathcal{L}}{\partial \bm{\theta}\, \partial \bm{\theta}'}\bigg|_{\bm{\theta}=\hat{\bm{\theta}}}\right]^{-1}
+  \widehat{\Var}(\hat{\bm{\beta}}) = \left[-\mathbf{H}(\hat{\bm{\beta}})\right]^{-1} = \left[-\frac{\partial^2 \mathcal{L}}{\partial \bm{\beta}\, \partial \bm{\beta}'}\bigg|_{\bm{\beta}=\hat{\bm{\beta}}}\right]^{-1}
   \]\newline
 
 \item L'\textbf{erreur standard} du $i$-ème paramètre est :
   \[
-  \text{se}(\hat{\theta}_i) = \sqrt{\left[\widehat{\Var}(\hat{\bm{\theta}})\right]_{ii}}
+  \text{se}(\hat{\beta}_i) = \sqrt{\left[\widehat{\Var}(\hat{\bm{\beta}})\right]_{ii}}
   \]\newline
 
-\item Un \textbf{intervalle de confiance} à 95\% pour $\theta_i$ est :
+\item Un \textbf{intervalle de confiance} à 95\% pour $\beta_i$ est :
   \[
-  \hat{\theta}_i \pm 1{,}96 \times \text{se}(\hat{\theta}_i)
+  \hat{\beta}_i \pm 1{,}96 \times \text{se}(\hat{\beta}_i)
   \]
 
 \end{itemize}
@@ -1128,12 +1128,12 @@
 
 \item Une alternative à la hessienne est l'estimateur \textbf{OPG} (\emph{outer product of gradients}). On décompose la log-vraisemblance en contributions individuelles :
   \[
-  \mathcal{L}(\bm{\theta}) = \sum_{t=1}^{T} \ell_t(\bm{\theta})
+  \mathcal{L}(\bm{\beta}) = \sum_{t=1}^{T} \ell_t(\bm{\beta})
   \]\newline
 
 \item La matrice d'information est estimée par :
   \[
-  \widehat{\mathcal{I}}_{T,\text{OPG}} = \sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}'}
+  \widehat{\mathcal{I}}_{T,\text{OPG}} = \sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\beta}})}{\partial \bm{\beta}} \frac{\partial \ell_t(\hat{\bm{\beta}})}{\partial \bm{\beta}'}
   \]\newline
 
 \item Cet estimateur est facile à calculer (pas besoin de dérivées secondes), mais peut être moins précis en petit échantillon.
@@ -1148,12 +1148,12 @@
 
 \item Si le modèle est mal spécifié (par exemple, on maximise une vraisemblance gaussienne alors que les erreurs ne sont pas gaussiennes), l'égalité de l'information \textbf{ne tient plus} :
   \[
-  \mathbf{A} = -\lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{H}(\bm{\theta}_0)\right] \neq \mathbf{B} = \lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{s}(\bm{\theta}_0)\mathbf{s}(\bm{\theta}_0)'\right]
+  \mathbf{A} = -\lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{H}(\bm{\beta}_0)\right] \neq \mathbf{B} = \lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{s}(\bm{\beta}_0)\mathbf{s}(\bm{\beta}_0)'\right]
   \]\newline
 
 \item La distribution asymptotique du QMLE est alors :
   \[
-  \sqrt{T}\left(\hat{\bm{\theta}} - \bm{\theta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathbf{A}^{-1}\mathbf{B}\,\mathbf{A}^{-1}\right)
+  \sqrt{T}\left(\hat{\bm{\beta}} - \bm{\beta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathbf{A}^{-1}\mathbf{B}\,\mathbf{A}^{-1}\right)
   \]\newline
 
 \item La matrice $\mathbf{A}^{-1}\mathbf{B}\,\mathbf{A}^{-1}$ est appelée \textbf{matrice sandwich} (ou estimateur de White/Huber). Il faut l'utiliser pour obtenir des erreurs standard robustes.
@@ -1168,17 +1168,17 @@
 
 \item En pratique, on estime :
   \[
-  \hat{\mathbf{A}} = -\frac{1}{T}\mathbf{H}(\hat{\bm{\theta}}) = -\frac{1}{T}\frac{\partial^2 \mathcal{L}}{\partial \bm{\theta}\, \partial \bm{\theta}'}\bigg|_{\hat{\bm{\theta}}}
+  \hat{\mathbf{A}} = -\frac{1}{T}\mathbf{H}(\hat{\bm{\beta}}) = -\frac{1}{T}\frac{\partial^2 \mathcal{L}}{\partial \bm{\beta}\, \partial \bm{\beta}'}\bigg|_{\hat{\bm{\beta}}}
   \]\newline
 
 \item Et :
   \[
-  \hat{\mathbf{B}} = \frac{1}{T}\sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}'}
+  \hat{\mathbf{B}} = \frac{1}{T}\sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\beta}})}{\partial \bm{\beta}} \frac{\partial \ell_t(\hat{\bm{\beta}})}{\partial \bm{\beta}'}
   \]\newline
 
 \item L'estimateur robuste de la variance est alors :
   \[
-  \widehat{\Var}_{\text{rob}}(\hat{\bm{\theta}}) = \frac{1}{T}\hat{\mathbf{A}}^{-1}\hat{\mathbf{B}}\,\hat{\mathbf{A}}^{-1}
+  \widehat{\Var}_{\text{rob}}(\hat{\bm{\beta}}) = \frac{1}{T}\hat{\mathbf{A}}^{-1}\hat{\mathbf{B}}\,\hat{\mathbf{A}}^{-1}
   \]\newline
 
 \item Si le modèle est correctement spécifié, $\hat{\mathbf{A}} \approx \hat{\mathbf{B}}$ et on retrouve l'estimateur classique.
@@ -1191,16 +1191,16 @@
 
 \begin{itemize}
 
-\item On souhaite tester l'hypothèse linéaire $H_0 : \mathbf{R}\bm{\theta} = \mathbf{r}$ où $\mathbf{R}$ est une matrice $(r \times k)$ de rang $r$ et $k = p + q + 2$.\newline
+\item On souhaite tester l'hypothèse linéaire $H_0 : \mathbf{R}\bm{\beta} = \mathbf{r}$ où $\mathbf{R}$ est une matrice $(J \times k)$ de rang $J$ et $k = p + q + 2$.\newline
 
 \item La \textbf{statistique de Wald} est :
   \[
-  W = (\mathbf{R}\hat{\bm{\theta}} - \mathbf{r})'\left[\mathbf{R}\,\widehat{\Var}(\hat{\bm{\theta}})\,\mathbf{R}'\right]^{-1}(\mathbf{R}\hat{\bm{\theta}} - \mathbf{r})
+  W = (\mathbf{R}\hat{\bm{\beta}} - \mathbf{r})'\left[\mathbf{R}\,\widehat{\Var}(\hat{\bm{\beta}})\,\mathbf{R}'\right]^{-1}(\mathbf{R}\hat{\bm{\beta}} - \mathbf{r})
   \]\newline
 
 \item Sous $H_0$ et asymptotiquement :
   \[
-  W \xrightarrow{d} \chi^2(r)
+  W \xrightarrow{d} \chi^2(J)
   \]\newline
 
 \item \textbf{Avantage :} Ne nécessite que l'estimation du modèle \textbf{non contraint}.
@@ -1213,17 +1213,17 @@
 
 \begin{itemize}
 
-\item Pour tester $H_0 : \theta_i = \theta_i^0$ (un seul paramètre), la statistique de Wald se simplifie en la \textbf{$t$-statistique} au carré :
+\item Pour tester $H_0 : \beta_i = \beta_i^0$ (un seul paramètre), la statistique de Wald se simplifie en la \textbf{$t$-statistique} au carré :
   \[
-  W = \left(\frac{\hat{\theta}_i - \theta_i^0}{\text{se}(\hat{\theta}_i)}\right)^2 \xrightarrow{d} \chi^2(1)
+  W = \left(\frac{\hat{\beta}_i - \beta_i^0}{\text{se}(\hat{\beta}_i)}\right)^2 \xrightarrow{d} \chi^2(1)
   \]\newline
 
 \item De manière équivalente, la \emph{$t$-statistique} :
   \[
-  t = \frac{\hat{\theta}_i - \theta_i^0}{\text{se}(\hat{\theta}_i)} \xrightarrow{d} N(0,1)
+  t = \frac{\hat{\beta}_i - \beta_i^0}{\text{se}(\hat{\beta}_i)} \xrightarrow{d} N(0,1)
   \]\newline
 
-\item \textbf{Exemple :} Pour tester si un coefficient AR ou MA est significativement différent de zéro, on calcule $t = \hat{\theta}_i / \text{se}(\hat{\theta}_i)$ et on rejette $H_0$ si $|t| > 1{,}96$ au seuil de 5\%.
+\item \textbf{Exemple :} Pour tester si un coefficient AR ou MA est significativement différent de zéro, on calcule $t = \hat{\beta}_i / \text{se}(\hat{\beta}_i)$ et on rejette $H_0$ si $|t| > 1{,}96$ au seuil de 5\%.
 
 \end{itemize}
 
@@ -1233,16 +1233,16 @@
 
 \begin{itemize}
 
-\item On estime le modèle sous $H_0$ (contraint, $\tilde{\bm{\theta}}$) et sous $H_1$ (non contraint, $\hat{\bm{\theta}}$).\newline
+\item On estime le modèle sous $H_0$ (contraint, $\tilde{\bm{\beta}}$) et sous $H_1$ (non contraint, $\hat{\bm{\beta}}$).\newline
 
 \item La \textbf{statistique du rapport de vraisemblance} (\emph{likelihood ratio}) est :
   \[
-  LR = 2\left[\mathcal{L}(\hat{\bm{\theta}}) - \mathcal{L}(\tilde{\bm{\theta}})\right]
+  LR = 2\left[\mathcal{L}(\hat{\bm{\beta}}) - \mathcal{L}(\tilde{\bm{\beta}})\right]
   \]\newline
 
 \item Sous $H_0$ et asymptotiquement :
   \[
-  LR \xrightarrow{d} \chi^2(r)
+  LR \xrightarrow{d} \chi^2(J)
   \]\newline
 
 \item \textbf{Avantage :} Ne nécessite pas le calcul de la matrice de variance-covariance.\newline
@@ -1265,7 +1265,7 @@
 
 \item On calcule :
   \[
-  LR = 2\left[\mathcal{L}_{\text{AR}(2)}(\hat{\bm{\theta}}) - \mathcal{L}_{\text{AR}(1)}(\tilde{\bm{\theta}})\right]
+  LR = 2\left[\mathcal{L}_{\text{AR}(2)}(\hat{\bm{\beta}}) - \mathcal{L}_{\text{AR}(1)}(\tilde{\bm{\beta}})\right]
   \]\newline
 
 \item On rejette $H_0$ si $LR > \chi^2_{1, 0{,}95} = 3{,}84$ (seuil à 5\%, 1 degré de liberté).\newline
@@ -1282,16 +1282,16 @@
 
 \item Le test du \textbf{multiplicateur de Lagrange} (ou \textbf{test du score}) utilise uniquement l'estimation sous $H_0$ :
   \[
-  LM = \mathbf{s}(\tilde{\bm{\theta}})'\,\mathcal{I}_T(\tilde{\bm{\theta}})^{-1}\,\mathbf{s}(\tilde{\bm{\theta}})
+  LM = \mathbf{s}(\tilde{\bm{\beta}})'\,\mathcal{I}_T(\tilde{\bm{\beta}})^{-1}\,\mathbf{s}(\tilde{\bm{\beta}})
   \]
-  où $\mathbf{s}(\tilde{\bm{\theta}})$ est le score évalué à l'estimateur contraint.\newline
+  où $\mathbf{s}(\tilde{\bm{\beta}})$ est le score évalué à l'estimateur contraint.\newline
 
 \item Sous $H_0$ et asymptotiquement :
   \[
-  LM \xrightarrow{d} \chi^2(r)
+  LM \xrightarrow{d} \chi^2(J)
   \]\newline
 
-\item \textbf{Intuition :} Si $H_0$ est vraie, le score $\mathbf{s}(\tilde{\bm{\theta}})$ doit être proche de zéro. Un score élevé (en norme) fournit une preuve contre $H_0$.\newline
+\item \textbf{Intuition :} Si $H_0$ est vraie, le score $\mathbf{s}(\tilde{\bm{\beta}})$ doit être proche de zéro. Un score élevé (en norme) fournit une preuve contre $H_0$.\newline
 
 \item \textbf{Avantage :} Ne nécessite que l'estimation du modèle \textbf{contraint} (le plus simple).
 
@@ -1303,7 +1303,7 @@
 
 \begin{itemize}
 
-\item Les trois tests (Wald, LR, LM) sont \textbf{asymptotiquement équivalents} sous $H_0$ : ils ont la même distribution limite $\chi^2(r)$.\newline
+\item Les trois tests (Wald, LR, LM) sont \textbf{asymptotiquement équivalents} sous $H_0$ : ils ont la même distribution limite $\chi^2(J)$.\newline
 
 \item En échantillon fini, ils peuvent donner des résultats différents. Dans le modèle de régression linéaire gaussien avec des restrictions linéaires, on montre que (Berndt et Savin, 1977) :
   \[
@@ -1330,13 +1330,13 @@
 
 \item \textbf{Critère d'Akaike} (AIC, 1973) :
   \[
-  \text{AIC} = -2\mathcal{L}(\hat{\bm{\theta}}) + 2k
+  \text{AIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + 2k
   \]
   où $k$ est le nombre de paramètres estimés.\newline
 
 \item \textbf{Critère bayésien de Schwarz} (BIC, 1978) :
   \[
-  \text{BIC} = -2\mathcal{L}(\hat{\bm{\theta}}) + k\log T
+  \text{BIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + k\log T
   \]\newline
 
 \item On sélectionne le modèle qui \textbf{minimise} le critère. Le BIC pénalise davantage la complexité ($\log T > 2$ dès que $T \geq 8$) et sélectionne des modèles plus parcimonieux.
