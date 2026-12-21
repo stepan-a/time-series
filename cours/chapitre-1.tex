@@ -765,10 +765,12 @@
   \end{pmatrix}
   \]\newline
 
-\item La positivité de la fonction $\rho(h)$ implique que $R(m)$ est une \textbf{matrice définie positive} :
+\item La positivité de la fonction $\rho(h)$ implique que $R(m)$ est une \textbf{matrice semi-définie positive} :
   \[
-  \mathbf{a}' R(m) \mathbf{a} > 0 \quad \forall \mathbf{a} \in \R^m, \mathbf{a} \neq \mathbf{0}
+  \mathbf{a}' R(m) \mathbf{a} \geq 0 \quad \forall \mathbf{a} \in \R^m
   \]
+
+\item Si de plus $\gamma(0) > 0$ et $\rho(h) \to 0$ quand $h \to \infty$, alors $R(m)$ est \textbf{définie positive} pour tout $m$ (inégalité stricte pour $\mathbf{a} \neq \mathbf{0}$).
 
 \end{itemize}
 
@@ -778,7 +780,7 @@
 
 \begin{itemize}
 
-\item $|R(m)| > 0$ pour tout $m \in \N^*$.\newline
+\item Sous ces hypothèses, $|R(m)| > 0$ pour tout $m \in \N^*$ (sinon, seulement $|R(m)| \geq 0$ : par exemple $X_t = Z$ pour tout $t$ donne $\rho(h) = 1$).\newline
 
 \item Application pour $m = 2$ :
   \[
@@ -803,11 +805,15 @@
   |R(3)| > 0 \Leftrightarrow \begin{vmatrix} 1 & \rho(1) & \rho(2) \\ \rho(1) & 1 & \rho(1) \\ \rho(2) & \rho(1) & 1 \end{vmatrix} > 0
   \]\newline
 
-\item Après calcul du déterminant, on obtient la contrainte :\newline
+\item Après calcul du déterminant :
+  \[
+  |R(3)| = \big(1 - \rho(2)\big)\big(1 + \rho(2) - 2\rho(1)^2\big) > 0
+  \]
+  Le mineur formé des lignes et colonnes 1 et 3 donne $|\rho(2)| < 1$, donc $1 - \rho(2) > 0$.\newline
 
 \item Les valeurs possibles de $\rho(2)$ sont contraintes par $\rho(1)$ :
   \[
-  \rho(2) \in \left[2\rho(1)^2 - 1, 1\right)
+  \rho(2) \in \left(2\rho(1)^2 - 1, 1\right)
   \]
 
 \end{itemize}
