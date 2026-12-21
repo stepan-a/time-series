@@ -385,7 +385,7 @@
 \item Les composantes de $\tilde{\mathbf{y}} = \mathbf{L}(\mathbf{y} - \bm{\mu})$ sont :
   \[
   \tilde{y}_1 = \sqrt{1-\phi^2}\,(y_1 - \mu), \quad \tilde{y}_t = (y_t - \mu) - \phi(y_{t-1} - \mu) \;\; \text{pour } t \geq 2
-  \]\newline
+  \]
 
 \item En substituant $\mu = c/(1-\phi)$ :
   \[
@@ -396,7 +396,7 @@
 \item La log-vraisemblance s'écrit alors :
   \[
   \boxed{\mathcal{L}(\bm{\beta}) = -\frac{T}{2}\log(2\pi) - \frac{T}{2}\log(\sigma^2) + \frac{1}{2}\log(1-\phi^2) - \frac{1}{2\sigma^2}\sum_{t=1}^{T} \tilde{y}_t^2}
-  \]\newline
+  \]
 
 \item On retrouve exactement l'expression de la log-vraisemblance exacte obtenue par la décomposition en erreurs de prévision.
 
@@ -1083,12 +1083,12 @@
 \item \textbf{Convergence :}
   \[
   \hat{\bm{\beta}} \xrightarrow{p} \bm{\beta}_0 \quad \text{quand } T \to \infty
-  \]\newline
+  \]
 
 \item \textbf{Normalité asymptotique :}
   \[
   \boxed{\sqrt{T}\left(\hat{\bm{\beta}} - \bm{\beta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathcal{I}(\bm{\beta}_0)^{-1}\right)}
-  \]\newline
+  \]
 
 \item En d'autres termes, pour $T$ grand :
   \[
@@ -1169,17 +1169,17 @@
 \item En pratique, on estime :
   \[
   \hat{\mathbf{A}} = -\frac{1}{T}\mathbf{H}(\hat{\bm{\beta}}) = -\frac{1}{T}\frac{\partial^2 \mathcal{L}}{\partial \bm{\beta}\, \partial \bm{\beta}'}\bigg|_{\hat{\bm{\beta}}}
-  \]\newline
+  \]
 
 \item Et :
   \[
   \hat{\mathbf{B}} = \frac{1}{T}\sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\beta}})}{\partial \bm{\beta}} \frac{\partial \ell_t(\hat{\bm{\beta}})}{\partial \bm{\beta}'}
-  \]\newline
+  \]
 
 \item L'estimateur robuste de la variance est alors :
   \[
   \widehat{\Var}_{\text{rob}}(\hat{\bm{\beta}}) = \frac{1}{T}\hat{\mathbf{A}}^{-1}\hat{\mathbf{B}}\,\hat{\mathbf{A}}^{-1}
-  \]\newline
+  \]
 
 \item Si le modèle est correctement spécifié, $\hat{\mathbf{A}} \approx \hat{\mathbf{B}}$ et on retrouve l'estimateur classique.
 

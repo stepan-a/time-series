@@ -722,7 +722,7 @@
 \item Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc. On définit le processus $(X_t, t \in \Z)$ :
   \[
   X_t = \varepsilon_t - \varepsilon_{t-12}
-  \]\newline
+  \]
 
 \item La fonction d'autocovariance est :
   \[
@@ -731,7 +731,7 @@
   -\sigma^2 & \text{si } h = \pm 12 \\
   0 & \text{sinon}
   \end{cases}
-  \]\newline
+  \]
 
 \item La fonction d'autocorrélation est :
   \[
@@ -828,7 +828,7 @@
 
 \begin{itemize}
 
-\item Soit $(X_t, t \in \Z)$ un processus stochastique stationnaire au second ordre.\newline
+\item Soit $(X_t, t \in \Z)$ un processus stochastique stationnaire au second ordre.
 
 \item On s'intéresse à la meilleure prévision linéaire de $X_t$ étant données les $K$ valeurs précédentes : $X_{t-1}, X_{t-2}, \ldots, X_{t-K}$.\newline
 
@@ -1042,12 +1042,12 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 \item On part de la définition et on intègre contre $e^{i\omega k}$ :
   \[
   \int_{-\pi}^{\pi} f(\omega) e^{i\omega k} \, d\omega = \frac{1}{2\pi} \int_{-\pi}^{\pi} \sum_{h=-\infty}^{+\infty} \gamma(h) e^{-i\omega h} e^{i\omega k} \, d\omega
-  \]\newline
+  \]
 
 \item En intervertissant somme et intégrale :
   \[
   = \frac{1}{2\pi} \sum_{h=-\infty}^{+\infty} \gamma(h) \int_{-\pi}^{\pi} e^{i\omega (k-h)} \, d\omega
-  \]\newline
+  \]
 
 \item Or $\int_{-\pi}^{\pi} e^{i\omega (k-h)} \, d\omega = 2\pi$ si $k = h$, et $0$ sinon (orthogonalité). Donc tous les termes s'annulent sauf celui où $h = k$ :
   \[
@@ -1198,14 +1198,14 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 \item L'\textbf{opérateur retard} $L$ transforme un processus $(X_t, t \in \Z)$ en un processus $(Y_t, t \in \Z)$ tel que :
   \[
   Y_t = LX_t = X_{t-1}
-  \]\newline
+  \]
 
 \item Cet opérateur est linéaire et inversible.\newline
 
 \item Son inverse est l'\textbf{opérateur avance} $F$ :
   \[
   Z_t = FX_t = X_{t+1}
-  \]\newline
+  \]
 
 \item Par construction : $L \cdot F = F \cdot L = 1$.\newline
 
@@ -1402,7 +1402,7 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
   \psi_1 &= 0.8 \cdot 1 = 0.8 \\
   \psi_2 &= 0.8 \cdot 0.8 = 0.64 = 0.8^2 \\
   \psi_k &= 0.8^k
-  \end{align*}\newline
+  \end{align*}
 
 \item On retrouve $(1 - 0.8L)^{-1} = \sum_{k=0}^{\infty} 0.8^k L^k$.
 
@@ -1535,7 +1535,7 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 \item \textbf{Exemple pour $k=2$ :} Si $\Delta^2 Y_t = Z_t$, alors :
   \[
   Y_t = Y_0 + t \cdot \Delta Y_0 + \sum_{s=1}^{t} (t-s+1) Z_s
-  \]\newline
+  \]
 
 \item Ces conditions initiales déterminent le \textbf{niveau} du processus mais n'affectent pas sa dynamique.
 
