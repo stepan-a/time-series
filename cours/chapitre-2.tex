@@ -3277,6 +3277,279 @@ Pour trouver les autocovariances d'un processus ARMA$(p,q)$ :
 
 
 %==============================================================================
+\section{Prévision}
+%==============================================================================
+
+\begin{frame}{Meilleure prévision linéaire}
+
+\begin{itemize}
+
+\item On observe le passé $Y_T, Y_{T-1}, \ldots$ et l'on cherche à prévoir $Y_{T+h}$, pour un \textbf{horizon} $h \geq 1$.\newline
+
+\item La \textbf{meilleure prévision linéaire} est la projection linéaire sur le passé (chapitre 1) :
+  \[
+  \hat{Y}_{T+h|T} = \hat{\E}[Y_{T+h} | Y_T, Y_{T-1}, \ldots]
+  \]
+  C'est la combinaison linéaire du passé qui minimise $\E\big[(Y_{T+h} - \hat{Y}_{T+h|T})^2\big]$. Sous normalité, c'est l'espérance conditionnelle.\newline
+
+\item L'\textbf{erreur de prévision} $e_{T+h|T} = Y_{T+h} - \hat{Y}_{T+h|T}$ n'est pas corrélée avec le passé. À un pas, c'est l'innovation : $e_{T+1|T} = \varepsilon_{T+1}$.\newline
+
+\item Dans toute la section, $(Y_t)$ est un ARMA($p$,$q$) \textbf{stationnaire et inversible}, $\Phi(L) Y_t = \Theta(L) \varepsilon_t$, d'espérance nulle. Sinon, on prévoit $Y_t - \mu$ et on ajoute $\mu$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Prévision à partir de la représentation MA($\infty$)}
+
+\begin{itemize}
+
+\item On sépare chocs futurs et chocs passés dans la représentation MA($\infty$) :
+  \[
+  Y_{T+h} = \underbrace{\sum_{j=0}^{h-1} \psi_j \varepsilon_{T+h-j}}_{\text{chocs futurs}} + \underbrace{\sum_{j=h}^{\infty} \psi_j \varepsilon_{T+h-j}}_{\text{chocs passés}}
+  \]
+
+\item Les chocs futurs ne sont pas corrélés avec le passé de $Y$. Grâce à l'\textbf{inversibilité}, les chocs passés se calculent à partir du passé de $Y$ : $\varepsilon_s = \Theta(L)^{-1}\Phi(L) Y_s$. Donc :
+  \[
+  \hat{Y}_{T+h|T} = \sum_{j=h}^{\infty} \psi_j \varepsilon_{T+h-j}, \qquad e_{T+h|T} = \sum_{j=0}^{h-1} \psi_j \varepsilon_{T+h-j}
+  \]
+
+\item La variance de l'erreur croît avec $h$ vers $\gamma(0)$ : à long terme, on prévoit la moyenne.
+  \[
+  \Var[e_{T+h|T}] = \sigma^2 \sum_{j=0}^{h-1} \psi_j^2 \; \xrightarrow[h \to \infty]{} \; \sigma^2 \sum_{j=0}^{\infty} \psi_j^2 = \gamma(0)
+  \]
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Calcul récursif des prévisions}
+
+\begin{itemize}
+
+\item En pratique, on projette chaque terme de l'équation du modèle à la date $T+h$ :
+  \[
+  \hat{Y}_{T+h|T} = \sum_{i=1}^{p} \phi_i \hat{Y}_{T+h-i|T} + \sum_{j=h}^{q} \theta_j \varepsilon_{T+h-j}
+  \]
+  avec $\hat{Y}_{s|T} = Y_s$ pour $s \leq T$ : les valeurs passées sont connues, et les chocs futurs sont remplacés par leur prévision, nulle.
+
+\item Pour $h > q$, la partie MA disparaît :
+  \[
+  \hat{Y}_{T+h|T} = \phi_1 \hat{Y}_{T+h-1|T} + \cdots + \phi_p \hat{Y}_{T+h-p|T}
+  \]
+  C'est la récurrence des autocovariances : la prévision tend vers la moyenne au rythme des racines de $\Phi$ (exponentielles ou sinusoïdes amorties).
+
+\item Les $\psi_j$, utiles pour la variance, s'obtiennent en identifiant $\Phi(z)\psi(z) = \Theta(z)$ :
+  \[
+  \psi_0 = 1, \qquad \psi_j = \sum_{i=1}^{\min(j,p)} \phi_i \psi_{j-i} + \theta_j \quad (\theta_j = 0 \text{ pour } j > q)
+  \]
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exemples : AR(1) et MA(1)}
+
+\begin{itemize}
+
+\item \textbf{AR(1)} $Y_t = \phi Y_{t-1} + \varepsilon_t$ : $\psi_j = \phi^j$, et
+  \[
+  \hat{Y}_{T+h|T} = \phi^h Y_T, \qquad \Var[e_{T+h|T}] = \sigma^2 \frac{1 - \phi^{2h}}{1 - \phi^2} \xrightarrow[h \to \infty]{} \frac{\sigma^2}{1 - \phi^2} = \gamma(0)
+  \]
+  La prévision revient géométriquement vers la moyenne.\newline
+
+\item \textbf{MA(1)} $Y_t = \varepsilon_t + \theta \varepsilon_{t-1}$ : $\psi_0 = 1$, $\psi_1 = \theta$, $\psi_j = 0$ pour $j \geq 2$, et
+  \[
+  \hat{Y}_{T+1|T} = \theta \varepsilon_T, \qquad \hat{Y}_{T+h|T} = 0 \text{ pour } h \geq 2
+  \]
+  \[
+  \Var[e_{T+1|T}] = \sigma^2, \qquad \Var[e_{T+h|T}] = (1 + \theta^2)\sigma^2 = \gamma(0) \text{ pour } h \geq 2
+  \]
+  Le choc $\varepsilon_T = \sum_{j \geq 0} (-\theta)^j Y_{T-j}$ se calcule à partir du passé ($|\theta| < 1$). Au-delà d'un pas, le passé n'apporte plus rien : la mémoire du MA(1) est d'une période.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exemple : ARMA(1,1)}
+
+\begin{itemize}
+
+\item $Y_t = \phi Y_{t-1} + \varepsilon_t + \theta \varepsilon_{t-1}$, avec $|\phi| < 1$ et $|\theta| < 1$.\newline
+
+\item \textbf{Prévisions :} à un pas, la partie MA intervient encore ; au-delà, seule la partie AR reste :
+  \[
+  \hat{Y}_{T+1|T} = \phi Y_T + \theta \varepsilon_T, \qquad \hat{Y}_{T+h|T} = \phi^{h-1} \hat{Y}_{T+1|T} \quad (h \geq 1)
+  \]
+
+\item \textbf{Coefficients :} $\psi_0 = 1$ et $\psi_j = \phi^{j-1}(\phi + \theta)$ pour $j \geq 1$.\newline
+
+\item \textbf{Variance de l'erreur :}
+  \[
+  \Var[e_{T+h|T}] = \sigma^2 \left[ 1 + (\phi + \theta)^2 \frac{1 - \phi^{2(h-1)}}{1 - \phi^2} \right] \xrightarrow[h \to \infty]{} \sigma^2 \frac{1 + 2\phi\theta + \theta^2}{1 - \phi^2} = \gamma(0)
+  \]
+  On retrouve bien la variance de l'ARMA(1,1) calculée plus haut.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Intervalles de prévision}
+
+\begin{itemize}
+
+\item Si les $\varepsilon_t$ sont \textbf{gaussiens}, l'erreur de prévision est gaussienne :
+  \[
+  e_{T+h|T} \sim N\Big(0, \; \sigma^2 \sum_{j=0}^{h-1} \psi_j^2\Big)
+  \]
+
+\item L'\textbf{intervalle de prévision} à 95\% est donc :
+  \[
+  \hat{Y}_{T+h|T} \pm 1{,}96 \, \sigma \sqrt{\sum_{j=0}^{h-1} \psi_j^2}
+  \]
+  Il s'élargit avec $h$ et tend vers l'intervalle inconditionnel $\pm 1{,}96 \sqrt{\gamma(0)}$.\newline
+
+\item \textbf{En pratique}, $\phi_i$, $\theta_j$ et $\sigma^2$ sont \textbf{estimés} (chapitre 3) et remplacés par leurs estimations. L'intervalle ainsi calculé ignore l'incertitude sur les paramètres : il est un peu trop étroit, surtout en petit échantillon.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Mise à jour des prévisions}
+
+\begin{itemize}
+
+\item Quand $Y_{T+1}$ est observé, on peut réviser la prévision de $Y_{T+h}$. D'après la représentation MA($\infty$) :
+  \[
+  \hat{Y}_{T+h|T+1} = \sum_{j=h-1}^{\infty} \psi_j \varepsilon_{T+h-j} = \hat{Y}_{T+h|T} + \psi_{h-1} \varepsilon_{T+1}
+  \]
+
+\item La \textbf{révision} est proportionnelle à la surprise $\varepsilon_{T+1} = Y_{T+1} - \hat{Y}_{T+1|T}$ :
+  \[
+  \hat{Y}_{T+h|T+1} - \hat{Y}_{T+h|T} = \psi_{h-1} \big( Y_{T+1} - \hat{Y}_{T+1|T} \big)
+  \]
+
+\item Le coefficient $\psi_{h-1}$ mesure l'effet d'un choc sur la valeur $h-1$ périodes plus tard : c'est la \textbf{fonction de réponse} du processus.\newline
+
+\item Une prévision parfaitement réalisée ($\varepsilon_{T+1} = 0$) n'entraîne aucune révision.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{En pratique : un échantillon fini}
+
+\begin{itemize}
+
+\item On n'observe que $Y_1, \ldots, Y_T$ : les chocs $\varepsilon_s$ ne sont pas connus exactement.\newline
+
+\item \textbf{Approximation conditionnelle :} on pose $\hat{\varepsilon}_s = 0$ et $Y_s = 0$ pour $s \leq 0$, puis on calcule récursivement
+  \[
+  \hat{\varepsilon}_t = Y_t - \sum_{i=1}^{p} \phi_i Y_{t-i} - \sum_{j=1}^{q} \theta_j \hat{\varepsilon}_{t-j}, \quad t = 1, \ldots, T
+  \]
+  C'est la récursion de la vraisemblance conditionnelle (chapitre 3). Grâce à l'inversibilité, l'erreur due à l'initialisation disparaît géométriquement.\newline
+
+\item On utilise ensuite les $\hat{\varepsilon}_t$ dans la récursion des prévisions.\newline
+
+\item \textbf{Version exacte :} la projection sur $Y_1, \ldots, Y_T$ seulement est fournie par le \textbf{filtre de Kalman} (chapitre 4), qui traite aussi les données manquantes.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exemple : prévision d'un AR(2) à racines complexes}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth,
+    height=5.6cm,
+    xmin=0.5, xmax=46.5,
+    ymin=-7, ymax=7.5,
+    axis x line=bottom,
+    axis y line=left,
+    xtick={30}, xticklabels={$T$},
+    ytick={-4,0,4},
+    tick label style={font=\scriptsize},
+    clip=false,
+]
+\addplot[fill=darkred!12, draw=none] coordinates {(30,4.83) (31,6.57) (32,5.20) (33,2.74) (34,1.11) (35,1.22) (36,2.55) (37,3.99) (38,4.84) (39,4.92) (40,4.43) (41,3.78) (42,3.35) (43,3.30) (44,3.55) (45,3.88) (46,4.10) (46,-3.64) (45,-3.86) (44,-4.18) (43,-4.41) (42,-4.35) (41,-3.92) (40,-3.23) (39,-2.66) (38,-2.69) (37,-3.54) (36,-4.83) (35,-5.79) (34,-5.67) (33,-4.04) (32,-0.92) (31,2.65) (30,4.83)} -- cycle;
+\addplot[darkred!50, densely dashed, thin] coordinates {(30,4.83) (31,6.57) (32,5.20) (33,2.74) (34,1.11) (35,1.22) (36,2.55) (37,3.99) (38,4.84) (39,4.92) (40,4.43) (41,3.78) (42,3.35) (43,3.30) (44,3.55) (45,3.88) (46,4.10)};
+\addplot[darkred!50, densely dashed, thin] coordinates {(30,4.83) (31,2.65) (32,-0.92) (33,-4.04) (34,-5.67) (35,-5.79) (36,-4.83) (37,-3.54) (38,-2.69) (39,-2.66) (40,-3.23) (41,-3.92) (42,-4.35) (43,-4.41) (44,-4.18) (45,-3.86) (46,-3.64)};
+\addplot[gray, dotted] coordinates {(31,3.87) (46,3.87)};
+\addplot[gray, dotted] coordinates {(31,-3.87) (46,-3.87)} node[right, font=\scriptsize] {$\pm 1{,}96\sqrt{\gamma(0)}$};
+\addplot[gray!50, dotted] coordinates {(0.5,0) (46,0)};
+\addplot[gray, densely dotted] coordinates {(30,-7) (30,7.5)};
+\addplot[darkblue, thick, mark=*, mark size=1.2pt] coordinates {(1,-0.74) (2,-1.14) (3,-0.26) (4,1.30) (5,0.51) (6,-0.62) (7,-1.75) (8,-0.72) (9,0.98) (10,1.76) (11,0.69) (12,-1.56) (13,-3.55) (14,-4.33) (15,-1.57) (16,2.97) (17,3.54) (18,2.68) (19,-0.47) (20,-3.71) (21,-4.48) (22,-1.29) (23,1.36) (24,2.76) (25,0.87) (26,-2.77) (27,-5.32) (28,-2.28) (29,1.71) (30,4.83)};
+\addplot[darkred, thick, dashed, mark=*, mark size=1.2pt] coordinates {(30,4.83) (31,4.61) (32,2.14) (33,-0.65) (34,-2.28) (35,-2.28) (36,-1.14) (37,0.23) (38,1.07) (39,1.13) (40,0.60) (41,-0.07) (42,-0.50) (43,-0.56) (44,-0.32) (45,0.01) (46,0.23)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+{\small $Y_t = 1{,}2\,Y_{t-1} - 0{,}7\,Y_{t-2} + \varepsilon_t$, $\sigma^2 = 1$ : racines complexes de module $1/\sqrt{0{,}7}$, cycle d'environ 8 périodes. La prévision (en rouge) prolonge le cycle en l'amortissant, et l'intervalle à 95\% s'élargit jusqu'à l'intervalle inconditionnel.}
+
+\end{frame}
+
+\begin{frame}{Prévision d'une marche aléatoire}
+
+\begin{itemize}
+
+\item La marche aléatoire $Y_t = Y_{t-1} + \varepsilon_t$ est intégrée d'ordre 1 (chapitre 1). On a :
+  \[
+  Y_{T+h} = Y_T + \varepsilon_{T+1} + \varepsilon_{T+2} + \cdots + \varepsilon_{T+h}
+  \]
+
+\item Donc :
+  \[
+  \hat{Y}_{T+h|T} = Y_T, \qquad \Var[e_{T+h|T}] = h\, \sigma^2 \xrightarrow[h \to \infty]{} +\infty
+  \]
+
+\item \textbf{Contraste avec le cas stationnaire :}
+  \begin{itemize}
+  \item la prévision est \textbf{plate} : elle ne revient vers aucune moyenne ;
+  \item l'intervalle de prévision s'élargit comme $\sqrt{h}$, \textbf{sans limite} ;
+  \item un choc a un effet \textbf{permanent} : $\psi_j = 1$ pour tout $j$, et $\sum_j \psi_j^2 = +\infty$.
+  \end{itemize}
+
+\item Si $\Delta Y_t$ est un ARMA stationnaire, on prévoit $\Delta Y_{T+1}, \ldots, \Delta Y_{T+h}$, puis on cumule les prévisions : $\hat{Y}_{T+h|T} = Y_T + \sum_{k=1}^{h} \widehat{\Delta Y}_{T+k|T}$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Marche aléatoire : illustration}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.92\linewidth,
+    height=5.6cm,
+    xmin=0.5, xmax=46.5,
+    ymin=-5, ymax=12,
+    axis x line=bottom,
+    axis y line=left,
+    xtick={30}, xticklabels={$T$},
+    ytick={0,4,8},
+    tick label style={font=\scriptsize},
+    clip=false,
+]
+\addplot[fill=darkred!12, draw=none] coordinates {(30,3.74) (31,5.70) (32,6.51) (33,7.13) (34,7.66) (35,8.12) (36,8.54) (37,8.93) (38,9.28) (39,9.62) (40,9.94) (41,10.24) (42,10.53) (43,10.81) (44,11.07) (45,11.33) (46,11.58) (46,-4.10) (45,-3.85) (44,-3.59) (43,-3.33) (42,-3.05) (41,-2.76) (40,-2.46) (39,-2.14) (38,-1.80) (37,-1.45) (36,-1.06) (35,-0.64) (34,-0.18) (33,0.35) (32,0.97) (31,1.78) (30,3.74)} -- cycle;
+\addplot[darkred!50, densely dashed, thin, smooth] coordinates {(30,3.74) (31,5.70) (32,6.51) (33,7.13) (34,7.66) (35,8.12) (36,8.54) (37,8.93) (38,9.28) (39,9.62) (40,9.94) (41,10.24) (42,10.53) (43,10.81) (44,11.07) (45,11.33) (46,11.58)};
+\addplot[darkred!50, densely dashed, thin, smooth] coordinates {(30,3.74) (31,1.78) (32,0.97) (33,0.35) (34,-0.18) (35,-0.64) (36,-1.06) (37,-1.45) (38,-1.80) (39,-2.14) (40,-2.46) (41,-2.76) (42,-3.05) (43,-3.33) (44,-3.59) (45,-3.85) (46,-4.10)};
+\addplot[gray, densely dotted] coordinates {(30,-5) (30,12)};
+\addplot[darkblue, thick, mark=*, mark size=1.2pt] coordinates {(1,4.04) (2,1.49) (3,1.90) (4,1.34) (5,0.88) (6,0.67) (7,-1.35) (8,-1.58) (9,-2.45) (10,0.87) (11,1.10) (12,0.75) (13,0.47) (14,-0.20) (15,-1.26) (16,-1.65) (17,-1.17) (18,-1.41) (19,-0.45) (20,-0.65) (21,-0.62) (22,0.92) (23,1.47) (24,0.96) (25,0.78) (26,1.32) (27,3.26) (28,2.99) (29,2.74) (30,3.74)};
+\addplot[darkred, thick, dashed] coordinates {(30,3.74) (46,3.74)} node[right, font=\scriptsize] {$\hat{Y}_{T+h|T} = Y_T$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+{\small $Y_t = Y_{t-1} + \varepsilon_t$, $\sigma^2 = 1$. La prévision reste au dernier niveau observé, et l'intervalle à 95\%, $Y_T \pm 1{,}96\,\sigma\sqrt{h}$, s'élargit sans limite.}
+
+\end{frame}
+
+%==============================================================================
 \section{Résumé et comparaison}
 %==============================================================================
 
