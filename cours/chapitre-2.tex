@@ -766,7 +766,7 @@ avec $\theta_0 = 1$ et $(\theta_i)_{i \geq 0}$ une suite \textbf{absolument somm
 \boxed{\gamma(h) = \sigma^2 \sum_{i=0}^{\infty} \theta_i \theta_{i+h}}
 \]
 
-\item \textbf{Propriété :} La fonction d'autocovariance (et donc d'autocorrélation) est \textbf{non nulle pour tout $h$}.
+\item \textbf{Propriété :} En général, la fonction d'autocovariance (et donc d'autocorrélation) ne s'annule pas au-delà d'un rang fini, contrairement au MA($q$), qui est le cas particulier $\theta_i = 0$ pour $i > q$.
 
 \end{itemize}
 \end{frame}
@@ -1842,7 +1842,7 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 
 \begin{itemize}
 
-\item \textbf{Remarque :} Comme pour le modèle AR(1), la fonction d'autocovariance est \textbf{non nulle} à tout ordre et converge vers 0 (si $\varphi_1$ et $\varphi_2$ sont tels que le modèle est stable).\newline
+\item \textbf{Remarque :} Comme pour le modèle AR(1), la fonction d'autocovariance ne s'annule pas à partir d'un certain rang et converge vers 0 (si $\varphi_1$ et $\varphi_2$ sont tels que le modèle est stable). Certaines autocovariances peuvent être nulles : si $\varphi_1 = 0$, $\gamma(h) = 0$ pour tout $h$ impair.\newline
 
 \item La fonction d'autocorrélation est :
 \[
@@ -3284,7 +3284,8 @@ Stationnarité & Toujours & Racines $> 1$ & Racines AR $> 1$ \\
 \hline
 Inversibilité & Racines $> 1$ & Toujours & Racines MA $> 1$ \\
 \hline
-$\gamma(h) = 0$ pour & $h > q$ & Jamais & Jamais \\
+$\gamma(h)$ nulle au-delà & Oui & Non & Non \\
+d'un rang & ($h > q$) & & \\
 \hline
 Décroissance & Coupure & Géométrique & Géométrique \\
 de $\gamma(h)$ & nette & & (après $h > q$) \\
@@ -3303,7 +3304,7 @@ Pour un ARMA($p$,$q$), la dynamique de retour à zéro de l'autocovariance est g
 
 \item \textbf{MA($q$)} : autocorrélation nulle au-delà du rang $q$, toujours stationnaire.\newline
 
-\item \textbf{AR($p$)} : autocorrélation non nulle à tout ordre, décroissance géométrique.
+\item \textbf{AR($p$)} : autocorrélation qui ne s'annule pas au-delà d'un rang fini, décroissance géométrique.
   \begin{itemize}
   \item Stationnaire si racines du polynôme retard $> 1$ en module\newline
   \item Pour $p \geq 3$ : pas de condition explicite simple
