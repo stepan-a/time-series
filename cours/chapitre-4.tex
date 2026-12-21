@@ -99,10 +99,10 @@
 
 \item \textbf{Équation d'état} (transition) :
   \[
-  \bm{\alpha}_t = \bm{T}_t \bm{\alpha}_{t-1} + \bm{c}_t + \bm{R}_t \bm{\eta}_t, \quad \bm{\eta}_t \sim N(\bm{0}, \bm{Q}_t)
+  \bm{\alpha}_t = \bm{G}_t \bm{\alpha}_{t-1} + \bm{c}_t + \bm{R}_t \bm{\eta}_t, \quad \bm{\eta}_t \sim N(\bm{0}, \bm{Q}_t)
   \]\newline
 
-\item \textbf{Dimensions :} $\bm{y}_t \in \R^p$ (observations), $\bm{\alpha}_t \in \R^m$ (état), $\bm{\varepsilon}_t \in \R^p$, $\bm{\eta}_t \in \R^r$.
+\item \textbf{Dimensions :} $\bm{y}_t \in \R^n$ (observations), $\bm{\alpha}_t \in \R^m$ (état), $\bm{\varepsilon}_t \in \R^n$, $\bm{\eta}_t \in \R^r$.
 
 \end{itemize}
 
@@ -114,10 +114,10 @@
 
 \item \textbf{Matrices du système :}
   \begin{itemize}
-  \item $\bm{Z}_t$ : matrice de mesure $(p \times m)$,
-  \item $\bm{T}_t$ : matrice de transition $(m \times m)$,
+  \item $\bm{Z}_t$ : matrice de mesure $(n \times m)$,
+  \item $\bm{G}_t$ : matrice de transition $(m \times m)$,
   \item $\bm{R}_t$ : matrice de sélection des perturbations $(m \times r)$,
-  \item $\bm{H}_t$ : matrice de variance des erreurs de mesure $(p \times p)$,
+  \item $\bm{H}_t$ : matrice de variance des erreurs de mesure $(n \times n)$,
   \item $\bm{Q}_t$ : matrice de variance des perturbations d'état $(r \times r)$,
   \item $\bm{d}_t$, $\bm{c}_t$ : termes déterministes.\newline
   \end{itemize}
@@ -155,9 +155,9 @@
     \node at (7,-2) {$\cdots$};
     \node[obs] (yT) at (9,-2) {$\bm{y}_T$};
 
-    \draw[arrow] (a0) -- node[above, font=\small] {$\bm{T}_1$} (a1);
-    \draw[arrow] (a1) -- node[above, font=\small] {$\bm{T}_2$} (a2);
-    \draw[arrow] (a2) -- node[above, font=\small] {$\bm{T}_3$} (a3);
+    \draw[arrow] (a0) -- node[above, font=\small] {$\bm{G}_1$} (a1);
+    \draw[arrow] (a1) -- node[above, font=\small] {$\bm{G}_2$} (a2);
+    \draw[arrow] (a2) -- node[above, font=\small] {$\bm{G}_3$} (a3);
     \draw[arrow] (a3) -- (6.5,0);
     \draw[arrow] (7.5,0) -- (aT);
 
@@ -190,7 +190,7 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
 
 \item \textbf{Représentation état-mesure :} État $\alpha_t = \mu_t$ (scalaire, $m = 1$).
   \[
-  Z = 1, \quad T = 1, \quad R = 1, \quad H = \sigma_\varepsilon^2, \quad Q = \sigma_\eta^2, \quad d = c = 0
+  Z = 1, \quad G = 1, \quad R = 1, \quad H = \sigma_\varepsilon^2, \quad Q = \sigma_\eta^2, \quad d = c = 0
   \]\newline
 
 \item Ce modèle décompose la série en une \textbf{tendance stochastique} $\mu_t$ et un \textbf{bruit de mesure} $\varepsilon_t$.
@@ -211,7 +211,7 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
 \item \textbf{Représentation état-mesure :} Vecteur d'état $\bm{\alpha}_t = (\mu_t, \nu_t)'$.
   \[
   \bm{Z} = \begin{pmatrix} 1 & 0 \end{pmatrix}, \quad
-  \bm{T} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad
+  \bm{G} = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \quad
   \bm{R} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
   \]
   \[
@@ -237,7 +237,7 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
   \item Équation de mesure : $y_t = \alpha_t$ (observation parfaite, $H = 0$),
   \item Équation d'état : $\alpha_t = \phi \alpha_{t-1} + \eta_t$.
   \end{itemize}
-  Matrices : $Z = 1$, $T = \phi$, $R = 1$, $H = 0$, $Q = \sigma^2$.\newline
+  Matrices : $Z = 1$, $G = \phi$, $R = 1$, $H = 0$, $Q = \sigma^2$.\newline
 
 \item \textbf{Remarque :} Ici, l'état est directement observable ($H = 0$). Le filtre de Kalman se réduit à l'équation de récurrence de l'AR(1).
 
@@ -257,7 +257,7 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
 \item \textbf{Représentation état-mesure} (forme compagnon) : vecteur d'état $\bm{\alpha}_t = (y_t, y_{t-1}, \ldots, y_{t-p+1})'$.
   \[
   \bm{Z} = \begin{pmatrix} 1 & 0 & \cdots & 0 \end{pmatrix}, \quad
-  \bm{T} = \begin{pmatrix}
+  \bm{G} = \begin{pmatrix}
       \phi_1 & \phi_2 & \cdots & \phi_{p-1} & \phi_p \\
       1 & 0 & \cdots & 0 & 0 \\
       0 & 1 & \cdots & 0 & 0 \\
@@ -286,7 +286,7 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
   \bm{Z} = \begin{pmatrix} 1 & \theta_1 & \theta_2 & \cdots & \theta_q \end{pmatrix}
   \]
   \[
-  \bm{T} = \begin{pmatrix}
+  \bm{G} = \begin{pmatrix}
       0 & 0 & \cdots & 0 & 0 \\
       1 & 0 & \cdots & 0 & 0 \\
       0 & 1 & \cdots & 0 & 0 \\
@@ -311,10 +311,10 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
   y_t = \phi y_{t-1} + \eta_t + \theta \eta_{t-1}, \quad |\phi| < 1
   \]\newline
 
-\item \textbf{Représentation état-mesure} (Harvey, 1989) : dimension $r = \max(1, 1+1) = 2$, vecteur d'état $\bm{\alpha}_t \in \R^2$.
+\item \textbf{Représentation état-mesure} (Harvey, 1989) : dimension $m = \max(1, 1+1) = 2$, vecteur d'état $\bm{\alpha}_t \in \R^2$.
   \[
   \bm{Z} = \begin{pmatrix} 1 & 0 \end{pmatrix}, \quad
-  \bm{T} = \begin{pmatrix} \phi & 1 \\ 0 & 0 \end{pmatrix}, \quad
+  \bm{G} = \begin{pmatrix} \phi & 1 \\ 0 & 0 \end{pmatrix}, \quad
   \bm{R} = \begin{pmatrix} 1 \\ \theta \end{pmatrix}
   \]\newline
 
@@ -350,18 +350,18 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
 
 \begin{itemize}
 
-\item Pour $y_t - \sum_{i=1}^p \phi_i y_{t-i} = \eta_t + \sum_{j=1}^q \theta_j \eta_{t-j}$, on pose $r = \max(p, q+1)$ et $\bm{\alpha}_t \in \R^r$.\newline
+\item Pour $y_t - \sum_{i=1}^p \phi_i y_{t-i} = \eta_t + \sum_{j=1}^q \theta_j \eta_{t-j}$, on pose $m = \max(p, q+1)$ et $\bm{\alpha}_t \in \R^m$.\newline
 
 \item Les matrices sont :
   \[
-  \bm{T} = \begin{pmatrix}
+  \bm{G} = \begin{pmatrix}
       \phi_1 & 1 & 0 & \cdots & 0 \\
       \phi_2 & 0 & 1 & \cdots & 0 \\
       \vdots & & & \ddots & \\
-      \phi_{r-1} & 0 & 0 & \cdots & 1 \\
-      \phi_r & 0 & 0 & \cdots & 0
+      \phi_{m-1} & 0 & 0 & \cdots & 1 \\
+      \phi_m & 0 & 0 & \cdots & 0
   \end{pmatrix}, \quad
-  \bm{R} = \begin{pmatrix} 1 \\ \theta_1 \\ \vdots \\ \theta_{r-1} \end{pmatrix}
+  \bm{R} = \begin{pmatrix} 1 \\ \theta_1 \\ \vdots \\ \theta_{m-1} \end{pmatrix}
   \]
   avec $\phi_j = 0$ pour $j > p$ et $\theta_j = 0$ pour $j > q$.\newline
 
@@ -383,7 +383,7 @@ Les états forment une \textbf{chaîne de Markov}, les observations sont conditi
 \item \textbf{Représentation état-mesure :} Vecteur d'état $\bm{\alpha}_t = (\gamma_t, \gamma_{t-1}, \ldots, \gamma_{t-s+2})'$ (dimension $s-1$).
   \[
   \bm{Z} = \begin{pmatrix} 1 & 0 & \cdots & 0 \end{pmatrix}, \quad
-  \bm{T} = \begin{pmatrix}
+  \bm{G} = \begin{pmatrix}
       -1 & -1 & \cdots & -1 & -1 \\
       1 & 0 & \cdots & 0 & 0 \\
       0 & 1 & \cdots & 0 & 0 \\
@@ -458,8 +458,8 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
 
 \item \textbf{Étape de prédiction :}
   \begin{align*}
-  \bm{a}_{t|t-1} &= \bm{T}_t \bm{a}_{t-1|t-1} + \bm{c}_t \\
-  \bm{P}_{t|t-1} &= \bm{T}_t \bm{P}_{t-1|t-1} \bm{T}_t' + \bm{R}_t \bm{Q}_t \bm{R}_t'
+  \bm{a}_{t|t-1} &= \bm{G}_t \bm{a}_{t-1|t-1} + \bm{c}_t \\
+  \bm{P}_{t|t-1} &= \bm{G}_t \bm{P}_{t-1|t-1} \bm{G}_t' + \bm{R}_t \bm{Q}_t \bm{R}_t'
   \end{align*}
 
 \end{itemize}
@@ -550,16 +550,16 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
 
 \item \textbf{Hypothèse de récurrence :} $\bm{\alpha}_{t-1} | Y_{t-1} \sim N(\bm{a}_{t-1|t-1}, \bm{P}_{t-1|t-1})$.\newline
 
-\item Par l'équation d'état : $\bm{\alpha}_t = \bm{T}_t \bm{\alpha}_{t-1} + \bm{c}_t + \bm{R}_t \bm{\eta}_t$.\newline
+\item Par l'équation d'état : $\bm{\alpha}_t = \bm{G}_t \bm{\alpha}_{t-1} + \bm{c}_t + \bm{R}_t \bm{\eta}_t$.\newline
 
 \item \textbf{Espérance conditionnelle :}
   \[
-  \bm{a}_{t|t-1} = \E[\bm{\alpha}_t | Y_{t-1}] = \bm{T}_t \bm{a}_{t-1|t-1} + \bm{c}_t
+  \bm{a}_{t|t-1} = \E[\bm{\alpha}_t | Y_{t-1}] = \bm{G}_t \bm{a}_{t-1|t-1} + \bm{c}_t
   \]\newline
 
 \item \textbf{Variance conditionnelle} (indépendance de $\bm{\eta}_t$ et $Y_{t-1}$) :
   \[
-  \bm{P}_{t|t-1} = \Var[\bm{\alpha}_t | Y_{t-1}] = \bm{T}_t \bm{P}_{t-1|t-1} \bm{T}_t' + \bm{R}_t \bm{Q}_t \bm{R}_t'
+  \bm{P}_{t|t-1} = \Var[\bm{\alpha}_t | Y_{t-1}] = \bm{G}_t \bm{P}_{t-1|t-1} \bm{G}_t' + \bm{R}_t \bm{Q}_t \bm{R}_t'
   \]
 
 \end{itemize}
@@ -693,13 +693,13 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
 
 \begin{itemize}
 
-\item \textbf{Cas stationnaire.} Si les valeurs propres de $\bm{T}$ ont un module $< 1$ :
+\item \textbf{Cas stationnaire.} Si les valeurs propres de $\bm{G}$ ont un module $< 1$ :
   \[
-  \bm{a}_{0|0} = \bm{0}, \quad \bm{P}_{0|0} \text{ solution de } \bm{P} = \bm{T} \bm{P} \bm{T}' + \bm{R} \bm{Q} \bm{R}'
+  \bm{a}_{0|0} = \bm{0}, \quad \bm{P}_{0|0} \text{ solution de } \bm{P} = \bm{G} \bm{P} \bm{G}' + \bm{R} \bm{Q} \bm{R}'
   \]
   C'est une équation de Lyapunov, résolue par :
   \[
-  \mathrm{vec}(\bm{P}) = (\bm{I} - \bm{T} \otimes \bm{T})^{-1} \mathrm{vec}(\bm{R} \bm{Q} \bm{R}')
+  \mathrm{vec}(\bm{P}) = (\bm{I} - \bm{G} \otimes \bm{G})^{-1} \mathrm{vec}(\bm{R} \bm{Q} \bm{R}')
   \]\newline
 
 \item \textbf{Cas non stationnaire} (initialisation diffuse) :
@@ -755,7 +755,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Récurrence arrière} pour $t = T-1, T-2, \ldots, 0$ :
   \begin{align*}
-  \bm{J}_t &= \bm{P}_{t|t} \bm{T}_{t+1}' \bm{P}_{t+1|t}^{-1} & &\text{(gain de lissage)} \\
+  \bm{J}_t &= \bm{P}_{t|t} \bm{G}_{t+1}' \bm{P}_{t+1|t}^{-1} & &\text{(gain de lissage)} \\
   \bm{a}_{t|T} &= \bm{a}_{t|t} + \bm{J}_t (\bm{a}_{t+1|T} - \bm{a}_{t+1|t}) \\
   \bm{P}_{t|T} &= \bm{P}_{t|t} + \bm{J}_t (\bm{P}_{t+1|T} - \bm{P}_{t+1|t}) \bm{J}_t'
   \end{align*}\newline
@@ -774,15 +774,15 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Étape 1 :} Le couple $(\bm{\alpha}_t, \bm{\alpha}_{t+1})$ sachant $Y_t$ suit :
   \[
-  \begin{pmatrix} \bm{\alpha}_t \\ \bm{\alpha}_{t+1} \end{pmatrix} \bigg| Y_t \sim N\!\left( \begin{pmatrix} \bm{a}_{t|t} \\ \bm{a}_{t+1|t} \end{pmatrix}, \begin{pmatrix} \bm{P}_{t|t} & \bm{P}_{t|t}\bm{T}_{t+1}' \\ \bm{T}_{t+1}\bm{P}_{t|t} & \bm{P}_{t+1|t} \end{pmatrix} \right)
+  \begin{pmatrix} \bm{\alpha}_t \\ \bm{\alpha}_{t+1} \end{pmatrix} \bigg| Y_t \sim N\!\left( \begin{pmatrix} \bm{a}_{t|t} \\ \bm{a}_{t+1|t} \end{pmatrix}, \begin{pmatrix} \bm{P}_{t|t} & \bm{P}_{t|t}\bm{G}_{t+1}' \\ \bm{G}_{t+1}\bm{P}_{t|t} & \bm{P}_{t+1|t} \end{pmatrix} \right)
   \]
-  car $\Cov(\bm{\alpha}_t, \bm{\alpha}_{t+1}|Y_t) = \Cov(\bm{\alpha}_t, \bm{T}_{t+1}\bm{\alpha}_t|Y_t) = \bm{P}_{t|t}\bm{T}_{t+1}'$.\newline
+  car $\Cov(\bm{\alpha}_t, \bm{\alpha}_{t+1}|Y_t) = \Cov(\bm{\alpha}_t, \bm{G}_{t+1}\bm{\alpha}_t|Y_t) = \bm{P}_{t|t}\bm{G}_{t+1}'$.\newline
 
 \item \textbf{Étape 2 :} Par le lemme gaussien :
   \[
   \bm{\alpha}_t | (\bm{\alpha}_{t+1}, Y_t) \sim N\!\left( \bm{a}_{t|t} + \bm{J}_t (\bm{\alpha}_{t+1} - \bm{a}_{t+1|t}), \; \bm{P}_{t|t} - \bm{J}_t \bm{P}_{t+1|t} \bm{J}_t' \right)
   \]
-  où $\bm{J}_t = \bm{P}_{t|t} \bm{T}_{t+1}' \bm{P}_{t+1|t}^{-1}$.
+  où $\bm{J}_t = \bm{P}_{t|t} \bm{G}_{t+1}' \bm{P}_{t+1|t}^{-1}$.
 
 \end{itemize}
 
@@ -844,7 +844,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item Puisque $\bm{y}_t | Y_{t-1} \sim N(\bm{Z}_t \bm{a}_{t|t-1} + \bm{d}_t, \bm{F}_t)$, on a :
   \[
-  f(\bm{y}_t | Y_{t-1}) = (2\pi)^{-p/2} |\bm{F}_t|^{-1/2} \exp\!\left( -\frac{1}{2} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t \right)
+  f(\bm{y}_t | Y_{t-1}) = (2\pi)^{-n/2} |\bm{F}_t|^{-1/2} \exp\!\left( -\frac{1}{2} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t \right)
   \]
 
 \end{itemize}
@@ -857,12 +857,12 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item La \textbf{log-vraisemblance} s'écrit :
   \[
-  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{pT}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log |\bm{F}_t| - \frac{1}{2} \sum_{t=1}^{T} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t}
+  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{nT}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log |\bm{F}_t| - \frac{1}{2} \sum_{t=1}^{T} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t}
   \]\newline
 
 \item Pour évaluer $\mathcal{L}(\bm{\beta})$, il suffit d'exécuter le \textbf{filtre de Kalman} qui produit les innovations $\bm{v}_t$ et leurs variances $\bm{F}_t$.\newline
 
-\item \textbf{Cas scalaire} ($p=1$) :
+\item \textbf{Cas scalaire} ($n=1$) :
   \[
   \mathcal{L}(\bm{\beta}) = -\frac{T}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log F_t - \frac{1}{2} \sum_{t=1}^{T} \frac{v_t^2}{F_t}
   \]
@@ -877,7 +877,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item Si $\bm{Q} = \sigma^2 \bm{Q}^*$ et $\bm{H} = \sigma^2 \bm{H}^*$, la condition du premier ordre par rapport à $\sigma^2$ donne :
   \[
-  \hat{\sigma}^2(\bm{\beta}^*) = \frac{1}{pT} \sum_{t=1}^{T} v_t^{*\prime} F_t^{*-1} v_t^*
+  \hat{\sigma}^2(\bm{\beta}^*) = \frac{1}{nT} \sum_{t=1}^{T} v_t^{*\prime} F_t^{*-1} v_t^*
   \]
   où les quantités $*$ sont calculées avec $\sigma^2 = 1$.\newline
 
@@ -967,8 +967,8 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Prévision de l'état} (pour $h \geq 1$) :
   \begin{align*}
-  \bm{a}_{T+h|T} &= \bm{T}_{T+h} \bm{a}_{T+h-1|T} + \bm{c}_{T+h} \\
-  \bm{P}_{T+h|T} &= \bm{T}_{T+h} \bm{P}_{T+h-1|T} \bm{T}_{T+h}' + \bm{R}_{T+h} \bm{Q}_{T+h} \bm{R}_{T+h}'
+  \bm{a}_{T+h|T} &= \bm{G}_{T+h} \bm{a}_{T+h-1|T} + \bm{c}_{T+h} \\
+  \bm{P}_{T+h|T} &= \bm{G}_{T+h} \bm{P}_{T+h-1|T} \bm{G}_{T+h}' + \bm{R}_{T+h} \bm{Q}_{T+h} \bm{R}_{T+h}'
   \end{align*}
   Initialisation : $\bm{a}_{T|T}$, $\bm{P}_{T|T}$ (issus du filtre).\newline
 
@@ -1008,14 +1008,14 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{itemize}
 
-\item Si $\bm{T}_t = \bm{T}$, etc., l'\textbf{état prévu} est :
+\item Si $\bm{G}_t = \bm{G}$, etc., l'\textbf{état prévu} est :
   \[
-  \bm{a}_{T+h|T} = \bm{T}^h \bm{a}_{T|T} + \sum_{j=0}^{h-1} \bm{T}^j \bm{c}
+  \bm{a}_{T+h|T} = \bm{G}^h \bm{a}_{T|T} + \sum_{j=0}^{h-1} \bm{G}^j \bm{c}
   \]\newline
 
 \item La \textbf{variance de prévision} est :
   \[
-  \bm{P}_{T+h|T} = \bm{T}^h \bm{P}_{T|T} (\bm{T}')^h + \sum_{j=0}^{h-1} \bm{T}^j \bm{R} \bm{Q} \bm{R}' (\bm{T}')^j
+  \bm{P}_{T+h|T} = \bm{G}^h \bm{P}_{T|T} (\bm{G}')^h + \sum_{j=0}^{h-1} \bm{G}^j \bm{R} \bm{Q} \bm{R}' (\bm{G}')^j
   \]
 
 \end{itemize}
@@ -1026,7 +1026,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{itemize}
 
-\item \textbf{Rappel :} $T = \phi$, $Z = 1$, $R = 1$, $H = 0$, $Q = \sigma^2$, état $\alpha_t = y_t$.\newline
+\item \textbf{Rappel :} $G = \phi$, $Z = 1$, $R = 1$, $H = 0$, $Q = \sigma^2$, état $\alpha_t = y_t$.\newline
 
 \item Puisque $H = 0$ : $a_{T|T} = y_T$ et $P_{T|T} = 0$. Donc :
   \[
@@ -1090,17 +1090,17 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{itemize}
 
-\item \textbf{Rappel :} $\bm{T} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, $\bm{Z} = \begin{pmatrix} 1 & \theta \end{pmatrix}$, $\bm{R} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, état $\bm{\alpha}_t = (\eta_t, \eta_{t-1})'$.\newline
+\item \textbf{Rappel :} $\bm{G} = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$, $\bm{Z} = \begin{pmatrix} 1 & \theta \end{pmatrix}$, $\bm{R} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, état $\bm{\alpha}_t = (\eta_t, \eta_{t-1})'$.\newline
 
-\item La matrice $\bm{T}$ est \textbf{nilpotente} : $\bm{T}^2 = \bm{0}$. Pour $h \geq 1$ :
+\item La matrice $\bm{G}$ est \textbf{nilpotente} : $\bm{G}^2 = \bm{0}$. Pour $h \geq 1$ :
   \[
-  \bm{Z}\bm{T}^h \bm{a}_{T|T} = \begin{cases} \theta\, a_{1,T|T} & \text{si } h = 1 \\ 0 & \text{si } h \geq 2 \end{cases}
+  \bm{Z}\bm{G}^h \bm{a}_{T|T} = \begin{cases} \theta\, a_{1,T|T} & \text{si } h = 1 \\ 0 & \text{si } h \geq 2 \end{cases}
   \]
   où $a_{1,T|T} = \E[\eta_T | Y_T]$ est l'innovation filtrée.\newline
 
-\item \textbf{Variance de prévision} ($h \geq 2$) : $\bm{T}^h = \bm{0}$ et les seuls termes non nuls sont $j = 0, 1$ :
+\item \textbf{Variance de prévision} ($h \geq 2$) : $\bm{G}^h = \bm{0}$ et les seuls termes non nuls sont $j = 0, 1$ :
   \[
-  F_{T+h|T} = \bm{Z}\!\left(\sigma^2 \bm{R}\bm{R}' + \sigma^2 \bm{T}\bm{R}\bm{R}'\bm{T}'\right)\!\bm{Z}' = \sigma^2(1 + \theta^2) = \Var[y_t]
+  F_{T+h|T} = \bm{Z}\!\left(\sigma^2 \bm{R}\bm{R}' + \sigma^2 \bm{G}\bm{R}\bm{R}'\bm{G}'\right)\!\bm{Z}' = \sigma^2(1 + \theta^2) = \Var[y_t]
   \]
 
 \end{itemize}
@@ -1158,12 +1158,12 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item Pour un ARMA($p$,$q$), l'état filtré $\bm{a}_{T|T}$ contient toute l'information nécessaire à la prévision :
   \[
-  \hat{y}_{T+h|T} = \bm{Z} \bm{T}^h \bm{a}_{T|T}
+  \hat{y}_{T+h|T} = \bm{Z} \bm{G}^h \bm{a}_{T|T}
   \]\newline
 
-\item \textbf{Exemple ARMA(1,1).} Avec $\bm{T} = \begin{pmatrix} \phi & 1 \\ 0 & 0 \end{pmatrix}$ :
+\item \textbf{Exemple ARMA(1,1).} Avec $\bm{G} = \begin{pmatrix} \phi & 1 \\ 0 & 0 \end{pmatrix}$ :
   \[
-  \bm{T}^h = \begin{pmatrix} \phi^h & \phi^{h-1} \\ 0 & 0 \end{pmatrix} \quad (h \geq 1)
+  \bm{G}^h = \begin{pmatrix} \phi^h & \phi^{h-1} \\ 0 & 0 \end{pmatrix} \quad (h \geq 1)
   \]
   Donc : $\hat{y}_{T+h|T} = \phi^h a_{1,T|T} + \phi^{h-1} a_{2,T|T}$.
 
