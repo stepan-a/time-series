@@ -774,7 +774,7 @@
 \item Le vecteur de paramètres est $\bm{\theta} = (\mu, \theta_1, \ldots, \theta_q, \sigma^2)'$.\newline
 
 \item La matrice de variance-covariance $\bm{\Omega}$ est une matrice bande de largeur $q$ :
-  les autocovariances $\gamma_k$ sont nulles pour $k > q$.
+  les autocovariances $\gamma(k)$ sont nulles pour $k > q$.
 
 \end{itemize}
 
@@ -1392,16 +1392,16 @@
 
 \item L'\textbf{autocorrélation empirique} d'ordre $j$ est :
   \[
-  \hat{\rho}_j = \frac{\hat{\gamma}_j}{\hat{\gamma}_0}
+  \hat{\rho}(j) = \frac{\hat{\gamma}(j)}{\hat{\gamma}(0)}
   \]
   où
   \[
-  \hat{\gamma}_j = \frac{1}{T} \sum_{t=j+1}^{T} (y_t - \bar{y})(y_{t-j} - \bar{y}), \quad \bar{y} = \frac{1}{T}\sum_{t=1}^{T} y_t
+  \hat{\gamma}(j) = \frac{1}{T} \sum_{t=j+1}^{T} (y_t - \bar{y})(y_{t-j} - \bar{y}), \quad \bar{y} = \frac{1}{T}\sum_{t=1}^{T} y_t
   \]\newline
 
-\item Si les données proviennent d'un processus MA($q$), alors $\rho_j = 0$ pour $j > q$. On s'attend donc à ce que $\hat{\rho}_j \approx 0$ pour $j > q$.\newline
+\item Si les données proviennent d'un processus MA($q$), alors $\rho(j) = 0$ pour $j > q$. On s'attend donc à ce que $\hat{\rho}(j) \approx 0$ pour $j > q$.\newline
 
-\item Sous l'hypothèse de bruit blanc, $\hat{\rho}_j$ est approximativement distribué selon $N(0, 1/T)$. L'intervalle de confiance à 95\% est $\pm 2/\sqrt{T}$.
+\item Sous l'hypothèse de bruit blanc, $\hat{\rho}(j)$ est approximativement distribué selon $N(0, 1/T)$. L'intervalle de confiance à 95\% est $\pm 2/\sqrt{T}$.
 
 \end{itemize}
 
@@ -1431,7 +1431,7 @@
 
 \begin{itemize}
 
-\item \textbf{Processus MA($q$) :} Les autocorrélations $\hat{\rho}_j$ sont significativement non nulles pour $j \leq q$, puis deviennent nulles au-delà. Les autocorrélations partielles décroissent progressivement.\newline
+\item \textbf{Processus MA($q$) :} Les autocorrélations $\hat{\rho}(j)$ sont significativement non nulles pour $j \leq q$, puis deviennent nulles au-delà. Les autocorrélations partielles décroissent progressivement.\newline
 
 \item \textbf{Processus AR($p$) :} Les autocorrélations partielles $\hat{\alpha}_m^{(m)}$ sont significativement non nulles pour $m \leq p$, puis deviennent nulles au-delà. Les autocorrélations décroissent progressivement (mélange d'exponentielles ou de sinusoïdes amorties).\newline
 

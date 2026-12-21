@@ -2745,10 +2745,10 @@ g_X(z) = \sigma^2 \frac{\Theta(z)\Theta(z^{-1})}{\Phi(z)\Phi(z^{-1})}
 
 \item Autocorrélation d'ordre 1 :
   \[
-  \rho_1 = \frac{\gamma(1)}{\gamma(0)} = \frac{\theta}{1 + \theta^2}
+  \rho(1) = \frac{\gamma(1)}{\gamma(0)} = \frac{\theta}{1 + \theta^2}
   \]\newline
 
-\item $|\rho_1| \leq 1/2$ pour tout $\theta$, avec maximum atteint pour $\theta = 1$.
+\item $|\rho(1)| \leq 1/2$ pour tout $\theta$, avec maximum atteint pour $\theta = 1$.
 
 \end{itemize}
 
@@ -2865,7 +2865,7 @@ La fonction d'autocovariance du MA(1) a un support fini : elle « s'annule » ap
 
 \item Fonction d'autocorrélation :
   \[
-  \rho_h = \frac{\gamma(h)}{\gamma(0)} = \phi^{|h|}
+  \rho(h) = \frac{\gamma(h)}{\gamma(0)} = \phi^{|h|}
   \]
   La FAC de l'AR(1) « décroît » exponentiellement, contrairement au MA(1) qui « s'annule ».
 
@@ -2881,7 +2881,7 @@ La fonction d'autocovariance du MA(1) a un support fini : elle « s'annule » ap
 \begin{axis}[
     width=12cm, height=5.5cm,
     xlabel={Retard $h$},
-    ylabel={$\rho_h = \phi^{|h|}$},
+    ylabel={$\rho(h) = \phi^{|h|}$},
     title={Fonction d'autocorrélation de l'AR(1) avec $\phi = 0{,}7$},
     xtick={-5,-4,-3,-2,-1,0,1,2,3,4,5},
     ymin=-0.1, ymax=1.1,
@@ -3055,10 +3055,10 @@ La FAC décroît exponentiellement avec l'enveloppe $\phi^{|h|}$ (ligne pointill
 
 \item Autocorrélations :
   \[
-  \rho_1 = \frac{(1+\theta\phi)(\phi+\theta)}{1 + 2\theta\phi + \theta^2}, \quad \rho_h = \phi^{h-1}\rho_1 \text{ pour } h \geq 1
+  \rho(1) = \frac{(1+\theta\phi)(\phi+\theta)}{1 + 2\theta\phi + \theta^2}, \quad \rho(h) = \phi^{h-1}\rho(1) \text{ pour } h \geq 1
   \]\newline
 
-\item La FAC commence à $\rho_1$ (qui dépend à la fois de $\phi$ et $\theta$) puis décroît exponentiellement au taux $\phi$.
+\item La FAC commence à $\rho(1)$ (qui dépend à la fois de $\phi$ et $\theta$) puis décroît exponentiellement au taux $\phi$.
 
 \end{itemize}
 
