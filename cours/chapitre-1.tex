@@ -834,8 +834,9 @@
 
 \item En supposant $\E[X_t] = 0$ :
   \[
-  \E[X_t | X_{t-1}, \ldots, X_{t-K}] = \alpha_1^{(K)} X_{t-1} + \alpha_2^{(K)} X_{t-2} + \cdots + \alpha_K^{(K)} X_{t-K}
-  \]\newline
+  \hat{\E}[X_t | X_{t-1}, \ldots, X_{t-K}] = \alpha_1^{(K)} X_{t-1} + \alpha_2^{(K)} X_{t-2} + \cdots + \alpha_K^{(K)} X_{t-K}
+  \]
+  $\hat{\E}$ désigne la \textbf{projection linéaire} ; elle coïncide avec l'espérance conditionnelle lorsque le processus est gaussien.
 
 \item Le vecteur $\bm{\alpha}^{(K)} = (\alpha_1^{(K)}, \alpha_2^{(K)}, \ldots, \alpha_K^{(K)})'$ est donné par :
   \[
