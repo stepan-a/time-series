@@ -760,6 +760,8 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
   \bm{P}_{t|T} &= \bm{P}_{t|t} + \bm{J}_t (\bm{P}_{t+1|T} - \bm{P}_{t+1|t}) \bm{J}_t'
   \end{align*}\newline
 
+\item \textbf{Attention :} $\bm{P}_{t+1|t}$ peut être singulière, ce qui est fréquent dans les représentations ARMA où une partie de l'état est observée exactement ($H = 0$). On remplace alors l'inverse par une pseudo-inverse, ou on utilise le lisseur de Durbin et Koopman, qui n'inverse que $\bm{F}_t$.\newline
+
 \item \textbf{Complexité :} une passe avant (filtre) + une passe arrière. Total : $O(Tm^3)$.
 
 \end{itemize}
