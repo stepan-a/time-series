@@ -125,7 +125,7 @@
 \item \textbf{Hypothèses fondamentales :}
   \begin{itemize}
   \item $\E[\bm{\varepsilon}_t] = \bm{0}$, $\E[\bm{\eta}_t] = \bm{0}$,
-  \item $\bm{\varepsilon}_t$ et $\bm{\eta}_s$ sont indépendants pour tout $t, s$,
+  \item les $\bm{\varepsilon}_t$ et les $\bm{\eta}_s$ sont mutuellement indépendants pour tout $t, s$, et indépendants dans le temps,
   \item condition initiale : $\bm{\alpha}_0 \sim N(\bm{a}_0, \bm{P}_0)$,
   \item $\bm{\alpha}_0$ est indépendant de $\bm{\varepsilon}_t$ et $\bm{\eta}_t$ pour tout $t \geq 1$.
   \end{itemize}
@@ -790,12 +790,14 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{itemize}
 
+\item \textbf{Propriété de Markov :} sachant $\bm{\alpha}_{t+1}$, les observations $\bm{y}_{t+1}, \ldots, \bm{y}_T$ ne dépendent plus que de perturbations postérieures, indépendantes de $(\bm{\alpha}_t, Y_t)$. Donc la loi de $\bm{\alpha}_t$ sachant $(\bm{\alpha}_{t+1}, Y_T)$ est celle sachant $(\bm{\alpha}_{t+1}, Y_t)$.
+
 \item \textbf{Étape 3 :} Espérance lissée (loi des espérances itérées) :
   \begin{align*}
-  \bm{a}_{t|T} &= \E[\bm{\alpha}_t | Y_T] = \E\!\left[\E[\bm{\alpha}_t | \bm{\alpha}_{t+1}, Y_t] | Y_T\right] \\
+  \bm{a}_{t|T} &= \E[\bm{\alpha}_t | Y_T] = \E\!\left[\E[\bm{\alpha}_t | \bm{\alpha}_{t+1}, Y_T] | Y_T\right] = \E\!\left[\E[\bm{\alpha}_t | \bm{\alpha}_{t+1}, Y_t] | Y_T\right] \\
   &= \E\!\left[\bm{a}_{t|t} + \bm{J}_t (\bm{\alpha}_{t+1} - \bm{a}_{t+1|t}) | Y_T\right] \\
   &= \bm{a}_{t|t} + \bm{J}_t (\bm{a}_{t+1|T} - \bm{a}_{t+1|t})
-  \end{align*}\newline
+  \end{align*}
 
 \item \textbf{Étape 4 :} Variance lissée (loi de la variance totale) :
   \begin{align*}
