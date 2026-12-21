@@ -1183,28 +1183,9 @@ avec :
 \mu_\infty = \lim_{t \to \infty} \phi^t \mu_0 = 0, \quad \sigma_\infty^2 = \lim_{t \to \infty} \sigma_t^2 = \frac{\sigma^2}{1 - \phi^2}
 \]
 
-\item $Y_t$ tend vers une distribution bien définie. Les moments asymptotiques $\mu_\infty$ et $\sigma_\infty^2$ :\newline
+\item Les moments limites ne dépendent \textbf{pas} de la condition initiale et sont précisément les moments calculés sous l'hypothèse de stationnarité.\newline
 
-\item Ne dépendent \textbf{pas} de la distribution de la condition initiale\newline
-
-\item Correspondent précisément aux moments calculés sous l'hypothèse de stationnarité
-
-\end{itemize}
-\end{frame}
-
-\begin{frame}{Distribution stationnaire comme point fixe}
-
-\begin{itemize}
-
-\item La récurrence stochastique $Y_t = \phi Y_{t-1} + \varepsilon_t$ décrit la \textbf{dynamique d'une distribution}.\newline
-
-\item Pour toute condition initiale $Y_0$, la dynamique converge vers une distribution normale d'espérance nulle et de variance $\dfrac{\sigma^2}{1-\phi^2}$.\newline
-
-\item \textbf{Point fixe :} La loi $\mathcal{N}\left(0, \dfrac{\sigma^2}{1-\phi^2}\right)$ est l'\textbf{attracteur} de la récurrence stochastique.
-
-
-
-C'est un \textbf{point fixe} dans l'espace des distributions : si $Y_0$ a cette distribution, alors la distribution est invariante pour tout $t$.
+\item \textbf{Point fixe :} la loi $\mathcal{N}\left(0, \sigma^2/(1-\phi^2)\right)$ est l'\textbf{attracteur} de la récurrence stochastique. Si $Y_0$ suit cette loi, la loi de $Y_t$ est la même pour tout $t$.
 
 \end{itemize}
 \end{frame}
