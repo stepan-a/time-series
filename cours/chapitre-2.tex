@@ -292,7 +292,11 @@ Y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1}
 
 Si $\theta = \dfrac{1}{a}$, alors $\rho(1) = \dfrac{1/a}{1+1/a^2} = \dfrac{1/a}{(a^2+1)/a^2} = \dfrac{a}{1+a^2}$.\newline
 
-\item Autrement dit, pour $\theta = a$ et $\theta = 1/a$, le processus a les \textbf{mêmes propriétés} en termes de dépendance !\newline
+\item Autrement dit, pour $\theta = a$ et $\theta = 1/a$, le processus a les \textbf{mêmes autocorrélations}. Si l'on remplace aussi $\sigma^2$ par $a^2\sigma^2$, les autocovariances sont identiques :
+\[
+\left(1 + \tfrac{1}{a^2}\right) a^2\sigma^2 = (1 + a^2)\sigma^2, \qquad \tfrac{1}{a}\, a^2\sigma^2 = a\sigma^2
+\]
+Les modèles $(a, \sigma^2)$ et $(1/a, a^2\sigma^2)$ ont donc les \textbf{mêmes propriétés} au second ordre !
 
 \item $\Rightarrow$ Cela pose un \textbf{problème d'identification} : on ne peut pas distinguer ces deux modèles à partir des données.\newline
 
