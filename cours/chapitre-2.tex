@@ -2477,30 +2477,12 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 \end{frame}
 
 
-\begin{frame}{Le processus ARMA$(p,q)$}
-
-\begin{itemize}
-
-\item Considérons le processus ARMA$(p,q)$ :
-  \[
-  \Phi(L) X_t = \Theta(L) \varepsilon_t
-  \]
-  où $\Phi(L) = 1 - \phi_1 L - \cdots - \phi_p L^p$ est le polynôme AR, $\Theta(L) = 1 + \theta_1 L + \cdots + \theta_q L^q$ est le polynôme MA, $\varepsilon_t \sim BB(0, \sigma^2)$ est un bruit blanc et $L$ est l'opérateur retard.\newline
-
-\item \textbf{Condition de stationnarité :} toutes les racines de $\Phi(z) = 0$ sont à l'extérieur du cercle unité.\newline
-
-\item \textbf{Condition d'inversibilité :} toutes les racines de $\Theta(z) = 0$ sont à l'extérieur du cercle unité.
-
-\end{itemize}
-
-\end{frame}
-
 %==============================================================================
 \begin{frame}{Représentation MA$(\infty)$}
 
 \begin{itemize}
 
-\item Sous la condition de stationnarité, le processus admet une représentation MA($\infty$) :
+\item Sous la condition de stationnarité, le processus ARMA$(p,q)$ $\Phi(L)X_t = \Theta(L)\varepsilon_t$ admet une représentation MA($\infty$) :
   \[
   X_t = \psi(L) \varepsilon_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j}
   \]
@@ -2520,26 +2502,6 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 \end{frame}
 
 %==============================================================================
-\begin{frame}{Autocovariance à partir de la représentation MA$(\infty)$}
-
-\begin{itemize}
-
-\item Pour le processus MA$(\infty)$ $X_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j}$, l'autocovariance est :
-  \[
-  \gamma(h) = \Cov\left(\sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j}, \sum_{k=0}^{\infty} \psi_k \varepsilon_{t-h-k}\right)
-  \]\newline
-
-\item Puisque $\Cov(\varepsilon_{t-j}, \varepsilon_{t-h-k}) = \sigma^2 \mathbf{1}_{\{j = h+k\}}$, on obtient pour $h \geq 0$ :
-  \[
-  \gamma(h) = \sigma^2 \sum_{j=0}^{\infty} \psi_j \psi_{j+h}
-  \]\newline
-
-\item Par symétrie, $\gamma(-h) = \gamma(h)$.
-
-\end{itemize}
-
-\end{frame}
-
 %==============================================================================
 \begin{frame}{Démonstration de la FGACV : étape 1}
 
@@ -2553,7 +2515,7 @@ Substituons la formule de l'autocovariance pour $h \geq 0$ :
 g_X(z) = \sum_{h=-\infty}^{-1} \gamma(|h|) z^h + \gamma(0) + \sum_{h=1}^{\infty} \gamma(h) z^h
 \]
 
-En utilisant $\gamma(h) = \sigma^2 \sum_{j=0}^{\infty} \psi_j \psi_{j+|h|}$ :
+En utilisant l'autocovariance du MA($\infty$), $\gamma(h) = \sigma^2 \sum_{j=0}^{\infty} \psi_j \psi_{j+|h|}$ :
 \begin{align*}
 g_X(z) &= \sigma^2 \sum_{h=-\infty}^{+\infty} \left( \sum_{j=0}^{\infty} \psi_j \psi_{j+|h|} \right) z^h
 \end{align*}
@@ -2648,375 +2610,69 @@ g_X(z) = \sigma^2 \frac{\Theta(z)\Theta(z^{-1})}{\Phi(z)\Phi(z^{-1})}
 \end{frame}
 
 
-\begin{frame}{Processus MA(1) : mise en place}
+\begin{frame}{Exemple : MA(1)}
 
 \begin{itemize}
 
-\item Considérons le processus MA(1) :
+\item Pour $X_t = \varepsilon_t + \theta \varepsilon_{t-1}$, on a $\Phi(z) = 1$ et $\Theta(z) = 1 + \theta z$, d'où :
   \[
-  X_t = \varepsilon_t + \theta \varepsilon_{t-1}, \quad \varepsilon_t \sim BB(0, \sigma^2)
+  g_X(z) = \sigma^2 (1 + \theta z)(1 + \theta z^{-1}) = \sigma^2 \left( \theta z^{-1} + (1 + \theta^2) + \theta z \right)
   \]
-  avec $|\theta| < 1$ pour l'inversibilité.\newline
 
-\item Polynômes : $\Phi(z) = 1$ (pas de composante AR) et $\Theta(z) = 1 + \theta z$.\newline
-
-\item Formule de la FGACV :
+\item C'est un polynôme de Laurent : on lit directement les coefficients de $z^h$,
   \[
-  g_X(z) = \sigma^2 \Theta(z)\Theta(z^{-1}) = \sigma^2 (1 + \theta z)(1 + \theta z^{-1})
+  \gamma(0) = \sigma^2(1 + \theta^2), \quad \gamma(\pm 1) = \sigma^2 \theta, \quad \gamma(h) = 0 \text{ pour } |h| \geq 2
   \]
+
+\item On retrouve sans calcul d'espérance les autocovariances obtenues dans la section sur le MA(1). Pour un MA($q$), $g_X$ est un polynôme de Laurent de degré $q$ : $\gamma(h)$ s'annule au-delà de $q$.
 
 \end{itemize}
 
 \end{frame}
 
 %==============================================================================
-\begin{frame}{Processus MA(1) : développement de la FGACV}
+\begin{frame}{Exemple : AR(1)}
 
 \begin{itemize}
 
-\item Développons le produit :
+\item Pour $X_t = \phi X_{t-1} + \varepsilon_t$ avec $|\phi| < 1$, on a $\Phi(z) = 1 - \phi z$ et $\Theta(z) = 1$. On développe chaque facteur en série géométrique :
   \begin{align*}
-  g_X(z) &= \sigma^2 (1 + \theta z)(1 + \theta z^{-1}) \\
-  &= \sigma^2 \left( 1 + \theta z^{-1} + \theta z + \theta^2 \right) \\
-  &= \sigma^2 \left( \theta z^{-1} + (1 + \theta^2) + \theta z \right)
-  \end{align*}\newline
-
-\item C'est un polynôme de Laurent avec des termes en $z^{-1}$, $z^0$ et $z^1$ uniquement.\newline
-
-\item Le coefficient de $z^h$ donne $\gamma(h)$.
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus MA(1) : autocovariances}
-
-\begin{itemize}
-
-\item De $g_X(z) = \sigma^2 \left( \theta z^{-1} + (1 + \theta^2) + \theta z \right)$, on lit les autocovariances :
-  \begin{align*}
-  \gamma(0) &= \sigma^2(1 + \theta^2) && \text{(coefficient de } z^0\text{)} \\
-  \gamma(\pm 1) &= \sigma^2 \theta && \text{(coefficient de } z^{\pm 1}\text{)} \\
-  \gamma(h) &= 0 && \text{pour } |h| \geq 2
-  \end{align*}\newline
-
-\item Autocorrélation d'ordre 1 :
-  \[
-  \rho(1) = \frac{\gamma(1)}{\gamma(0)} = \frac{\theta}{1 + \theta^2}
-  \]\newline
-
-\item $|\rho(1)| \leq 1/2$ pour tout $\theta$, avec maximum atteint pour $\theta = 1$.
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus MA(1) : illustration graphique}
-
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
-\begin{axis}[
-    width=12cm, height=5.5cm,
-    xlabel={Retard $h$},
-    ylabel={$\gamma(h) / \sigma^2$},
-    title={Fonction d'autocovariance du MA(1) avec $\theta = 0{,}6$},
-    xtick={-3,-2,-1,0,1,2,3},
-    ytick={0,0.6,1.36},
-    yticklabels={$0$,$\theta$,$1+\theta^2$},
-    ymin=-0.2, ymax=1.6,
-    xmin=-3.5, xmax=3.5,
-    grid=major,
-    axis lines=middle,
-]
-% gamma_0
-\addplot[only marks, mark=*, mark size=4pt, darkblue] coordinates {(0, 1.36)};
-% gamma_1 et gamma_{-1}
-\addplot[only marks, mark=*, mark size=4pt, darkgreen] coordinates {(-1, 0.6) (1, 0.6)};
-% gamma_h = 0 pour |h| >= 2
-\addplot[only marks, mark=*, mark size=3pt, darkred] coordinates {(-3, 0) (-2, 0) (2, 0) (3, 0)};
-% Lignes verticales
-\addplot[darkblue, thick] coordinates {(0,0) (0,1.36)};
-\addplot[darkgreen, thick] coordinates {(-1,0) (-1,0.6)};
-\addplot[darkgreen, thick] coordinates {(1,0) (1,0.6)};
-\end{axis}
-\end{tikzpicture}
-\end{center}
-
-La fonction d'autocovariance du MA(1) a un support fini : elle « s'annule » après le retard 1.
-
-\end{frame}
-
-
-\begin{frame}{Processus AR(1) : mise en place}
-
-\begin{itemize}
-
-\item Considérons le processus AR(1) :
-  \[
-  X_t = \phi X_{t-1} + \varepsilon_t, \quad \varepsilon_t \sim BB(0, \sigma^2)
-  \]
-  avec $|\phi| < 1$ pour la stationnarité.\newline
-
-\item Polynômes : $\Phi(z) = 1 - \phi z$ (polynôme AR) et $\Theta(z) = 1$ (pas de composante MA).\newline
-
-\item Formule de la FGACV :
-  \[
-  g_X(z) = \frac{\sigma^2}{\Phi(z)\Phi(z^{-1})} = \frac{\sigma^2}{(1 - \phi z)(1 - \phi z^{-1})}
-  \]
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus AR(1) : développement en série}
-
-\begin{itemize}
-
-\item Pour extraire les autocovariances, développons en série de Laurent. Puisque $|\phi| < 1$ :
-  \[
-  \frac{1}{1 - \phi z} = \sum_{j=0}^{\infty} \phi^j z^j \quad \text{et} \quad \frac{1}{1 - \phi z^{-1}} = \sum_{k=0}^{\infty} \phi^k z^{-k}
-  \]\newline
-
-\item Par conséquent :
-  \begin{align*}
-  g_X(z) &= \sigma^2 \left( \sum_{j=0}^{\infty} \phi^j z^j \right) \left( \sum_{k=0}^{\infty} \phi^k z^{-k} \right) \\
+  g_X(z) = \frac{\sigma^2}{(1 - \phi z)(1 - \phi z^{-1})} &= \sigma^2 \left( \sum_{j=0}^{\infty} \phi^j z^j \right) \left( \sum_{k=0}^{\infty} \phi^k z^{-k} \right) \\
   &= \sigma^2 \sum_{j=0}^{\infty} \sum_{k=0}^{\infty} \phi^{j+k} z^{j-k}
   \end{align*}
 
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus AR(1) : extraction des coefficients}
-
-\begin{itemize}
-
-\item Le coefficient de $z^h$ (pour $h \geq 0$) est obtenu lorsque $j - k = h$, soit $j = k + h$ :
+\item Le coefficient de $z^h$ ($h \geq 0$) s'obtient pour $j = k + h$ :
   \[
-  \gamma(h) = \sigma^2 \sum_{k=0}^{\infty} \phi^{(k+h)+k} = \sigma^2 \phi^h \sum_{k=0}^{\infty} \phi^{2k}
-  \]\newline
-
-\item Puisque $\sum_{k=0}^{\infty} \phi^{2k} = \frac{1}{1-\phi^2}$ :
-  \[
-  \gamma(h) = \frac{\sigma^2 \phi^{|h|}}{1 - \phi^2} = \gamma(0) \phi^{|h|}
+  \gamma(h) = \sigma^2 \phi^h \sum_{k=0}^{\infty} \phi^{2k} = \frac{\sigma^2 \phi^{|h|}}{1 - \phi^2}
   \]
-  où $\gamma(0) = \dfrac{\sigma^2}{1 - \phi^2}$ est la variance.
+
+\item On retrouve l'autocovariance de l'AR(1) calculée dans la section sur l'AR(1).
 
 \end{itemize}
 
 \end{frame}
 
 %==============================================================================
-\begin{frame}{Processus AR(1) : propriétés}
+\begin{frame}{Exemple : ARMA(1,1)}
 
 \begin{itemize}
 
-\item $\gamma(h) = \gamma(0) \phi^{|h|}$ décroît géométriquement (\textbf{décroissance exponentielle}).\newline
-
-\item Si $\phi > 0$, toutes les autocovariances sont positives (persistance). Si $\phi < 0$, les autocovariances alternent en signe (oscillation).\newline
-
-\item La \textbf{demi-vie} est $h^* = -\log(2)/\log(|\phi|)$.\newline
-
-\item Fonction d'autocorrélation :
+\item Pour $X_t - \phi X_{t-1} = \varepsilon_t + \theta \varepsilon_{t-1}$, le numérateur est celui du MA(1) et le dénominateur celui de l'AR(1) :
   \[
-  \rho(h) = \frac{\gamma(h)}{\gamma(0)} = \phi^{|h|}
-  \]
-  La FAC de l'AR(1) « décroît » exponentiellement, contrairement au MA(1) qui « s'annule ».
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus AR(1) : illustration graphique}
-
-\begin{center}
-\begin{tikzpicture}[scale=0.9]
-\begin{axis}[
-    width=12cm, height=5.5cm,
-    xlabel={Retard $h$},
-    ylabel={$\rho(h) = \phi^{|h|}$},
-    title={Fonction d'autocorrélation de l'AR(1) avec $\phi = 0{,}7$},
-    xtick={-5,-4,-3,-2,-1,0,1,2,3,4,5},
-    ymin=-0.1, ymax=1.1,
-    xmin=-5.5, xmax=5.5,
-    grid=major,
-    axis lines=middle,
-]
-% Valeurs de la FAC
-\addplot[only marks, mark=*, mark size=3pt, darkblue] coordinates {
-    (-5, 0.16807) (-4, 0.2401) (-3, 0.343) (-2, 0.49) (-1, 0.7)
-    (0, 1)
-    (1, 0.7) (2, 0.49) (3, 0.343) (4, 0.2401) (5, 0.16807)
-};
-% Lignes verticales
-\foreach \h/\v in {-5/0.16807,-4/0.2401,-3/0.343,-2/0.49,-1/0.7,0/1,1/0.7,2/0.49,3/0.343,4/0.2401,5/0.16807} {
-    \addplot[darkblue, thick] coordinates {(\h,0) (\h,\v)};
-}
-% Enveloppe
-\addplot[domain=-5:5, samples=100, dashed, darkred, thick] {0.7^abs(x)};
-\end{axis}
-\end{tikzpicture}
-\end{center}
-
-La FAC décroît exponentiellement avec l'enveloppe $\phi^{|h|}$ (ligne pointillée).
-
-\end{frame}
-
-
-\begin{frame}{Processus ARMA(1,1) : mise en place}
-
-\begin{itemize}
-
-\item Considérons le processus ARMA(1,1) :
-  \[
-  X_t - \phi X_{t-1} = \varepsilon_t + \theta \varepsilon_{t-1}, \quad \varepsilon_t \sim BB(0, \sigma^2)
-  \]
-  avec $|\phi| < 1$ et $|\theta| < 1$.\newline
-
-\item Polynômes : $\Phi(z) = 1 - \phi z$ et $\Theta(z) = 1 + \theta z$.\newline
-
-\item Formule de la FGACV :
-  \[
-  g_X(z) = \sigma^2 \frac{(1 + \theta z)(1 + \theta z^{-1})}{(1 - \phi z)(1 - \phi z^{-1})}
+  g_X(z) = \sigma^2 \, \frac{\theta z^{-1} + (1 + \theta^2) + \theta z}{(1 - \phi z)(1 - \phi z^{-1})}
   \]
 
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus ARMA(1,1) : développement du numérateur}
-
-\begin{itemize}
-
-\item Développons le numérateur :
-  \[
-  (1 + \theta z)(1 + \theta z^{-1}) = \theta z^{-1} + (1 + \theta^2) + \theta z
-  \]\newline
-
-\item Donc :
-  \[
-  g_X(z) = \sigma^2 \frac{\theta z^{-1} + (1 + \theta^2) + \theta z}{(1 - \phi z)(1 - \phi z^{-1})}
-  \]\newline
-
-\item On peut écrire ceci comme une somme de trois termes :
-  \[
-  g_X(z) = \frac{\sigma^2 \theta z^{-1}}{(1-\phi z)(1-\phi z^{-1})} + \frac{\sigma^2(1+\theta^2)}{(1-\phi z)(1-\phi z^{-1})} + \frac{\sigma^2 \theta z}{(1-\phi z)(1-\phi z^{-1})}
-  \]
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus ARMA(1,1) : utilisation du résultat AR(1)}
-
-\begin{itemize}
-
-\item D'après l'analyse de l'AR(1), le coefficient de $z^h$ dans $\dfrac{1}{(1-\phi z)(1-\phi z^{-1})}$ est $c_h = \dfrac{\phi^{|h|}}{1-\phi^2}$.\newline
-
-\item Chaque terme contribue à $\gamma(h)$ :
-  \begin{itemize}
-  \item $(1+\theta^2)c_h$ pour le terme constant\newline
-  \item $\theta c_{h+1}$ pour le terme en $z^{-1}$\newline
-  \item $\theta c_{h-1}$ pour le terme en $z$
-  \end{itemize}
-
-\item Par conséquent :
+\item Le coefficient de $z^h$ dans $1/\left((1-\phi z)(1-\phi z^{-1})\right)$ est $c_h = \phi^{|h|}/(1-\phi^2)$ (exemple de l'AR(1)), donc :
   \[
   \gamma(h) = \sigma^2 \left[ (1+\theta^2)c_h + \theta c_{h+1} + \theta c_{h-1} \right]
   \]
 
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus ARMA(1,1) : variance $\gamma(0)$}
-
-\begin{itemize}
-
-\item Pour $h = 0$ :
-  \begin{align*}
-  \gamma(0) &= \sigma^2 \left[ (1+\theta^2)c_0 + \theta c_1 + \theta c_{-1} \right] \\
-  &= \sigma^2 \left[ \frac{1+\theta^2}{1-\phi^2} + \frac{2\theta\phi}{1-\phi^2} \right]
-  \end{align*}\newline
-
-\item D'où la variance de l'ARMA(1,1) :
+\item Pour $h = 0$ et $h = 1$ :
   \[
-  \gamma(0) = \frac{\sigma^2(1 + 2\theta\phi + \theta^2)}{1 - \phi^2}
-  \]
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus ARMA(1,1) : première autocovariance $\gamma(1)$}
-
-\begin{itemize}
-
-\item Pour $h = 1$ :
-  \begin{align*}
-  \gamma(1) &= \sigma^2 \left[ (1+\theta^2)c_1 + \theta c_2 + \theta c_0 \right] \\
-  &= \frac{\sigma^2}{1-\phi^2} \left[ (1+\theta^2)\phi + \theta\phi^2 + \theta \right] \\
-  &= \frac{\sigma^2(\phi + \theta)(1 + \theta\phi)}{1-\phi^2}
-  \end{align*}\newline
-
-\item D'où :
-  \[
+  \gamma(0) = \frac{\sigma^2(1 + 2\theta\phi + \theta^2)}{1 - \phi^2}, \quad
   \gamma(1) = \frac{\sigma^2(1 + \theta\phi)(\phi + \theta)}{1 - \phi^2}
   \]
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus ARMA(1,1) : autocovariances d'ordre supérieur}
-
-\begin{itemize}
-
-\item Pour $h \geq 2$, la récurrence de Yule-Walker donne :
-  \[
-  \gamma(h) = \phi \gamma(h-1) \quad \text{pour } h \geq 2
-  \]\newline
-
-\item Vérification : multiplions $X_t - \phi X_{t-1} = \varepsilon_t + \theta\varepsilon_{t-1}$ par $X_{t-h}$ et prenons l'espérance :
-  \[
-  \gamma(h) - \phi\gamma(h-1) = \E[\varepsilon_t X_{t-h}] + \theta\E[\varepsilon_{t-1}X_{t-h}]
-  \]
-  Pour $h \geq 2$, les deux espérances sont nulles car $\varepsilon_t$ et $\varepsilon_{t-1}$ sont non corrélés avec $X_{t-h}$.\newline
-
-\item Donc $\gamma(h) = \phi^{h-1}\gamma(1)$ pour $h \geq 1$.
-
-\end{itemize}
-
-\end{frame}
-
-%==============================================================================
-\begin{frame}{Processus ARMA(1,1) : solution complète}
-
-\begin{itemize}
-
-\item Autocovariances de l'ARMA(1,1) :
-  \begin{align*}
-  \gamma(0) &= \frac{\sigma^2(1 + 2\theta\phi + \theta^2)}{1 - \phi^2}, \quad
-  \gamma(1) = \frac{\sigma^2(1 + \theta\phi)(\phi + \theta)}{1 - \phi^2}, \\
-  \gamma(h) &= \phi^{h-1} \gamma(1) \;\; (h \geq 1)
-  \end{align*}
-
-\item Autocorrélations :
-  \[
-  \rho(1) = \frac{(1+\theta\phi)(\phi+\theta)}{1 + 2\theta\phi + \theta^2}, \quad \rho(h) = \phi^{h-1}\rho(1) \text{ pour } h \geq 1
-  \]\newline
-
-\item La FAC commence à $\rho(1)$ (qui dépend à la fois de $\phi$ et $\theta$) puis décroît exponentiellement au taux $\phi$.
+  et $\gamma(h) = \phi^{h-1}\gamma(1)$ pour $h \geq 1$ : c'est le résultat obtenu dans la section sur l'ARMA en résolvant le système en $\gamma(0)$ et $\gamma(1)$.
 
 \end{itemize}
 
