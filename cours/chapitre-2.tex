@@ -3089,17 +3089,17 @@ La FAC décroît exponentiellement avec l'enveloppe $\phi^{|h|}$ (ligne pointill
 
 \begin{itemize}
 
-\item Considérons la différence première $\nabla X_t = X_t - X_{t-1} = (1-L)X_t$. Ici $\psi(z) = 1 - z$, donc :
+\item Considérons la différence première $\Delta X_t = X_t - X_{t-1} = (1-L)X_t$. Ici $\psi(z) = 1 - z$, donc :
   \[
   \psi(z)\psi(z^{-1}) = (1-z)(1-z^{-1}) = 2 - z - z^{-1}
   \]\newline
 
 \item Si $X_t$ est un AR(1) avec $g_X(z) = \dfrac{\sigma^2}{(1-\phi z)(1-\phi z^{-1})}$ :
   \[
-  g_{\nabla X}(z) = \frac{\sigma^2(2 - z - z^{-1})}{(1-\phi z)(1-\phi z^{-1})}
+  g_{\Delta X}(z) = \frac{\sigma^2(2 - z - z^{-1})}{(1-\phi z)(1-\phi z^{-1})}
   \]\newline
 
-\item En $z = 1$ : $g_{\nabla X}(1) = 0$. La série différenciée a une « variance de long terme » nulle, ce qui est cohérent avec une sur-différenciation d'un processus stationnaire.
+\item En $z = 1$ : $g_{\Delta X}(1) = 0$. La série différenciée a une « variance de long terme » nulle, ce qui est cohérent avec une sur-différenciation d'un processus stationnaire.
 
 \end{itemize}
 
