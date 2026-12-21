@@ -562,7 +562,7 @@
 
 \begin{itemize}
 
-\item Soit $(X_t, t \in \Z)$ une suite de variables aléatoires \textbf{indépendamment et identiquement distribuées} (bruit blanc) avec :
+\item Un \textbf{bruit blanc} est une suite $(X_t, t \in \Z)$ de variables aléatoires \textbf{non corrélées} entre elles, avec :
   \[
   \E[X_t] = 0 \quad \forall t
   \]
@@ -573,7 +573,7 @@
   \gamma(h) = 0 \quad \forall h \neq 0
   \]\newline
 
-\item Ce processus stochastique est stationnaire.\newline
+\item Ce processus stochastique est stationnaire au second ordre. Si les $X_t$ sont de plus indépendantes et identiquement distribuées, on parle de \textbf{bruit blanc fort}.\newline
 
 \item On note souvent : $X_t \sim \text{BB}(0, \sigma^2)$ ou $\varepsilon_t \sim \text{BB}(0, \sigma^2)$.
 
@@ -623,7 +623,7 @@
   \Var[Y_t] &= \Var[X_t + \theta X_{t-1}] \\
   &= \E\left[(X_t + \theta X_{t-1})^2\right] \quad \text{(car } \E[Y_t] = 0\text{)} \\
   &= \E\left[X_t^2 + 2\theta X_t X_{t-1} + \theta^2 X_{t-1}^2\right] \\
-  &= \E[X_t^2] + 2\theta \underbrace{\E[X_t X_{t-1}]}_{= 0 \text{ (indép.)}} + \theta^2 \E[X_{t-1}^2] \\
+  &= \E[X_t^2] + 2\theta \underbrace{\E[X_t X_{t-1}]}_{= 0 \text{ (non corrélés)}} + \theta^2 \E[X_{t-1}^2] \\
   &= (1 + \theta^2) \sigma^2
   \end{align*}
 
@@ -1084,7 +1084,7 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Soit $(X_t, t \in \Z)$ une suite de variables aléatoires i.i.d. d'espérance nulle et de variance $\sigma^2$ (bruit blanc).\newline
+\item Soit $(X_t, t \in \Z)$ un bruit blanc d'espérance nulle et de variance $\sigma^2$.\newline
 
 \item La fonction d'autocovariance est :
   \[

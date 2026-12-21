@@ -782,7 +782,7 @@ avec $\theta_0 = 1$ et $(\theta_i)_{i \geq 0}$ une suite \textbf{absolument somm
 Y_t = \phi Y_{t-1} + \varepsilon_t
 \]
 
-\item On suppose que $\varepsilon_t$ est \textbf{indépendant du passé} de $Y$ : c'est une innovation.\newline
+\item On suppose que $\varepsilon_t$ est \textbf{non corrélé avec le passé} de $Y$ : c'est une innovation.\newline
 
 \item On suppose $|\phi| < 1$ (condition de stationnarité).\newline
 
@@ -826,7 +826,7 @@ Y_t = \phi Y_{t-1} + \varepsilon_t
 \Var[Y_t] = \Var[\phi Y_{t-1} + \varepsilon_t]
 \]
 
-\item Comme $\varepsilon_t$ est indépendant du passé de $Y_t$, on peut « casser » la variance :
+\item Comme $\varepsilon_t$ est non corrélé avec le passé de $Y_t$, on peut « casser » la variance :
 \[
 \Var[Y_t] = \Var[\phi Y_{t-1}] + \Var[\varepsilon_t] = \phi^2 \Var[Y_{t-1}] + \sigma^2
 \]
@@ -883,7 +883,7 @@ Y_t Y_{t-h} = \phi Y_{t-1} Y_{t-h} + \varepsilon_t Y_{t-h}
 \E[Y_t Y_{t-h}] = \phi \E[Y_{t-1} Y_{t-h}] + \E[\varepsilon_t Y_{t-h}]
 \]
 
-\item Pour $h \geq 1$, on a $\E[\varepsilon_t Y_{t-h}] = 0$ car $\varepsilon_t$ est indépendant du passé de $Y$.\newline
+\item Pour $h \geq 1$, on a $\E[\varepsilon_t Y_{t-h}] = 0$ car $\varepsilon_t$ est non corrélé avec le passé de $Y$.\newline
 
 \item Par définition de la fonction d'autocovariance obéit à la récurrence d'ordre 1 suivante~:
 \[
