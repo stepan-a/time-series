@@ -730,6 +730,8 @@ avec $\theta_0 = 1$ et $(\theta_i)_{i \geq 0}$ une suite \textbf{absolument somm
 
 \item L'espérance de ce processus est $\E[Y_t] = \mu$.
 
+\item Ce modèle est très général : d'après le \textbf{théorème de Wold} (chapitre 1), tout processus stationnaire régulier est une moyenne mobile infinie de son innovation (avec des coefficients de carré sommable).
+
 \end{itemize}
 \end{frame}
 
@@ -2548,7 +2550,7 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \begin{itemize}
 
-\item Sous la condition de stationnarité, le processus admet une représentation de Wold :
+\item Sous la condition de stationnarité, le processus admet une représentation MA($\infty$) :
   \[
   X_t = \psi(L) \varepsilon_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j}
   \]
@@ -2557,9 +2559,11 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 \item Les coefficients $\psi_j$ sont obtenus en développant $\Theta(z)/\Phi(z)$ en série entière :
   \[
   \psi(z) = \frac{\Theta(z)}{\Phi(z)} \quad \text{pour } |z| \leq 1
-  \]\newline
+  \]
 
-\item La série $\sum_{j=0}^{\infty} |\psi_j| < \infty$ est garantie par la stationnarité.
+\item La série $\sum_{j=0}^{\infty} |\psi_j| < \infty$ est garantie par la stationnarité.\newline
+
+\item Si de plus $\Theta$ est \textbf{inversible}, $\varepsilon_t$ est l'innovation de $X$ et cette représentation est la \textbf{représentation de Wold} de $X$. Sinon, la représentation de Wold fait intervenir un autre bruit blanc (cf. $\theta$ et $1/\theta$ pour le MA(1)).
 
 \end{itemize}
 
