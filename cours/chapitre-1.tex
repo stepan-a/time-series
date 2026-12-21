@@ -1480,11 +1480,12 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \begin{itemize}
 
-\item Un processus $(Y_t)$ est dit \textbf{intégré d'ordre $k$}, noté $Y_t \sim I(k)$, si :
+\item Un processus $(Y_t)$ est dit \textbf{intégré d'ordre $k \geq 1$}, noté $Y_t \sim I(k)$, si $k$ est le \textbf{plus petit} entier tel que $\Delta^k Y_t$ soit stationnaire :
   \begin{itemize}
-    \item $Y_t$ n'est pas stationnaire\newline
+    \item $\Delta^{k-1} Y_t$ n'est pas stationnaire\newline
     \item $\Delta^k Y_t = (1-L)^k Y_t$ est stationnaire
   \end{itemize}
+  Sans la minimalité, un processus $I(1)$ serait aussi $I(2)$, car la différence d'un processus stationnaire est stationnaire.
 
 \item \textbf{Exemple :} La marche aléatoire $Y_t = Y_{t-1} + \varepsilon_t$ où $\varepsilon_t \sim BB(0,\sigma^2)$.\newline
 
