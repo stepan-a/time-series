@@ -1463,6 +1463,102 @@
 
 \end{frame}
 
+%==============================================================================
+\section{Diagnostic}
+%==============================================================================
+
+\begin{frame}{Résidus d'un modèle estimé}
+
+\begin{itemize}
+
+\item Une fois le modèle ARMA($p$, $q$) estimé, on calcule les \textbf{résidus} par la récursion conditionnelle :
+  \[
+  \hat{\varepsilon}_t = y_t - \hat{c} - \sum_{i=1}^{p} \hat{\phi}_i y_{t-i} - \sum_{j=1}^{q} \hat{\theta}_j \hat{\varepsilon}_{t-j}
+  \]
+
+\item Si le modèle est bien spécifié, les résidus approchent les innovations : ils doivent ressembler à un \textbf{bruit blanc}. Une autocorrélation résiduelle signale une dynamique que le modèle n'a pas captée.\newline
+
+\item \textbf{Premier contrôle :} les autocorrélations empiriques des résidus $\hat{\rho}_{\hat{\varepsilon}}(k)$, comparées à la bande $\pm 2/\sqrt{T}$. Aux petits retards, cette bande est trop large : les résidus sont ajustés pour être non corrélés, et la variance de $\hat{\rho}_{\hat{\varepsilon}}(k)$ est inférieure à $1/T$.\newline
+
+\item Examiner les retards un par un multiplie les tests : sur 20 retards, on s'attend à un dépassement de la bande à 95\% même si le modèle est bon. D'où l'intérêt d'un \textbf{test global}.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Tests portmanteau de Box-Pierce et de Ljung-Box}
+
+\begin{itemize}
+
+\item On teste $H_0 : \rho(1) = \rho(2) = \cdots = \rho(m) = 0$ sur une série observée.\newline
+
+\item Sous $H_0$ (bruit blanc), les $\sqrt{T}\,\hat{\rho}(k)$ sont approximativement indépendants et de loi $N(0,1)$. D'où la statistique de \textbf{Box-Pierce} (1970) :
+  \[
+  Q_{BP}(m) = T \sum_{k=1}^{m} \hat{\rho}(k)^2 \xrightarrow{d} \chi^2(m)
+  \]
+
+\item En petit échantillon, $\Var[\hat{\rho}(k)] \approx \dfrac{T-k}{T(T+2)}$ est plus précis que $1/T$. D'où la statistique de \textbf{Ljung-Box} (1978), utilisée en pratique :
+  \[
+  Q_{LB}(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{\rho}(k)^2}{T-k} \xrightarrow{d} \chi^2(m)
+  \]
+
+\item On rejette $H_0$ au niveau 5\% si $Q_{LB}(m)$ dépasse le quantile à 95\% du $\chi^2(m)$ : au moins une des $m$ premières autocorrélations est non nulle.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Test de Ljung-Box sur les résidus d'un ARMA}
+
+\begin{itemize}
+
+\item Appliqué aux résidus d'un ARMA($p$, $q$) estimé, le test perd \textbf{$p + q$ degrés de liberté} :
+  \[
+  Q_{LB}(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{\rho}_{\hat{\varepsilon}}(k)^2}{T-k} \xrightarrow{d} \chi^2(m - p - q)
+  \]
+  L'estimation choisit les $p + q$ coefficients pour rendre les résidus aussi peu corrélés que possible, ce qui réduit $Q$. Avec un $\chi^2(m)$, on rejetterait trop rarement.\newline
+
+\item \textbf{Choix de $m$ :} il faut $m > p + q$. Un $m$ trop petit ne teste pas la dynamique lointaine ; un $m$ trop grand dilue la puissance. On prend souvent $m = 10$ ou $20$.\newline
+
+\item \textbf{En cas de rejet,} on revient à l'étape d'identification.\newline
+
+\item \textbf{Autres diagnostics :} sur-ajustement (estimer un ARMA($p+1$, $q$) ou ARMA($p$, $q+1$) et tester le coefficient ajouté par Wald ou LR), normalité des résidus (Jarque-Bera), hétéroscédasticité conditionnelle (autocorrélations de $\hat{\varepsilon}_t^2$).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exemple : diagnostic sur un AR(2) simulé}
+
+\begin{itemize}
+
+\item On simule $T = 200$ observations de $y_t = 0{,}5\, y_{t-1} + 0{,}3\, y_{t-2} + \varepsilon_t$, $\varepsilon_t \sim N(0,1)$, et l'on estime quatre modèles par maximum de vraisemblance. Test de Ljung-Box avec $m = 10$ :
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\hline
+Modèle & Coefficients estimés & $Q_{LB}(10)$ & ddl & $p$-value & AIC \\
+\hline
+AR(1) & $\hat{\phi} = 0{,}65$ & 29,63 & 9 & 0,0005 & 600,8 \\
+MA(1) & $\hat{\theta} = 0{,}40$ & 114,58 & 9 & $< 0{,}0001$ & 653,2 \\
+AR(2) & $\hat{\phi}_1 = 0{,}43$, $\hat{\phi}_2 = 0{,}34$ & 2,95 & 8 & 0,94 & 578,7 \\
+ARMA(1,1) & $\hat{\phi} = 0{,}85$, $\hat{\theta} = -0{,}36$ & 9,25 & 8 & 0,32 & 585,2 \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+
+\item L'AR(1) et le MA(1) sont rejetés. L'AR(2) et l'ARMA(1,1) passent tous les deux : le test ne choisit pas entre eux, l'AIC (et la parcimonie) désigne l'AR(2).\newline
+
+\item Sur 1000 simulations, le test rejette l'AR(1) dans 83\% des cas (\textbf{puissance}) et le vrai modèle AR(2) dans environ 5\% des cas (\textbf{niveau}).
+
+\end{itemize}
+
+\end{frame}
+
 \begin{frame}{Résumé}
 
 \begin{itemize}
@@ -1480,6 +1576,8 @@
 \item Les tests de \textbf{Wald}, du \textbf{rapport de vraisemblance} et du \textbf{multiplicateur de Lagrange} permettent de tester des hypothèses sur les paramètres.
 
 \item Les critères \textbf{AIC} et \textbf{BIC} complètent l'identification par les autocorrélations pour la sélection de modèles.
+
+\item Le test de \textbf{Ljung-Box} sur les résidus, à $m - p - q$ degrés de liberté, vérifie que le modèle retenu a capté la dynamique.
 
 \end{itemize}
 
