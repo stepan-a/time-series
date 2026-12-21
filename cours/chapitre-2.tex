@@ -3168,23 +3168,13 @@ Pour un ARMA($p$,$q$), la dynamique de retour à zéro de l'autocovariance est g
 
 \begin{itemize}
 
-\item \textbf{MA($q$)} : autocorrélation nulle au-delà du rang $q$, toujours stationnaire.\newline
+\item \textbf{AR($p$)} : la condition de stationnarité porte sur les racines du polynôme retard ; elle n'a de forme explicite simple que pour $p \leq 2$ (triangle de stabilité de l'AR(2)).\newline
 
-\item \textbf{AR($p$)} : autocorrélation qui ne s'annule pas au-delà d'un rang fini, décroissance géométrique.
-  \begin{itemize}
-  \item Stationnaire si racines du polynôme retard $> 1$ en module\newline
-  \item Pour $p \geq 3$ : pas de condition explicite simple
-  \end{itemize}
+\item \textbf{ARMA($p$,$q$)} : l'espérance ne dépend que de la partie AR ; les autocovariances s'obtiennent en multipliant l'équation centrée par $\tilde{Y}_{t-h}$ (comme pour l'ARMA(1,1)) ou par la FGACV.\newline
 
-\item \textbf{ARMA($p$,$q$)} : combine les deux structures.
-  \begin{itemize}
-  \item Stationnarité : condition sur la partie AR\newline
-  \item Inversibilité : condition sur la partie MA\newline
-  \item Espérance : ne dépend que de la partie AR\newline
-  \item Autocovariance : système de Yule-Walker étendu
-  \end{itemize}
+\item \textbf{Marche aléatoire} ($\phi = 1$) : processus $I(1)$, non stationnaire.\newline
 
-\item La \textbf{marche aléatoire} ($\phi = 1$) : processus $I(1)$, non stationnaire.
+\item \textbf{Prévision} : l'erreur de prévision à l'horizon $h$ ne dépend que des $h$ premiers coefficients de la représentation MA($\infty$) ; pour un processus stationnaire, la prévision tend vers l'espérance et la variance de l'erreur vers celle du processus.
 
 \end{itemize}
 
