@@ -781,12 +781,12 @@ avec $\theta_0 = 1$ et $(\theta_i)_{i \geq 0}$ une suite \textbf{absolument somm
 
 \item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. Le processus $(Y_t, t \in \Z)$ est \textbf{autorégressif d'ordre 1} s'il est défini par la récurrence stochastique :
 \[
-Y_t = \varphi Y_{t-1} + \varepsilon_t
+Y_t = \phi Y_{t-1} + \varepsilon_t
 \]
 
 \item On suppose que $\varepsilon_t$ est \textbf{indépendant du passé} de $Y$ : c'est une innovation.\newline
 
-\item On suppose $|\varphi| < 1$ (condition de stationnarité).\newline
+\item On suppose $|\phi| < 1$ (condition de stationnarité).\newline
 
 \item Calculons les moments d'ordre 1 et 2 de ce processus \textbf{sous l'hypothèse de stationnarité}.
 
@@ -799,19 +799,19 @@ Y_t = \varphi Y_{t-1} + \varepsilon_t
 
 \item \textbf{Calcul de l'espérance :}
 \begin{align*}
-\E[Y_t] &= \E[\varphi Y_{t-1} + \varepsilon_t] \\
-&= \varphi \E[Y_{t-1}] + \E[\varepsilon_t] \\
-&= \varphi \E[Y_{t-1}]
+\E[Y_t] &= \E[\phi Y_{t-1} + \varepsilon_t] \\
+&= \phi \E[Y_{t-1}] + \E[\varepsilon_t] \\
+&= \phi \E[Y_{t-1}]
 \end{align*}
 
 \item Sous l'hypothèse de stationnarité, $\E[Y_t] = \E[Y_{t-1}] = \mu$ pour tout $t$.\newline
 
 \item Donc :
 \[
-\mu = \varphi \mu
+\mu = \phi \mu
 \]
 
-\item Pour $\varphi \neq 1$, la seule solution est :
+\item Pour $\phi \neq 1$, la seule solution est :
 \[
 \boxed{\E[Y_t] = 0}
 \]
@@ -825,22 +825,22 @@ Y_t = \varphi Y_{t-1} + \varepsilon_t
 
 \item \textbf{Calcul de la variance :}
 \[
-\Var[Y_t] = \Var[\varphi Y_{t-1} + \varepsilon_t]
+\Var[Y_t] = \Var[\phi Y_{t-1} + \varepsilon_t]
 \]
 
 \item Comme $\varepsilon_t$ est indépendant du passé de $Y_t$, on peut « casser » la variance :
 \[
-\Var[Y_t] = \Var[\varphi Y_{t-1}] + \Var[\varepsilon_t] = \varphi^2 \Var[Y_{t-1}] + \sigma^2
+\Var[Y_t] = \Var[\phi Y_{t-1}] + \Var[\varepsilon_t] = \phi^2 \Var[Y_{t-1}] + \sigma^2
 \]
 
 \item Sous l'hypothèse de stationnarité, $\Var[Y_t] = \Var[Y_{t-1}] = \gamma(0)$ :
 \[
-\gamma(0) = \varphi^2 \gamma(0) + \sigma^2
+\gamma(0) = \phi^2 \gamma(0) + \sigma^2
 \]
 
 \item D'où :
 \[
-\boxed{\gamma(0) = \Var[Y_t] = \frac{\sigma^2}{1 - \varphi^2}}
+\boxed{\gamma(0) = \Var[Y_t] = \frac{\sigma^2}{1 - \phi^2}}
 \]
 
 \end{itemize}
@@ -851,21 +851,21 @@ Y_t = \varphi Y_{t-1} + \varepsilon_t
 \begin{itemize}
 
 \item \[
-\Var[Y_t] = \frac{\sigma^2}{1 - \varphi^2}
+\Var[Y_t] = \frac{\sigma^2}{1 - \phi^2}
 \]
 
 \item La volatilité de $(Y_t, t \in \Z)$ est d'autant plus importante que :\newline
 
 \item La variance de l'innovation $\sigma^2$ est grande\newline
 
-\item Le paramètre autorégressif $\varphi$ est proche de 1 ou $-1$\newline
+\item Le paramètre autorégressif $\phi$ est proche de 1 ou $-1$\newline
 
 \item \textbf{Attention :}
 \begin{itemize}
-\item La variance n'est pas définie pour $|\varphi| = 1$
-\item Elle devient même \textbf{négative} pour $|\varphi| > 1$ (ce qui est absurde)
+\item La variance n'est pas définie pour $|\phi| = 1$
+\item Elle devient même \textbf{négative} pour $|\phi| > 1$ (ce qui est absurde)
 \end{itemize}
-$\Rightarrow$ Cela justifie la condition $|\varphi| < 1$.
+$\Rightarrow$ Cela justifie la condition $|\phi| < 1$.
 
 \end{itemize}
 \end{frame}
@@ -877,19 +877,19 @@ $\Rightarrow$ Cela justifie la condition $|\varphi| < 1$.
 \item \textbf{Calcul de $\gamma(h)$ :}
 Partons de la définition :
 \[
-Y_t Y_{t-h} = \varphi Y_{t-1} Y_{t-h} + \varepsilon_t Y_{t-h}
+Y_t Y_{t-h} = \phi Y_{t-1} Y_{t-h} + \varepsilon_t Y_{t-h}
 \]
 
 \item En prenant l'espérance :
 \[
-\E[Y_t Y_{t-h}] = \varphi \E[Y_{t-1} Y_{t-h}] + \E[\varepsilon_t Y_{t-h}]
+\E[Y_t Y_{t-h}] = \phi \E[Y_{t-1} Y_{t-h}] + \E[\varepsilon_t Y_{t-h}]
 \]
 
 \item Pour $h \geq 1$, on a $\E[\varepsilon_t Y_{t-h}] = 0$ car $\varepsilon_t$ est indépendant du passé de $Y$.\newline
 
 \item Par définition de la fonction d'autocovariance obéit à la récurrence d'ordre 1 suivante~:
 \[
-\gamma(h) = \varphi \gamma(h-1)
+\gamma(h) = \phi \gamma(h-1)
 \]
 
 \end{itemize}
@@ -901,19 +901,19 @@ Y_t Y_{t-h} = \varphi Y_{t-1} Y_{t-h} + \varepsilon_t Y_{t-h}
 
 \item La fonction d'autocovariance vérifie la récurrence :
 \[
-\gamma(h) = \varphi \gamma(h-1)
+\gamma(h) = \phi \gamma(h-1)
 \]
 
-\item avec $\gamma(0) = \dfrac{\sigma^2}{1 - \varphi^2}$. Cette équation récurrente est stable car $|\varphi|<1$.\newline
+\item avec $\gamma(0) = \dfrac{\sigma^2}{1 - \phi^2}$. Cette équation récurrente est stable car $|\phi|<1$.\newline
 
 \item En résolvant cette récurrence :
 \[
-\boxed{\gamma(h) = \varphi^h \cdot \frac{\sigma^2}{1 - \varphi^2} = \varphi^h \gamma(0)}
+\boxed{\gamma(h) = \phi^h \cdot \frac{\sigma^2}{1 - \phi^2} = \phi^h \gamma(0)}
 \]
 
 \item La fonction d'autocorrélation est donc :
 \[
-\boxed{\rho(h) = \frac{\gamma(h)}{\gamma(0)} = \varphi^h}
+\boxed{\rho(h) = \frac{\gamma(h)}{\gamma(0)} = \phi^h}
 \]
 
 \end{itemize}
@@ -924,21 +924,21 @@ Y_t Y_{t-h} = \varphi Y_{t-1} Y_{t-h} + \varepsilon_t Y_{t-h}
 \begin{itemize}
 
 \item \[
-\rho(h) = \varphi^h
+\rho(h) = \phi^h
 \]
 
 \item \textbf{Remarques :}
 \begin{itemize}
 \item La fonction d'autocorrélation est \textbf{non nulle à tout ordre}
 \item Elle est \textbf{décroissante} (en valeur absolue) vers 0
-\item La vitesse de décroissance dépend de $|\varphi|$
+\item La vitesse de décroissance dépend de $|\phi|$
 \end{itemize}
 
 \item \textbf{Interprétation :}
-Le paramètre autorégressif $\varphi$ s'interprète comme un \textbf{paramètre de persistance} :
+Le paramètre autorégressif $\phi$ s'interprète comme un \textbf{paramètre de persistance} :
 \begin{itemize}
-\item Plus $|\varphi|$ est proche de 1, plus lentement $\rho(h)$ converge vers 0
-\item Plus $|\varphi|$ est proche de 0, plus rapidement la mémoire du processus s'estompe
+\item Plus $|\phi|$ est proche de 1, plus lentement $\rho(h)$ converge vers 0
+\item Plus $|\phi|$ est proche de 0, plus rapidement la mémoire du processus s'estompe
 \end{itemize}
 
 \end{itemize}
@@ -951,7 +951,7 @@ Le paramètre autorégressif $\varphi$ s'interprète comme un \textbf{paramètre
     width=13cm,
     height=6.5cm,
     xlabel={$h$},
-    ylabel={$\rho(h) = \varphi^h$},
+    ylabel={$\rho(h) = \phi^h$},
     xmin=0, xmax=15,
     ymin=-1, ymax=1,
     xtick={0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15},
@@ -962,23 +962,23 @@ Le paramètre autorégressif $\varphi$ s'interprète comme un \textbf{paramètre
 ]
 \addplot[blue, very thick, mark=*, mark size=2pt, only marks] coordinates {(0,1) (1,0.9) (2,0.81) (3,0.729) (4,0.6561) (5,0.59049) (6,0.531441) (7,0.4782969) (8,0.43046721) (9,0.387420489) (10,0.3486784401) (11,0.31381059609) (12,0.282429536481) (13,0.2541865828329) (14,0.22876792454961) (15,0.20589113209465)};
 \addplot[blue, thick, dashed, domain=0:15, samples=50] {0.9^x};
-\addlegendentry{$\varphi = 0.9$}
+\addlegendentry{$\phi = 0.9$}
 \addplot[red, very thick, mark=*, mark size=2pt, only marks] coordinates {(0,1) (1,0.5) (2,0.25) (3,0.125) (4,0.0625) (5,0.03125) (6,0.015625) (7,0.0078125) (8,0.00390625) (9,0.001953125) (10,0.0009765625) (11,0.00048828125) (12,0.000244140625) (13,0.0001220703125) (14,0.00006103515625) (15,0.000030517578125)};
 \addplot[red, thick, dashed, domain=0:15, samples=50] {0.5^x};
-\addlegendentry{$\varphi = 0.5$}
+\addlegendentry{$\phi = 0.5$}
 \addplot[green!60!black, very thick, mark=*, mark size=2pt, only marks] coordinates {(0,1) (1,-0.5) (2,0.25) (3,-0.125) (4,0.0625) (5,-0.03125) (6,0.015625) (7,-0.0078125) (8,0.00390625) (9,-0.001953125) (10,0.0009765625) (11,-0.00048828125) (12,0.000244140625) (13,-0.0001220703125) (14,0.00006103515625) (15,-0.000030517578125)};
 \addplot[green!60!black, thick, dashed, domain=0:15, samples=50] {(-0.5)^x};
-\addlegendentry{$\varphi = -0.5$}
+\addlegendentry{$\phi = -0.5$}
 \addplot[orange, very thick, mark=*, mark size=2pt, only marks] coordinates {(0,1) (1,-0.9) (2,0.81) (3,-0.729) (4,0.6561) (5,-0.59049) (6,0.531441) (7,-0.4782969) (8,0.43046721) (9,-0.387420489) (10,0.3486784401) (11,-0.31381059609) (12,0.282429536481) (13,-0.2541865828329) (14,0.22876792454961) (15,-0.20589113209465)};
 \addplot[orange, thick, dashed, domain=0:15, samples=50] {(-0.9)^x};
-\addlegendentry{$\varphi = -0.9$}
+\addlegendentry{$\phi = -0.9$}
 \end{axis}
 \end{tikzpicture}
 \end{center}
 
 \begin{center}
 \small
-$\varphi > 0$ : décroissance \textbf{monotone}. \quad $\varphi < 0$ : décroissance \textbf{oscillatoire}.
+$\phi > 0$ : décroissance \textbf{monotone}. \quad $\phi < 0$ : décroissance \textbf{oscillatoire}.
 \end{center}
 \end{frame}
 
@@ -986,18 +986,18 @@ $\varphi > 0$ : décroissance \textbf{monotone}. \quad $\varphi < 0$ : décroiss
 
 \begin{itemize}
 
-\item \textbf{Calcul :} Pour le AR(1), $Y_t = \varphi Y_{t-1} + \varepsilon_t$, on a :
+\item \textbf{Calcul :} Pour le AR(1), $Y_t = \phi Y_{t-1} + \varepsilon_t$, on a :
 \[
-f(\omega) = \frac{\sigma^2}{2\pi} \cdot \frac{1}{\left| 1 - \varphi e^{-i\omega} \right|^2}
+f(\omega) = \frac{\sigma^2}{2\pi} \cdot \frac{1}{\left| 1 - \phi e^{-i\omega} \right|^2}
 \]
 
 \item En développant le module au carré :
 \[
-\left| 1 - \varphi e^{-i\omega} \right|^2 = (1 - \varphi e^{-i\omega})(1 - \varphi e^{i\omega}) = 1 + \varphi^2 - 2\varphi \cos(\omega)
+\left| 1 - \phi e^{-i\omega} \right|^2 = (1 - \phi e^{-i\omega})(1 - \phi e^{i\omega}) = 1 + \phi^2 - 2\phi \cos(\omega)
 \]
 
 \item \textbf{Densité spectrale du AR(1) :} \[
-f(\omega) = \frac{\sigma^2}{2\pi} \cdot \frac{1}{1 + \varphi^2 - 2\varphi \cos(\omega)}, \quad \omega \in [0, \pi]
+f(\omega) = \frac{\sigma^2}{2\pi} \cdot \frac{1}{1 + \phi^2 - 2\phi \cos(\omega)}, \quad \omega \in [0, \pi]
 \]
 
 \item \textbf{Remarque :} Comparer avec la densité spectrale du MA(1) :
@@ -1028,22 +1028,22 @@ Le AR(1) et le MA(1) ont des spectres \textbf{inverses} l'un de l'autre.
     legend style={at={(0.5,-0.15)}, anchor=north, legend columns=5, font=\small},
 ]
 \addplot[blue, very thick] {1/(1 + 0.81 - 2*0.9*cos(deg(x)))};
-\addlegendentry{$\varphi = 0.9$}
+\addlegendentry{$\phi = 0.9$}
 \addplot[red, very thick] {1/(1 + 0.25 - 2*0.5*cos(deg(x)))};
-\addlegendentry{$\varphi = 0.5$}
+\addlegendentry{$\phi = 0.5$}
 \addplot[green!60!black, very thick] {1/(1 + 0.25 - 2*(-0.5)*cos(deg(x)))};
-\addlegendentry{$\varphi = -0.5$}
+\addlegendentry{$\phi = -0.5$}
 \addplot[orange, very thick] {1/(1 + 0.81 - 2*(-0.9)*cos(deg(x)))};
-\addlegendentry{$\varphi = -0.9$}
+\addlegendentry{$\phi = -0.9$}
 \addplot[black, dashed] {1};
-\addlegendentry{$\varphi = 0$}
+\addlegendentry{$\phi = 0$}
 \end{axis}
 \end{tikzpicture}
 \end{center}
 
 \begin{center}
 \small
-$\varphi > 0$ : énergie aux \textbf{basses fréquences}. \quad $\varphi < 0$ : énergie aux \textbf{hautes fréquences}.
+$\phi > 0$ : énergie aux \textbf{basses fréquences}. \quad $\phi < 0$ : énergie aux \textbf{hautes fréquences}.
 \end{center}
 \end{frame}
 
@@ -1053,13 +1053,13 @@ $\varphi > 0$ : énergie aux \textbf{basses fréquences}. \quad $\varphi < 0$ : 
 
 \item \textbf{Exercice :} Calculer les moments d'ordre 1 et 2 du processus :
 \[
-Y_t = c + \varphi Y_{t-1} + \varepsilon_t
+Y_t = c + \phi Y_{t-1} + \varepsilon_t
 \]
-avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $|\varphi| < 1$, sous l'hypothèse de stationnarité.\newline
+avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $|\phi| < 1$, sous l'hypothèse de stationnarité.\newline
 
 \item \textbf{Espérance :}
 \[
-\E[Y_t] = c + \varphi \E[Y_{t-1}] \quad \Rightarrow \quad \mu = c + \varphi \mu \quad \Rightarrow \quad \boxed{\mu = \frac{c}{1 - \varphi}}
+\E[Y_t] = c + \phi \E[Y_{t-1}] \quad \Rightarrow \quad \mu = c + \phi \mu \quad \Rightarrow \quad \boxed{\mu = \frac{c}{1 - \phi}}
 \]
 
 \item \textbf{Variance et autocovariance :} inchangées (la constante n'affecte pas les moments centrés d'ordre 2).
@@ -1072,19 +1072,19 @@ avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $|\varphi| < 1$, sous l
 
 \begin{itemize}
 
-\item \textbf{Question :} Plus $\varphi$ se rapproche de 1, plus $Y_t$ devient dépendant de son passé.
+\item \textbf{Question :} Plus $\phi$ se rapproche de 1, plus $Y_t$ devient dépendant de son passé.
 
 
 
-\textbf{Que se passe-t-il dans le cas limite $\varphi = 1$ ?}\newline
+\textbf{Que se passe-t-il dans le cas limite $\phi = 1$ ?}\newline
 
 \item Pour répondre à cette question, nous allons recalculer les moments \textbf{sans recourir à l'hypothèse de stationnarité}.\newline
 
 \item Nous allons voir que :\newline
 
-\item Si $|\varphi| < 1$, le processus converge vers une distribution stationnaire\newline
+\item Si $|\phi| < 1$, le processus converge vers une distribution stationnaire\newline
 
-\item Si $\varphi = 1$, le processus n'admet pas de distribution stationnaire
+\item Si $\phi = 1$, le processus n'admet pas de distribution stationnaire
 
 \end{itemize}
 \end{frame}
@@ -1098,11 +1098,11 @@ avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $|\varphi| < 1$, sous l
 
 \item On peut exprimer $Y_t$ en fonction de $Y_0$ et des innovations entre 0 et $t$.\newline
 
-\item En effet, par itération de la récurrence $Y_t = \varphi Y_{t-1} + \varepsilon_t$ :
+\item En effet, par itération de la récurrence $Y_t = \phi Y_{t-1} + \varepsilon_t$ :
 \begin{align*}
-Y_t &= \varphi Y_{t-1} + \varepsilon_t \\
-&= \varphi (\varphi Y_{t-2} + \varepsilon_{t-1}) + \varepsilon_t = \varphi^2 Y_{t-2} + \varphi \varepsilon_{t-1} + \varepsilon_t \\
-&= \varphi^3 Y_{t-3} + \varphi^2 \varepsilon_{t-2} + \varphi \varepsilon_{t-1} + \varepsilon_t \\
+Y_t &= \phi Y_{t-1} + \varepsilon_t \\
+&= \phi (\phi Y_{t-2} + \varepsilon_{t-1}) + \varepsilon_t = \phi^2 Y_{t-2} + \phi \varepsilon_{t-1} + \varepsilon_t \\
+&= \phi^3 Y_{t-3} + \phi^2 \varepsilon_{t-2} + \phi \varepsilon_{t-1} + \varepsilon_t \\
 &\vdots
 \end{align*}
 
@@ -1115,7 +1115,7 @@ Y_t &= \varphi Y_{t-1} + \varepsilon_t \\
 
 \item En itérant jusqu'à la condition initiale $Y_0$, on obtient :
 \[
-\boxed{Y_t = \varphi^t Y_0 + \sum_{i=0}^{t-1} \varphi^i \varepsilon_{t-i}}
+\boxed{Y_t = \phi^t Y_0 + \sum_{i=0}^{t-1} \phi^i \varepsilon_{t-i}}
 \]
 
 \item On peut vérifier que cette expression est correcte en la substituant dans l'expression récursive du processus AR(1).\newline
@@ -1133,9 +1133,9 @@ Y_t &= \varphi Y_{t-1} + \varepsilon_t \\
 
 \item \textbf{Calcul de l'espérance :}
 \begin{align*}
-\E[Y_t] &= \E\left[\varphi^t Y_0 + \sum_{i=0}^{t-1} \varphi^i \varepsilon_{t-i}\right] \\
-&= \varphi^t \E[Y_0] + \sum_{i=0}^{t-1} \varphi^i \underbrace{\E[\varepsilon_{t-i}]}_{= 0} \\
-&= \varphi^t \mu_0
+\E[Y_t] &= \E\left[\phi^t Y_0 + \sum_{i=0}^{t-1} \phi^i \varepsilon_{t-i}\right] \\
+&= \phi^t \E[Y_0] + \sum_{i=0}^{t-1} \phi^i \underbrace{\E[\varepsilon_{t-i}]}_{= 0} \\
+&= \phi^t \mu_0
 \end{align*}
 
 \item \textbf{Observation :} L'espérance \textbf{dépend du temps} $t$, sauf si l'espérance de la condition initiale est nulle ($\mu_0 = 0$).
@@ -1149,13 +1149,13 @@ Y_t &= \varphi Y_{t-1} + \varepsilon_t \\
 
 \item \textbf{Calcul de la variance :}
 \begin{align*}
-\Var[Y_t] &= \Var\left[\varphi^t Y_0 + \sum_{i=0}^{t-1} \varphi^i \varepsilon_{t-i}\right] \\
-&= \varphi^{2t} \Var[Y_0] + \sum_{i=0}^{t-1} \varphi^{2i} \Var[\varepsilon_{t-i}] \\
-&= \varphi^{2t} \sigma_0^2 + \sigma^2 \sum_{i=0}^{t-1} \varphi^{2i} \\
-&= \varphi^{2t} \sigma_0^2 + \sigma^2 \cdot \frac{1 - \varphi^{2t}}{1 - \varphi^2}
+\Var[Y_t] &= \Var\left[\phi^t Y_0 + \sum_{i=0}^{t-1} \phi^i \varepsilon_{t-i}\right] \\
+&= \phi^{2t} \Var[Y_0] + \sum_{i=0}^{t-1} \phi^{2i} \Var[\varepsilon_{t-i}] \\
+&= \phi^{2t} \sigma_0^2 + \sigma^2 \sum_{i=0}^{t-1} \phi^{2i} \\
+&= \phi^{2t} \sigma_0^2 + \sigma^2 \cdot \frac{1 - \phi^{2t}}{1 - \phi^2}
 \end{align*}
 
-\item \textbf{Observation :} La variance \textbf{dépend du temps} $t$... sauf si $\sigma_0^2 = \dfrac{\sigma^2}{1 - \varphi^2}$.
+\item \textbf{Observation :} La variance \textbf{dépend du temps} $t$... sauf si $\sigma_0^2 = \dfrac{\sigma^2}{1 - \phi^2}$.
 
 \end{itemize}
 \end{frame}
@@ -1164,9 +1164,9 @@ Y_t &= \varphi Y_{t-1} + \varepsilon_t \\
 
 \begin{itemize}
 
-\item \textbf{Proposition :} Si $|\varphi| < 1$, le processus stochastique $Y_t = \varphi Y_{t-1} + \varepsilon_t$ avec $\varepsilon_t \sim BB(0, \sigma^2)$ et condition initiale $Y_0$ est \textbf{stationnaire au second ordre} si et seulement si :
+\item \textbf{Proposition :} Si $|\phi| < 1$, le processus stochastique $Y_t = \phi Y_{t-1} + \varepsilon_t$ avec $\varepsilon_t \sim BB(0, \sigma^2)$ et condition initiale $Y_0$ est \textbf{stationnaire au second ordre} si et seulement si :
 \[
-\mu_0 = 0 \quad \text{et} \quad \sigma_0^2 = \frac{\sigma^2}{1 - \varphi^2}
+\mu_0 = 0 \quad \text{et} \quad \sigma_0^2 = \frac{\sigma^2}{1 - \phi^2}
 \]
 
 \item Pour que le processus soit stationnaire au second ordre, il faut et il suffit que les moments de la condition initiale soient \textbf{identiques aux moments stationnaires} que nous avions calculés précédemment.
@@ -1180,7 +1180,7 @@ Y_t &= \varphi Y_{t-1} + \varepsilon_t \\
 
 \item Il faut bien comprendre la nature de l'équation :
 \[
-Y_t = \varphi Y_{t-1} + \varepsilon_t
+Y_t = \phi Y_{t-1} + \varepsilon_t
 \]
 
 \item Une récurrence stochastique définit l'évolution dans le temps d'une \textbf{distribution}.\newline
@@ -1201,14 +1201,14 @@ Y_t = \varphi Y_{t-1} + \varepsilon_t
 
 \item À chaque période, la distribution de $Y_t$ évolue :
 \begin{align*}
-Y_1 &\sim \mathcal{N}(\varphi \mu_0, \varphi^2 \sigma_0^2 + \sigma^2) \\
-Y_2 &\sim \mathcal{N}(\varphi^2 \mu_0, \varphi^4 \sigma_0^2 + (1 + \varphi^2)\sigma^2) \\
+Y_1 &\sim \mathcal{N}(\phi \mu_0, \phi^2 \sigma_0^2 + \sigma^2) \\
+Y_2 &\sim \mathcal{N}(\phi^2 \mu_0, \phi^4 \sigma_0^2 + (1 + \phi^2)\sigma^2) \\
 &\vdots
 \end{align*}
 
 \item En général, à chaque période :
 \[
-\mu_t = \varphi \mu_{t-1}, \quad \sigma_t^2 = \varphi^2 \sigma_{t-1}^2 + \sigma^2
+\mu_t = \phi \mu_{t-1}, \quad \sigma_t^2 = \phi^2 \sigma_{t-1}^2 + \sigma^2
 \]
 
 \item \textbf{Observation :} L'espérance $\mu_t$ et la variance $\sigma_t^2$ changent à chaque période !
@@ -1220,13 +1220,13 @@ Y_2 &\sim \mathcal{N}(\varphi^2 \mu_0, \varphi^4 \sigma_0^2 + (1 + \varphi^2)\si
 
 \begin{itemize}
 
-\item Puisque $|\varphi| < 1$, on peut itérer indéfiniment. \textbf{Asymptotiquement}, $Y_t$ est normalement distribué :
+\item Puisque $|\phi| < 1$, on peut itérer indéfiniment. \textbf{Asymptotiquement}, $Y_t$ est normalement distribué :
 \[
 Y_t \xrightarrow[t \to \infty]{\mathcal{L}} \mathcal{N}(\mu_\infty, \sigma_\infty^2)
 \]
 avec :
 \[
-\mu_\infty = \lim_{t \to \infty} \varphi^t \mu_0 = 0, \quad \sigma_\infty^2 = \lim_{t \to \infty} \sigma_t^2 = \frac{\sigma^2}{1 - \varphi^2}
+\mu_\infty = \lim_{t \to \infty} \phi^t \mu_0 = 0, \quad \sigma_\infty^2 = \lim_{t \to \infty} \sigma_t^2 = \frac{\sigma^2}{1 - \phi^2}
 \]
 
 \item $Y_t$ tend vers une distribution bien définie. Les moments asymptotiques $\mu_\infty$ et $\sigma_\infty^2$ :\newline
@@ -1242,11 +1242,11 @@ avec :
 
 \begin{itemize}
 
-\item La récurrence stochastique $Y_t = \varphi Y_{t-1} + \varepsilon_t$ décrit la \textbf{dynamique d'une distribution}.\newline
+\item La récurrence stochastique $Y_t = \phi Y_{t-1} + \varepsilon_t$ décrit la \textbf{dynamique d'une distribution}.\newline
 
-\item Pour toute condition initiale $Y_0$, la dynamique converge vers une distribution normale d'espérance nulle et de variance $\dfrac{\sigma^2}{1-\varphi^2}$.\newline
+\item Pour toute condition initiale $Y_0$, la dynamique converge vers une distribution normale d'espérance nulle et de variance $\dfrac{\sigma^2}{1-\phi^2}$.\newline
 
-\item \textbf{Point fixe :} La loi $\mathcal{N}\left(0, \dfrac{\sigma^2}{1-\varphi^2}\right)$ est l'\textbf{attracteur} de la récurrence stochastique.
+\item \textbf{Point fixe :} La loi $\mathcal{N}\left(0, \dfrac{\sigma^2}{1-\phi^2}\right)$ est l'\textbf{attracteur} de la récurrence stochastique.
 
 
 
@@ -1263,13 +1263,13 @@ C'est un \textbf{point fixe} dans l'espace des distributions : si $Y_0$ a cette 
 
 \item \textbf{Astuce pratique :} Utiliser la distribution asymptotique pour définir la condition initiale !\newline
 
-\item Pour que le modèle AR(1) soit asymptotiquement stationnaire au second ordre, il faut et il suffit que $|\varphi| < 1$.\newline
+\item Pour que le modèle AR(1) soit asymptotiquement stationnaire au second ordre, il faut et il suffit que $|\phi| < 1$.\newline
 
 \item En effet, la dynamique de la distribution est caractérisée par le système :
 \[
-\mu_t = \varphi \mu_{t-1}, \quad \sigma_t^2 = \varphi^2 \sigma_{t-1}^2 + \sigma^2
+\mu_t = \phi \mu_{t-1}, \quad \sigma_t^2 = \phi^2 \sigma_{t-1}^2 + \sigma^2
 \]
-Ce système est \textbf{globalement stable} si et seulement si $|\varphi| < 1$.
+Ce système est \textbf{globalement stable} si et seulement si $|\phi| < 1$.
 
 \end{itemize}
 \end{frame}
@@ -1278,22 +1278,22 @@ Ce système est \textbf{globalement stable} si et seulement si $|\varphi| < 1$.
 
 \begin{itemize}
 
-\item On dit que $|\varphi| < 1$ est une \textbf{condition de stabilité} de l'AR(1).\newline
+\item On dit que $|\phi| < 1$ est une \textbf{condition de stabilité} de l'AR(1).\newline
 
 \item \textbf{Réécriture avec le polynôme retard :}
 \[
-Y_t - \varphi Y_{t-1} = \varepsilon_t \quad \Leftrightarrow \quad (1 - \varphi L) Y_t = \varepsilon_t
+Y_t - \phi Y_{t-1} = \varepsilon_t \quad \Leftrightarrow \quad (1 - \phi L) Y_t = \varepsilon_t
 \]
-où $\Phi(L) = 1 - \varphi L$.\newline
+où $\Phi(L) = 1 - \phi L$.\newline
 
 \item La condition de stabilité peut s'exprimer comme une restriction sur la \textbf{racine du polynôme retard} :
 \[
-\Phi(z) = 0 \quad \Leftrightarrow \quad 1 - \varphi z = 0 \quad \Leftrightarrow \quad z = \frac{1}{\varphi}
+\Phi(z) = 0 \quad \Leftrightarrow \quad 1 - \phi z = 0 \quad \Leftrightarrow \quad z = \frac{1}{\phi}
 \]
 
 \item Le processus est stable si la racine du polynôme retard est \textbf{supérieure à 1 en module} :
 \[
-\left|\frac{1}{\varphi}\right| > 1 \quad \Leftrightarrow \quad |\varphi| < 1
+\left|\frac{1}{\phi}\right| > 1 \quad \Leftrightarrow \quad |\phi| < 1
 \]
 
 \end{itemize}
@@ -1303,19 +1303,19 @@ où $\Phi(L) = 1 - \varphi L$.\newline
 
 \begin{itemize}
 
-\item Sous la condition $|\varphi| < 1$, on peut inverser le polynôme retard (voir chapitre précédent) et obtenir la représentation MA($\infty$) :
+\item Sous la condition $|\phi| < 1$, on peut inverser le polynôme retard (voir chapitre précédent) et obtenir la représentation MA($\infty$) :
 \[
-Y_t = \Phi(L)^{-1} \varepsilon_t = (1 - \varphi L)^{-1} \varepsilon_t = \sum_{i=0}^{\infty} \varphi^i \varepsilon_{t-i}
+Y_t = \Phi(L)^{-1} \varepsilon_t = (1 - \phi L)^{-1} \varepsilon_t = \sum_{i=0}^{\infty} \phi^i \varepsilon_{t-i}
 \]
 
 \item On retrouve cette expression en itérant vers le passé :
 \[
-Y_t = \varphi^s Y_{t-s} + \sum_{i=0}^{s-1} \varphi^i \varepsilon_{t-i}
+Y_t = \phi^s Y_{t-s} + \sum_{i=0}^{s-1} \phi^i \varepsilon_{t-i}
 \]
 
-\item Quand $s \to \infty$, le terme $\varphi^s Y_{t-s} \to 0$ (car $|\varphi| < 1$) et :
+\item Quand $s \to \infty$, le terme $\phi^s Y_{t-s} \to 0$ (car $|\phi| < 1$) et :
 \[
-Y_t = \sum_{i=0}^{\infty} \varphi^i \varepsilon_{t-i}
+Y_t = \sum_{i=0}^{\infty} \phi^i \varepsilon_{t-i}
 \]
 
 \item On obtient directement les moments de la distribution stationnaire.
@@ -1324,11 +1324,11 @@ Y_t = \sum_{i=0}^{\infty} \varphi^i \varepsilon_{t-i}
 \end{frame}
 
 
-\begin{frame}{Propriété du modèle AR(1) si $\varphi = 1$}
+\begin{frame}{Propriété du modèle AR(1) si $\phi = 1$}
 
 \begin{itemize}
 
-\item Si $\varphi = 1$ (ou $-1$), nous savons que nous ne pouvons \textbf{pas inverser} le polynôme retard.\newline
+\item Si $\phi = 1$ (ou $-1$), nous savons que nous ne pouvons \textbf{pas inverser} le polynôme retard.\newline
 
 \item En pratique, cela signifie : il n'est pas possible de représenter le processus sous la forme d'un MA($\infty$), et le processus n'admet \textbf{pas de distribution stationnaire}.\newline
 
@@ -1369,7 +1369,7 @@ $\Rightarrow$ Le processus stochastique est donc \textbf{non stationnaire}.
 
 \begin{itemize}
 
-\item Contrairement au cas $|\varphi| < 1$, la variance ne cesse jamais de croître.\newline
+\item Contrairement au cas $|\phi| < 1$, la variance ne cesse jamais de croître.\newline
 
 \item On parle alors de \textbf{tendance stochastique}.\newline
 
@@ -1402,13 +1402,13 @@ est appelé une \textbf{marche aléatoire} (random walk).
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Le cas $|\varphi| > 1$}
+\begin{frame}{Le cas $|\phi| > 1$}
 
 \begin{itemize}
 
-\item \textbf{Problème :} Si $|\varphi| > 1$, la dynamique est \textbf{explosive} : la variance diverge exponentiellement.\newline
+\item \textbf{Problème :} Si $|\phi| > 1$, la dynamique est \textbf{explosive} : la variance diverge exponentiellement.\newline
 
-\item De plus, la représentation n'est pas \textbf{causale}. L'inversion du polynôme retard (qui est possible avec $|\varphi| > 1$ mais dans l'autre sens) nous dit que $Y_t$ n'est plus fonction des $\varepsilon$ passés mais des $\varepsilon$ \textbf{futurs}.\newline
+\item De plus, la représentation n'est pas \textbf{causale}. L'inversion du polynôme retard (qui est possible avec $|\phi| > 1$ mais dans l'autre sens) nous dit que $Y_t$ n'est plus fonction des $\varepsilon$ passés mais des $\varepsilon$ \textbf{futurs}.\newline
 
 \item Voir la fin du chapitre précédent sur l'inversion des polynômes retard.\newline
 
@@ -1462,7 +1462,7 @@ avec $|\lambda_2| < 1$.\newline
 Y_t = (\lambda_1 + \lambda_2) Y_{t-1} - \lambda_1 \lambda_2 Y_{t-2} + \varepsilon_t
 \]
 
-\item avec $\varphi_1 = \lambda_1 + \lambda_2$ et $\varphi_2 = -\lambda_1 \lambda_2$.
+\item avec $\phi_1 = \lambda_1 + \lambda_2$ et $\phi_2 = -\lambda_1 \lambda_2$.
 
 \end{itemize}
 \end{frame}
@@ -1473,13 +1473,13 @@ Y_t = (\lambda_1 + \lambda_2) Y_{t-1} - \lambda_1 \lambda_2 Y_{t-2} + \varepsilo
 
 \item \textbf{Définition :} $(Y_t, t \in \Z)$ est un processus \textbf{AR(2)} si :
 \[
-Y_t = \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t
+Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t
 \]
 avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$.\newline
 
 \item Ce processus est \textbf{stable} (asymptotiquement stationnaire au second ordre et causal) si les racines du polynôme retard :
 \[
-\Phi(L) = 1 - \varphi_1 L - \varphi_2 L^2
+\Phi(L) = 1 - \phi_1 L - \phi_2 L^2
 \]
 sont \textbf{supérieures à 1 en module}.\newline
 
@@ -1496,12 +1496,12 @@ sont \textbf{supérieures à 1 en module}.\newline
 
 \item Pour le modèle AR(2), le polynôme caractéristique est :
 \[
-\chi(\lambda) = \lambda^2 - \varphi_1 \lambda - \varphi_2
+\chi(\lambda) = \lambda^2 - \phi_1 \lambda - \phi_2
 \]
 
-\item Si zéro n'est pas une racine (ce qui arriverait si $\varphi_2 = 0$, mais alors ce ne serait pas un AR(2)), il existe une relation \textbf{inverse} entre les racines :
+\item Si zéro n'est pas une racine (ce qui arriverait si $\phi_2 = 0$, mais alors ce ne serait pas un AR(2)), il existe une relation \textbf{inverse} entre les racines :
 \[
-\chi(\lambda) = \lambda^2 \left(1 - \varphi_1 \frac{1}{\lambda} - \varphi_2 \frac{1}{\lambda^2}\right) = \lambda^2 \phi\left(\frac{1}{\lambda}\right)
+\chi(\lambda) = \lambda^2 \left(1 - \phi_1 \frac{1}{\lambda} - \phi_2 \frac{1}{\lambda^2}\right) = \lambda^2 \phi\left(\frac{1}{\lambda}\right)
 \]
 
 \item Ainsi $\lambda^*$ est racine de $\chi(\lambda)$ si et seulement si $\dfrac{1}{\lambda^*}$ est racine de $\Phi(z)$.
@@ -1519,7 +1519,7 @@ La condition de stationnarité asymptotique au second ordre est équivalente à 
 
 
 \begin{itemize}
-\item Les racines du \textbf{polynôme retard} $\Phi(z) = 1 - \varphi_1 z - \varphi_2 z^2$ sont $> 1$ en module
+\item Les racines du \textbf{polynôme retard} $\Phi(z) = 1 - \phi_1 z - \phi_2 z^2$ sont $> 1$ en module
 
 
 
@@ -1527,7 +1527,7 @@ La condition de stationnarité asymptotique au second ordre est équivalente à 
 
 
 
-\item Les racines du \textbf{polynôme caractéristique} $\chi(\lambda) = \lambda^2 - \varphi_1 \lambda - \varphi_2$ sont $< 1$ en module (à l'intérieur du cercle unité)
+\item Les racines du \textbf{polynôme caractéristique} $\chi(\lambda) = \lambda^2 - \phi_1 \lambda - \phi_2$ sont $< 1$ en module (à l'intérieur du cercle unité)
 \end{itemize}
 
 \end{itemize}
@@ -1537,20 +1537,20 @@ La condition de stationnarité asymptotique au second ordre est équivalente à 
 
 \begin{itemize}
 
-\item \textbf{Question :} Quelles sont les conditions sur $\varphi_1$ et $\varphi_2$ pour que le modèle soit stable ?\newline
+\item \textbf{Question :} Quelles sont les conditions sur $\phi_1$ et $\phi_2$ pour que le modèle soit stable ?\newline
 
-\item Il faut que les racines du polynôme caractéristique $\chi(\lambda) = \lambda^2 - \varphi_1 \lambda - \varphi_2$ soient $< 1$ en module.\newline
+\item Il faut que les racines du polynôme caractéristique $\chi(\lambda) = \lambda^2 - \phi_1 \lambda - \phi_2$ soient $< 1$ en module.\newline
 
-\item Le discriminant est $\Delta = \varphi_1^2 + 4\varphi_2$.\newline
+\item Le discriminant est $\Delta = \phi_1^2 + 4\phi_2$.\newline
 
-\item \textbf{Cas complexe :} Si $\Delta < 0$ (c'est-à-dire $\varphi_2 < -\frac{\varphi_1^2}{4}$), les racines sont complexes conjuguées :
+\item \textbf{Cas complexe :} Si $\Delta < 0$ (c'est-à-dire $\phi_2 < -\frac{\phi_1^2}{4}$), les racines sont complexes conjuguées :
 \[
-\lambda^* = \frac{\varphi_1}{2} \pm i \frac{\sqrt{-\Delta}}{2}
+\lambda^* = \frac{\phi_1}{2} \pm i \frac{\sqrt{-\Delta}}{2}
 \]
 
-\item Le module est $|\lambda^*| = \sqrt{\frac{\varphi_1^2}{4} + \frac{-\Delta}{4}} = \sqrt{-\varphi_2}$.\newline
+\item Le module est $|\lambda^*| = \sqrt{\frac{\phi_1^2}{4} + \frac{-\Delta}{4}} = \sqrt{-\phi_2}$.\newline
 
-\item Pour la stabilité : $|\lambda^*| < 1 \Leftrightarrow \boxed{\varphi_2 > -1}$.
+\item Pour la stabilité : $|\lambda^*| < 1 \Leftrightarrow \boxed{\phi_2 > -1}$.
 
 \end{itemize}
 \end{frame}
@@ -1559,19 +1559,19 @@ La condition de stationnarité asymptotique au second ordre est équivalente à 
 
 \begin{itemize}
 
-\item \textbf{Cas réel :} Si $\Delta \geq 0$ (c'est-à-dire $\varphi_2 \geq -\frac{\varphi_1^2}{4}$), les racines sont réelles :
+\item \textbf{Cas réel :} Si $\Delta \geq 0$ (c'est-à-dire $\phi_2 \geq -\frac{\phi_1^2}{4}$), les racines sont réelles :
 \[
-\lambda_1 = \frac{\varphi_1 + \sqrt{\Delta}}{2}, \quad \lambda_2 = \frac{\varphi_1 - \sqrt{\Delta}}{2}
+\lambda_1 = \frac{\phi_1 + \sqrt{\Delta}}{2}, \quad \lambda_2 = \frac{\phi_1 - \sqrt{\Delta}}{2}
 \]
 
 \item \textbf{Condition sur la plus grande racine $\lambda_1$ :}
-$\lambda_1 < 1$ $\Leftrightarrow$ $\varphi_1 + \sqrt{\Delta} < 2$ $\Leftrightarrow$ $\sqrt{\Delta} < 2 - \varphi_1$\newline
+$\lambda_1 < 1$ $\Leftrightarrow$ $\phi_1 + \sqrt{\Delta} < 2$ $\Leftrightarrow$ $\sqrt{\Delta} < 2 - \phi_1$\newline
 
-\item Si $\varphi_1 \geq 2$, cette condition n'est jamais satisfaite $\Rightarrow$ non stationnaire.\newline
+\item Si $\phi_1 \geq 2$, cette condition n'est jamais satisfaite $\Rightarrow$ non stationnaire.\newline
 
-\item Si $\varphi_1 < 2$, en élevant au carré : $\Delta < (2 - \varphi_1)^2$
+\item Si $\phi_1 < 2$, en élevant au carré : $\Delta < (2 - \phi_1)^2$
 \[
-\varphi_1^2 + 4\varphi_2 < 4 - 4\varphi_1 + \varphi_1^2 \quad \Leftrightarrow \quad \boxed{\varphi_2 < 1 - \varphi_1}
+\phi_1^2 + 4\phi_2 < 4 - 4\phi_1 + \phi_1^2 \quad \Leftrightarrow \quad \boxed{\phi_2 < 1 - \phi_1}
 \]
 
 \end{itemize}
@@ -1582,21 +1582,21 @@ $\lambda_1 < 1$ $\Leftrightarrow$ $\varphi_1 + \sqrt{\Delta} < 2$ $\Leftrightarr
 \begin{itemize}
 
 \item \textbf{Condition sur la plus petite racine $\lambda_2$ :}
-$\lambda_2 > -1$ $\Leftrightarrow$ $\varphi_1 - \sqrt{\Delta} > -2$ $\Leftrightarrow$ $\sqrt{\Delta} < \varphi_1 + 2$\newline
+$\lambda_2 > -1$ $\Leftrightarrow$ $\phi_1 - \sqrt{\Delta} > -2$ $\Leftrightarrow$ $\sqrt{\Delta} < \phi_1 + 2$\newline
 
-\item Si $\varphi_1 \leq -2$, cette condition n'est jamais satisfaite $\Rightarrow$ non stationnaire.\newline
+\item Si $\phi_1 \leq -2$, cette condition n'est jamais satisfaite $\Rightarrow$ non stationnaire.\newline
 
-\item Si $\varphi_1 > -2$, en élevant au carré : $\Delta < (\varphi_1 + 2)^2$
+\item Si $\phi_1 > -2$, en élevant au carré : $\Delta < (\phi_1 + 2)^2$
 \[
-\varphi_1^2 + 4\varphi_2 < \varphi_1^2 + 4\varphi_1 + 4 \quad \Leftrightarrow \quad \boxed{\varphi_2 < 1 + \varphi_1}
+\phi_1^2 + 4\phi_2 < \phi_1^2 + 4\phi_1 + 4 \quad \Leftrightarrow \quad \boxed{\phi_2 < 1 + \phi_1}
 \]
 
 \item \textbf{Résumé : Conditions de stabilité de l'AR(2) :} \[
 \boxed{
 \begin{cases}
-\varphi_2 > -1 \\
-\varphi_2 < 1 - \varphi_1 \\
-\varphi_2 < 1 + \varphi_1
+\phi_2 > -1 \\
+\phi_2 < 1 - \phi_1 \\
+\phi_2 < 1 + \phi_1
 \end{cases}
 }
 \]
@@ -1610,11 +1610,11 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\varphi_1 - \sqrt{\Delta} > -2$ $\Leftrighta
 
 \item Les trois conditions définissent un \textbf{triangle} :\newline
 
-\item $\varphi_2 > -1$ : au-dessus de la droite horizontale $\varphi_2 = -1$\newline
+\item $\phi_2 > -1$ : au-dessus de la droite horizontale $\phi_2 = -1$\newline
 
-\item $\varphi_2 < 1 - \varphi_1$ : en dessous de la droite passant par $(0, 1)$ et $(1, 0)$\newline
+\item $\phi_2 < 1 - \phi_1$ : en dessous de la droite passant par $(0, 1)$ et $(1, 0)$\newline
 
-\item $\varphi_2 < 1 + \varphi_1$ : en dessous de la droite passant par $(0, 1)$ et $(-1, 0)$\newline
+\item $\phi_2 < 1 + \phi_1$ : en dessous de la droite passant par $(0, 1)$ et $(-1, 0)$\newline
 
 \item Les sommets du triangle sont : $(-2, -1)$, $(2, -1)$ et $(0, 1)$.\newline
 
@@ -1632,8 +1632,8 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\varphi_1 - \sqrt{\Delta} > -2$ $\Leftrighta
 \item \begin{center}
 \begin{tikzpicture}[scale=1.5]
   % Axes
-  \draw[->] (-2.5,0) -- (2.5,0) node[right] {$\varphi_1$};
-  \draw[->] (0,-1.5) -- (0,1.5) node[above] {$\varphi_2$};
+  \draw[->] (-2.5,0) -- (2.5,0) node[right] {$\phi_1$};
+  \draw[->] (0,-1.5) -- (0,1.5) node[above] {$\phi_2$};
 
   % Triangle de stationnarité (remplissage)
   \fill[blue!15] (-2,-1) -- (2,-1) -- (0,1) -- cycle;
@@ -1645,13 +1645,13 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\varphi_1 - \sqrt{\Delta} > -2$ $\Leftrighta
   \fill[green!20, opacity=0.5] plot[domain=-2:2, samples=100] (\x, {-\x*\x/4}) -- (2,-1) -- (-2,-1) -- cycle;
 
   % Côtés du triangle
-  \draw[thick, blue] (-2,-1) -- (2,-1) node[midway, below] {$\varphi_2 = -1$};
+  \draw[thick, blue] (-2,-1) -- (2,-1) node[midway, below] {$\phi_2 = -1$};
   \draw[thick, blue] (2,-1) -- (0,1);
   \draw[thick, blue] (0,1) -- (-2,-1);
 
   % Labels des côtés
-  \node[blue] at (1.4,0.3) {$\varphi_2 = 1 - \varphi_1$};
-  \node[blue] at (-1.4,0.3) {$\varphi_2 = 1 + \varphi_1$};
+  \node[blue] at (1.4,0.3) {$\phi_2 = 1 - \phi_1$};
+  \node[blue] at (-1.4,0.3) {$\phi_2 = 1 + \phi_1$};
 
   % Sommets
   \filldraw[black] (-2,-1) circle (1pt) node[below left] {$(-2,-1)$};
@@ -1659,7 +1659,7 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\varphi_1 - \sqrt{\Delta} > -2$ $\Leftrighta
   \filldraw[black] (0,1) circle (1pt) node[above] {$(0,1)$};
 
   % Label parabole
-  \node[red] at (1.8,-0.7) {$\varphi_2 = -\frac{\varphi_1^2}{4}$};
+  \node[red] at (1.8,-0.7) {$\phi_2 = -\frac{\phi_1^2}{4}$};
 
   % Annotations zones
   \node at (0,0.5) {\small Racines réelles};
@@ -1680,18 +1680,18 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\varphi_1 - \sqrt{\Delta} > -2$ $\Leftrighta
 
 \item Calculons les moments du processus AR(2) :
 \[
-Y_t = c + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t
+Y_t = c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t
 \]
-avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$, en supposant que $\varphi_1$ et $\varphi_2$ satisfont les conditions de stationnarité.\newline
+avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$, en supposant que $\phi_1$ et $\phi_2$ satisfont les conditions de stationnarité.\newline
 
 \item \textbf{Espérance :}
 \[
-\E[Y_t] = c + \varphi_1 \E[Y_{t-1}] + \varphi_2 \E[Y_{t-2}]
+\E[Y_t] = c + \phi_1 \E[Y_{t-1}] + \phi_2 \E[Y_{t-2}]
 \]
 
 \item Sous stationnarité, $\E[Y_t] = \E[Y_{t-1}] = \E[Y_{t-2}] = \mu$, donc :
 \[
-\mu = c + \varphi_1 \mu + \varphi_2 \mu \quad \Rightarrow \quad \boxed{\mu = \frac{c}{1 - \varphi_1 - \varphi_2}}
+\mu = c + \phi_1 \mu + \phi_2 \mu \quad \Rightarrow \quad \boxed{\mu = \frac{c}{1 - \phi_1 - \phi_2}}
 \]
 
 \end{itemize}
@@ -1704,12 +1704,12 @@ avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$, en supposant que $\varphi
 \item \textbf{Calcul de la variance :} On ne peut pas suivre la même approche que pour l'AR(1).
 Par définition :
 \[
-\Var[Y_t] = \Var[c + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t]
+\Var[Y_t] = \Var[c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t]
 \]
 
 \item Comme $c$ est déterministe et $\varepsilon_t$ est une innovation :
 \[
-\Var[Y_t] = \Var[\varphi_1 Y_{t-1} + \varphi_2 Y_{t-2}] + \sigma^2
+\Var[Y_t] = \Var[\phi_1 Y_{t-1} + \phi_2 Y_{t-2}] + \sigma^2
 \]
 
 \item \textbf{Problème :} $Y_{t-1}$ et $Y_{t-2}$ sont très probablement \textbf{corrélés}. On ne peut pas simplement « casser » la variance sans connaître la covariance entre $Y_{t-1}$ et $Y_{t-2}$.
@@ -1725,16 +1725,16 @@ $\Rightarrow$ Il n'est pas possible de calculer $\gamma(0)$ indépendamment de $
 
 \item Notons $\tilde{Y}_t = Y_t - \mu$ le processus centré. On peut montrer que :
 \[
-\tilde{Y}_t = \varphi_1 \tilde{Y}_{t-1} + \varphi_2 \tilde{Y}_{t-2} + \varepsilon_t
+\tilde{Y}_t = \phi_1 \tilde{Y}_{t-1} + \phi_2 \tilde{Y}_{t-2} + \varepsilon_t
 \]
 
 \item C'est le même processus mais sans constante.\newline
 
 \item \textbf{Démonstration :}
 \begin{align*}
-Y_t &= c + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t \\
-Y_t &= \mu(1 - \varphi_1 - \varphi_2) + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t \\
-Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon_t
+Y_t &= c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t \\
+Y_t &= \mu(1 - \phi_1 - \phi_2) + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t \\
+Y_t - \mu &= \phi_1 (Y_{t-1} - \mu) + \phi_2 (Y_{t-2} - \mu) + \varepsilon_t
 \end{align*}
 
 \item La fonction d'autocovariance de $(Y_t)$ est identique à celle du processus centré $(\tilde{Y}_t)$.
@@ -1750,16 +1750,16 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 
 \item \textbf{Pour $h = 0$ :}
 \begin{align*}
-\E[\tilde{Y}_t^2] &= \E[(\varphi_1 \tilde{Y}_{t-1} + \varphi_2 \tilde{Y}_{t-2} + \varepsilon_t) \tilde{Y}_t] \\
-\gamma(0) &= \varphi_1 \gamma(1) + \varphi_2 \gamma(2) + \underbrace{\E[\varepsilon_t \tilde{Y}_t]}_{\text{à calculer}}
+\E[\tilde{Y}_t^2] &= \E[(\phi_1 \tilde{Y}_{t-1} + \phi_2 \tilde{Y}_{t-2} + \varepsilon_t) \tilde{Y}_t] \\
+\gamma(0) &= \phi_1 \gamma(1) + \phi_2 \gamma(2) + \underbrace{\E[\varepsilon_t \tilde{Y}_t]}_{\text{à calculer}}
 \end{align*}
 
-\item Or $\tilde{Y}_t = \varphi_1 \tilde{Y}_{t-1} + \varphi_2 \tilde{Y}_{t-2} + \varepsilon_t$, donc :
+\item Or $\tilde{Y}_t = \phi_1 \tilde{Y}_{t-1} + \phi_2 \tilde{Y}_{t-2} + \varepsilon_t$, donc :
 \[
-\E[\varepsilon_t \tilde{Y}_t] = \varphi_1 \underbrace{\E[\varepsilon_t \tilde{Y}_{t-1}]}_{=0} + \varphi_2 \underbrace{\E[\varepsilon_t \tilde{Y}_{t-2}]}_{=0} + \E[\varepsilon_t^2] = \sigma^2
+\E[\varepsilon_t \tilde{Y}_t] = \phi_1 \underbrace{\E[\varepsilon_t \tilde{Y}_{t-1}]}_{=0} + \phi_2 \underbrace{\E[\varepsilon_t \tilde{Y}_{t-2}]}_{=0} + \E[\varepsilon_t^2] = \sigma^2
 \]
 
-\item D'où : $\boxed{\gamma(0) = \varphi_1 \gamma(1) + \varphi_2 \gamma(2) + \sigma^2}$
+\item D'où : $\boxed{\gamma(0) = \phi_1 \gamma(1) + \phi_2 \gamma(2) + \sigma^2}$
 
 \end{itemize}
 \end{frame}
@@ -1770,19 +1770,19 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 
 \item \textbf{Pour $h = 1$ :}
 \begin{align*}
-\tilde{Y}_t \tilde{Y}_{t-1} &= \varphi_1 \tilde{Y}_{t-1}^2 + \varphi_2 \tilde{Y}_{t-2} \tilde{Y}_{t-1} + \varepsilon_t \tilde{Y}_{t-1} \\
-\gamma(1) &= \varphi_1 \gamma(0) + \varphi_2 \gamma(1) + 0 \\
-\Rightarrow \quad &\boxed{\gamma(1) = \frac{\varphi_1}{1 - \varphi_2} \gamma(0)}
+\tilde{Y}_t \tilde{Y}_{t-1} &= \phi_1 \tilde{Y}_{t-1}^2 + \phi_2 \tilde{Y}_{t-2} \tilde{Y}_{t-1} + \varepsilon_t \tilde{Y}_{t-1} \\
+\gamma(1) &= \phi_1 \gamma(0) + \phi_2 \gamma(1) + 0 \\
+\Rightarrow \quad &\boxed{\gamma(1) = \frac{\phi_1}{1 - \phi_2} \gamma(0)}
 \end{align*}
 
 \item \textbf{Pour $h = 2$ :}
 \begin{align*}
-\gamma(2) &= \varphi_1 \gamma(1) + \varphi_2 \gamma(0)
+\gamma(2) &= \phi_1 \gamma(1) + \phi_2 \gamma(0)
 \end{align*}
 
 \item \textbf{Pour $h \geq 2$ :} La récurrence générale est :
 \[
-\boxed{\gamma(h) = \varphi_1 \gamma(h-1) + \varphi_2 \gamma(h-2)}
+\boxed{\gamma(h) = \phi_1 \gamma(h-1) + \phi_2 \gamma(h-2)}
 \]
 
 \end{itemize}
@@ -1795,19 +1795,19 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 \item Nous avons un système de 3 équations à 3 inconnues :
 \[
 \begin{cases}
-\gamma(0) = \varphi_1 \gamma(1) + \varphi_2 \gamma(2) + \sigma^2 \\
-\gamma(1) = \varphi_1 \gamma(0) + \varphi_2 \gamma(1) \\
-\gamma(2) = \varphi_1 \gamma(1) + \varphi_2 \gamma(0)
+\gamma(0) = \phi_1 \gamma(1) + \phi_2 \gamma(2) + \sigma^2 \\
+\gamma(1) = \phi_1 \gamma(0) + \phi_2 \gamma(1) \\
+\gamma(2) = \phi_1 \gamma(1) + \phi_2 \gamma(0)
 \end{cases}
 \]
 
-\item De la deuxième équation : $\gamma(1) = \dfrac{\varphi_1}{1 - \varphi_2} \gamma(0)$\newline
+\item De la deuxième équation : $\gamma(1) = \dfrac{\phi_1}{1 - \phi_2} \gamma(0)$\newline
 
-\item En substituant dans la troisième : $\gamma(2) = \dfrac{\varphi_1^2}{1 - \varphi_2} \gamma(0) + \varphi_2 \gamma(0) = \dfrac{\varphi_1^2 + \varphi_2 - \varphi_2^2}{1 - \varphi_2} \gamma(0)$\newline
+\item En substituant dans la troisième : $\gamma(2) = \dfrac{\phi_1^2}{1 - \phi_2} \gamma(0) + \phi_2 \gamma(0) = \dfrac{\phi_1^2 + \phi_2 - \phi_2^2}{1 - \phi_2} \gamma(0)$\newline
 
 \item En substituant dans la première et après simplification :
 \[
-\boxed{\gamma(0) = \frac{(1 - \varphi_2) \sigma^2}{(1 + \varphi_2)[(1 - \varphi_2)^2 - \varphi_1^2]}}
+\boxed{\gamma(0) = \frac{(1 - \phi_2) \sigma^2}{(1 + \phi_2)[(1 - \phi_2)^2 - \phi_1^2]}}
 \]
 
 \end{itemize}
@@ -1817,22 +1817,22 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 
 \begin{itemize}
 
-\item On vérifie facilement que pour $\varphi_2 = 0$, cette formule redonne le résultat du modèle AR(1) :
+\item On vérifie facilement que pour $\phi_2 = 0$, cette formule redonne le résultat du modèle AR(1) :
 \[
-\gamma(0) = \frac{\sigma^2}{1 - \varphi_1^2}
+\gamma(0) = \frac{\sigma^2}{1 - \phi_1^2}
 \]
 
 \item \textbf{Formules complètes :}
 \[
-\gamma(0) = \frac{(1 - \varphi_2) \sigma^2}{(1 + \varphi_2)[(1 - \varphi_2)^2 - \varphi_1^2]}
+\gamma(0) = \frac{(1 - \phi_2) \sigma^2}{(1 + \phi_2)[(1 - \phi_2)^2 - \phi_1^2]}
 \]
 \[
-\gamma(1) = \frac{\varphi_1}{1 - \varphi_2} \gamma(0) = \frac{\varphi_1 \sigma^2}{(1 + \varphi_2)[(1 - \varphi_2)^2 - \varphi_1^2]}
+\gamma(1) = \frac{\phi_1}{1 - \phi_2} \gamma(0) = \frac{\phi_1 \sigma^2}{(1 + \phi_2)[(1 - \phi_2)^2 - \phi_1^2]}
 \]
 
 \item Ensuite, la fonction d'autocovariance est définie \textbf{récursivement} :
 \[
-\gamma(h) = \varphi_1 \gamma(h-1) + \varphi_2 \gamma(h-2) \quad \text{pour } h \geq 2
+\gamma(h) = \phi_1 \gamma(h-1) + \phi_2 \gamma(h-2) \quad \text{pour } h \geq 2
 \]
 
 \end{itemize}
@@ -1842,7 +1842,7 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 
 \begin{itemize}
 
-\item \textbf{Remarque :} Comme pour le modèle AR(1), la fonction d'autocovariance ne s'annule pas à partir d'un certain rang et converge vers 0 (si $\varphi_1$ et $\varphi_2$ sont tels que le modèle est stable). Certaines autocovariances peuvent être nulles : si $\varphi_1 = 0$, $\gamma(h) = 0$ pour tout $h$ impair.\newline
+\item \textbf{Remarque :} Comme pour le modèle AR(1), la fonction d'autocovariance ne s'annule pas à partir d'un certain rang et converge vers 0 (si $\phi_1$ et $\phi_2$ sont tels que le modèle est stable). Certaines autocovariances peuvent être nulles : si $\phi_1 = 0$, $\gamma(h) = 0$ pour tout $h$ impair.\newline
 
 \item La fonction d'autocorrélation est :
 \[
@@ -1851,9 +1851,9 @@ Y_t - \mu &= \varphi_1 (Y_{t-1} - \mu) + \varphi_2 (Y_{t-2} - \mu) + \varepsilon
 
 \item Elle vérifie aussi la récurrence :
 \[
-\rho(h) = \varphi_1 \rho(h-1) + \varphi_2 \rho(h-2) \quad \text{pour } h \geq 1
+\rho(h) = \phi_1 \rho(h-1) + \phi_2 \rho(h-2) \quad \text{pour } h \geq 1
 \]
-avec $\rho(0) = 1$ et $\rho(1) = \dfrac{\varphi_1}{1 - \varphi_2}$.
+avec $\rho(0) = 1$ et $\rho(1) = \dfrac{\phi_1}{1 - \phi_2}$.
 
 \end{itemize}
 \end{frame}
@@ -1876,7 +1876,7 @@ Y_t = \mu + \sum_{i=0}^{\infty} \psi_i \varepsilon_{t-i} = \mu + \psi(L) \vareps
 
 \item Par identification :
 \[
-\mu = \frac{c}{1 - \varphi_1 - \varphi_2}
+\mu = \frac{c}{1 - \phi_1 - \phi_2}
 \]
 (l'espérance de $Y_t$, comme attendu).
 
@@ -1889,17 +1889,17 @@ Y_t = \mu + \sum_{i=0}^{\infty} \psi_i \varepsilon_{t-i} = \mu + \psi(L) \vareps
 
 \item On doit avoir $\psi(L) = \Phi(L)^{-1}$, c'est-à-dire $\Phi(L) \psi(L) = 1$ :
 \[
-(1 - \varphi_1 L - \varphi_2 L^2) \sum_{i=0}^{\infty} \psi_i L^i = 1
+(1 - \phi_1 L - \phi_2 L^2) \sum_{i=0}^{\infty} \psi_i L^i = 1
 \]
 
 \item En développant et regroupant par puissances de $L$ :
 \[
-\sum_{i=0}^{\infty} \psi_i L^i - \varphi_1 \sum_{i=0}^{\infty} \psi_i L^{i+1} - \varphi_2 \sum_{i=0}^{\infty} \psi_i L^{i+2} = 1
+\sum_{i=0}^{\infty} \psi_i L^i - \phi_1 \sum_{i=0}^{\infty} \psi_i L^{i+1} - \phi_2 \sum_{i=0}^{\infty} \psi_i L^{i+2} = 1
 \]
 
 \item Soit :
 \[
-\sum_{i=0}^{\infty} (\psi_i - \varphi_1 \psi_{i-1} - \varphi_2 \psi_{i-2}) L^i = 1
+\sum_{i=0}^{\infty} (\psi_i - \phi_1 \psi_{i-1} - \phi_2 \psi_{i-2}) L^i = 1
 \]
 avec la convention $\psi_{-1} = \psi_{-2} = 0$.
 
@@ -1914,17 +1914,17 @@ avec la convention $\psi_{-1} = \psi_{-2} = 0$.
 \[
 \begin{cases}
 \psi_0 = 1 \\
-\psi_1 - \varphi_1 \psi_0 = 0 \quad \Rightarrow \quad \psi_1 = \varphi_1 \\
-\psi_2 - \varphi_1 \psi_1 - \varphi_2 \psi_0 = 0 \quad \Rightarrow \quad \psi_2 = \varphi_1^2 + \varphi_2 \\
+\psi_1 - \phi_1 \psi_0 = 0 \quad \Rightarrow \quad \psi_1 = \phi_1 \\
+\psi_2 - \phi_1 \psi_1 - \phi_2 \psi_0 = 0 \quad \Rightarrow \quad \psi_2 = \phi_1^2 + \phi_2 \\
 \vdots
 \end{cases}
 \]
 
 \item \textbf{Récurrence générale :}
 \[
-\boxed{\psi_i = \varphi_1 \psi_{i-1} + \varphi_2 \psi_{i-2} \quad \text{pour } i \geq 2}
+\boxed{\psi_i = \phi_1 \psi_{i-1} + \phi_2 \psi_{i-2} \quad \text{pour } i \geq 2}
 \]
-avec $\psi_0 = 1$ et $\psi_1 = \varphi_1$.\newline
+avec $\psi_0 = 1$ et $\psi_1 = \phi_1$.\newline
 
 \item On peut résoudre ce système récursivement : la deuxième équation donne $\psi_1$, la troisième donne $\psi_2$, etc.
 
@@ -1933,14 +1933,14 @@ avec $\psi_0 = 1$ et $\psi_1 = \varphi_1$.\newline
 
 \begin{frame}{Résumé AR(2)}
 \begin{itemize}
-\item L'AR(2) se définit par $Y_t = \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \varepsilon_t$
+\item L'AR(2) se définit par $Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t$
 \item \textbf{Conditions de stabilité} (triangle) :
 \[
-\varphi_2 > -1, \quad \varphi_2 < 1 - \varphi_1, \quad \varphi_2 < 1 + \varphi_1
+\phi_2 > -1, \quad \phi_2 < 1 - \phi_1, \quad \phi_2 < 1 + \phi_1
 \]
-\item L'espérance (avec constante $c$) est $\mu = \dfrac{c}{1 - \varphi_1 - \varphi_2}$
+\item L'espérance (avec constante $c$) est $\mu = \dfrac{c}{1 - \phi_1 - \phi_2}$
 \item La variance et les autocovariances se calculent via les \textbf{équations de Yule-Walker}
-\item La fonction d'autocovariance vérifie $\gamma(h) = \varphi_1 \gamma(h-1) + \varphi_2 \gamma(h-2)$
+\item La fonction d'autocovariance vérifie $\gamma(h) = \phi_1 \gamma(h-1) + \phi_2 \gamma(h-2)$
 \item Sous stationnarité, l'AR(2) admet une représentation \textbf{MA($\infty$)}
 \item Les racines complexes du polynôme caractéristique engendrent des \textbf{cycles}
 \end{itemize}
@@ -1953,15 +1953,15 @@ avec $\psi_0 = 1$ et $\psi_1 = \varphi_1$.\newline
 
 \item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$. Le processus stochastique $(Y_t, t \in \Z)$ est un processus \textbf{autorégressif d'ordre $p$} si :
 \[
-Y_t = c + \sum_{i=1}^{p} \varphi_i Y_{t-i} + \varepsilon_t
+Y_t = c + \sum_{i=1}^{p} \phi_i Y_{t-i} + \varepsilon_t
 \]
-avec $c$ et $(\varphi_i)_{i=1}^{p}$ des paramètres réels.\newline
+avec $c$ et $(\phi_i)_{i=1}^{p}$ des paramètres réels.\newline
 
 \item Le processus est \textbf{asymptotiquement stationnaire au second ordre} si :\newline
 
-\item Les racines du polynôme retard $\Phi(z) = 1 - \varphi_1 z - \varphi_2 z^2 - \cdots - \varphi_p z^p$ sont $> 1$ en module\newline
+\item Les racines du polynôme retard $\Phi(z) = 1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p$ sont $> 1$ en module\newline
 
-\item Ou de façon équivalente : les racines du polynôme caractéristique $\chi(\lambda) = \lambda^p - \varphi_1 \lambda^{p-1} - \cdots - \varphi_p$ sont $< 1$ en module
+\item Ou de façon équivalente : les racines du polynôme caractéristique $\chi(\lambda) = \lambda^p - \phi_1 \lambda^{p-1} - \cdots - \phi_p$ sont $< 1$ en module
 
 \end{itemize}
 \end{frame}
@@ -1976,9 +1976,9 @@ avec $c$ et $(\varphi_i)_{i=1}^{p}$ des paramètres réels.\newline
 
 Il faut vérifier \textbf{au cas par cas} en calculant les racines du polynôme retard (ou du polynôme caractéristique).\newline
 
-\item Pour $p = 1$ : condition simple $|\varphi_1| < 1$.\newline
+\item Pour $p = 1$ : condition simple $|\phi_1| < 1$.\newline
 
-\item Pour $p = 2$ : triangle de stationnarité (conditions explicites sur $\varphi_1$ et $\varphi_2$).\newline
+\item Pour $p = 2$ : triangle de stationnarité (conditions explicites sur $\phi_1$ et $\phi_2$).\newline
 
 \item Pour $p \geq 3$ : pas de formule générale simple.
 
@@ -1992,22 +1992,22 @@ Il faut vérifier \textbf{au cas par cas} en calculant les racines du polynôme 
 \item Sous l'hypothèse de stationnarité au second ordre, calculons l'espérance.\newline
 
 \item \[
-Y_t = c + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \cdots + \varphi_p Y_{t-p} + \varepsilon_t
+Y_t = c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \cdots + \phi_p Y_{t-p} + \varepsilon_t
 \]
 
 \item En prenant l'espérance :
 \[
-\E[Y_t] = c + \varphi_1 \E[Y_{t-1}] + \varphi_2 \E[Y_{t-2}] + \cdots + \varphi_p \E[Y_{t-p}]
+\E[Y_t] = c + \phi_1 \E[Y_{t-1}] + \phi_2 \E[Y_{t-2}] + \cdots + \phi_p \E[Y_{t-p}]
 \]
 
 \item Sous stationnarité, $\E[Y_t] = \mu$ pour tout $t$, donc :
 \[
-\mu = c + \varphi_1 \mu + \cdots + \varphi_p \mu = c + \mu \sum_{i=1}^{p} \varphi_i
+\mu = c + \phi_1 \mu + \cdots + \phi_p \mu = c + \mu \sum_{i=1}^{p} \phi_i
 \]
 
 \item D'où :
 \[
-\boxed{\mu = \frac{c}{1 - \varphi_1 - \varphi_2 - \cdots - \varphi_p}}
+\boxed{\mu = \frac{c}{1 - \phi_1 - \phi_2 - \cdots - \phi_p}}
 \]
 
 \end{itemize}
@@ -2019,19 +2019,19 @@ Y_t = c + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \cdots + \varphi_p Y_{t-p} + \
 
 \item Centrons le processus en définissant $\tilde{Y}_t = Y_t - \mu$. On montre que :
 \[
-\tilde{Y}_t = \varphi_1 \tilde{Y}_{t-1} + \varphi_2 \tilde{Y}_{t-2} + \cdots + \varphi_p \tilde{Y}_{t-p} + \varepsilon_t
+\tilde{Y}_t = \phi_1 \tilde{Y}_{t-1} + \phi_2 \tilde{Y}_{t-2} + \cdots + \phi_p \tilde{Y}_{t-p} + \varepsilon_t
 \]
 
 \item L'autocovariance d'ordre $h$ est $\gamma(h) = \E[\tilde{Y}_t \tilde{Y}_{t-h}]$.\newline
 
 \item Pour tout $h \geq 0$ :
 \[
-\tilde{Y}_t \tilde{Y}_{t-h} = \varphi_1 \tilde{Y}_{t-1} \tilde{Y}_{t-h} + \cdots + \varphi_p \tilde{Y}_{t-p} \tilde{Y}_{t-h} + \varepsilon_t \tilde{Y}_{t-h}
+\tilde{Y}_t \tilde{Y}_{t-h} = \phi_1 \tilde{Y}_{t-1} \tilde{Y}_{t-h} + \cdots + \phi_p \tilde{Y}_{t-p} \tilde{Y}_{t-h} + \varepsilon_t \tilde{Y}_{t-h}
 \]
 
 \item En prenant l'espérance :
 \[
-\gamma(h) = \varphi_1 \gamma(h-1) + \varphi_2 \gamma(h-2) + \cdots + \varphi_p \gamma(h-p) + \E[\varepsilon_t \tilde{Y}_{t-h}]
+\gamma(h) = \phi_1 \gamma(h-1) + \phi_2 \gamma(h-2) + \cdots + \phi_p \gamma(h-p) + \E[\varepsilon_t \tilde{Y}_{t-h}]
 \]
 
 \item avec $\E[\varepsilon_t \tilde{Y}_{t-h}] = \sigma^2$ si $h = 0$, et $0$ sinon (innovation).
@@ -2046,17 +2046,17 @@ Y_t = c + \varphi_1 Y_{t-1} + \varphi_2 Y_{t-2} + \cdots + \varphi_p Y_{t-p} + \
 \item On obtient la fonction d'autocovariance en résolvant le système linéaire :
 \[
 \begin{cases}
-\gamma(0) = \varphi_1 \gamma(1) + \varphi_2 \gamma(2) + \cdots + \varphi_p \gamma(p) + \sigma^2 \\
-\gamma(1) = \varphi_1 \gamma(0) + \varphi_2 \gamma(1) + \cdots + \varphi_p \gamma(p-1) \\
-\gamma(2) = \varphi_1 \gamma(1) + \varphi_2 \gamma(0) + \cdots + \varphi_p \gamma(p-2) \\
+\gamma(0) = \phi_1 \gamma(1) + \phi_2 \gamma(2) + \cdots + \phi_p \gamma(p) + \sigma^2 \\
+\gamma(1) = \phi_1 \gamma(0) + \phi_2 \gamma(1) + \cdots + \phi_p \gamma(p-1) \\
+\gamma(2) = \phi_1 \gamma(1) + \phi_2 \gamma(0) + \cdots + \phi_p \gamma(p-2) \\
 \vdots \\
-\gamma(p) = \varphi_1 \gamma(p-1) + \varphi_2 \gamma(p-2) + \cdots + \varphi_p \gamma(0)
+\gamma(p) = \phi_1 \gamma(p-1) + \phi_2 \gamma(p-2) + \cdots + \phi_p \gamma(0)
 \end{cases}
 \]
 
 \item Les termes suivants sont obtenus par \textbf{récurrence} :
 \[
-\gamma(h) = \varphi_1 \gamma(h-1) + \varphi_2 \gamma(h-2) + \cdots + \varphi_p \gamma(h-p) \quad \text{pour } h > p
+\gamma(h) = \phi_1 \gamma(h-1) + \phi_2 \gamma(h-2) + \cdots + \phi_p \gamma(h-p) \quad \text{pour } h > p
 \]
 
 \end{itemize}
@@ -2149,9 +2149,9 @@ est inversible si et seulement si les racines du polynôme $\Theta(z) = 1 + \the
 
 \item Soient $(Y_t, t \in \Z)$ et $(X_t, t \in \Z)$ deux processus AR(1) :
 \[
-Y_t = \varphi_Y Y_{t-1} + \varepsilon_{Y,t}, \quad X_t = \varphi_X X_{t-1} + \varepsilon_{X,t}
+Y_t = \phi_Y Y_{t-1} + \varepsilon_{Y,t}, \quad X_t = \phi_X X_{t-1} + \varepsilon_{X,t}
 \]
-avec $|\varphi_Y| < 1$, $|\varphi_X| < 1$, $(\varepsilon_{Y,t})$ et $(\varepsilon_{X,t})$ des bruits blancs indépendants.\newline
+avec $|\phi_Y| < 1$, $|\phi_X| < 1$, $(\varepsilon_{Y,t})$ et $(\varepsilon_{X,t})$ des bruits blancs indépendants.\newline
 
 \item Définissons $Z_t = X_t + Y_t$. Est-ce que $(Z_t)$ est un processus AR ?\newline
 
@@ -2159,7 +2159,7 @@ avec $|\varphi_Y| < 1$, $|\varphi_X| < 1$, $(\varepsilon_{Y,t})$ et $(\varepsilo
 
 \item En utilisant les polynômes retard et après calculs (voir notes), on montre que :
 \[
-Z_t - (\varphi_X + \varphi_Y) Z_{t-1} + \varphi_X \varphi_Y Z_{t-2} = S_t
+Z_t - (\phi_X + \phi_Y) Z_{t-1} + \phi_X \phi_Y Z_{t-2} = S_t
 \]
 où $S_t$ est un processus MA(1).
 
@@ -2170,17 +2170,17 @@ où $S_t$ est un processus MA(1).
 
 \begin{itemize}
 
-\item Après calculs, on montre que $S_t = \varepsilon_{X,t} + \varepsilon_{Y,t} - \varphi_X \varepsilon_{Y,t-1} - \varphi_Y \varepsilon_{X,t-1}$ a la structure d'un MA(1). En effet :
+\item Après calculs, on montre que $S_t = \varepsilon_{X,t} + \varepsilon_{Y,t} - \phi_X \varepsilon_{Y,t-1} - \phi_Y \varepsilon_{X,t-1}$ a la structure d'un MA(1). En effet :
   \begin{align*}
-  \gamma_S(0) &= (1 + \varphi_Y^2) \sigma_X^2 + (1 + \varphi_X^2) \sigma_Y^2 \\
-  \gamma_S(1) &= -\varphi_X \sigma_Y^2 - \varphi_Y \sigma_X^2 \\
+  \gamma_S(0) &= (1 + \phi_Y^2) \sigma_X^2 + (1 + \phi_X^2) \sigma_Y^2 \\
+  \gamma_S(1) &= -\phi_X \sigma_Y^2 - \phi_Y \sigma_X^2 \\
   \gamma_S(h) &= 0 \quad \text{pour } |h| > 1
   \end{align*}
   C'est bien la structure d'un MA(1) : $S_t = \eta_t - \theta \eta_{t-1}$.\newline
 
 \item \textbf{Conclusion :} La somme des deux AR(1) s'écrit :
 \[
-Z_t = \varphi_1 Z_{t-1} + \varphi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
+Z_t = \phi_1 Z_{t-1} + \phi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
 \]
 
 \item C'est un processus \textbf{ARMA(2,1)} : deux retards sur la partie AR, un retard sur la partie MA.
@@ -2197,7 +2197,7 @@ Z_t = \varphi_1 Z_{t-1} + \varphi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
   \gamma_S(0) = (1+\theta^2)\sigma_\eta^2, \qquad \gamma_S(1) = -\theta \sigma_\eta^2
   \]\newline
 
-\item Posons $A = (1+\varphi_Y^2)\sigma_X^2 + (1+\varphi_X^2)\sigma_Y^2$ et $B = \varphi_X \sigma_Y^2 + \varphi_Y \sigma_X^2$. En identifiant :
+\item Posons $A = (1+\phi_Y^2)\sigma_X^2 + (1+\phi_X^2)\sigma_Y^2$ et $B = \phi_X \sigma_Y^2 + \phi_Y \sigma_X^2$. En identifiant :
   \[
   (1+\theta^2)\sigma_\eta^2 = A, \qquad \theta \sigma_\eta^2 = B
   \]\newline
@@ -2222,10 +2222,10 @@ Z_t = \varphi_1 Z_{t-1} + \varphi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
 
 \item En développant :
   \[
-  A^2 - 4B^2 = (1-\varphi_Y^2)^2 \sigma_X^4 + 2\big[(1-\varphi_X\varphi_Y)^2 + (\varphi_X - \varphi_Y)^2\big] \sigma_X^2 \sigma_Y^2 + (1-\varphi_X^2)^2 \sigma_Y^4
+  A^2 - 4B^2 = (1-\phi_Y^2)^2 \sigma_X^4 + 2\big[(1-\phi_X\phi_Y)^2 + (\phi_X - \phi_Y)^2\big] \sigma_X^2 \sigma_Y^2 + (1-\phi_X^2)^2 \sigma_Y^4
   \]\newline
 
-\item Puisque $|\varphi_X| < 1$ et $|\varphi_Y| < 1$, chaque terme est $\geq 0$ et les termes extrêmes sont $> 0$, donc $\Delta > 0$. La solution inversible $|\theta| < 1$ existe et est unique.
+\item Puisque $|\phi_X| < 1$ et $|\phi_Y| < 1$, chaque terme est $\geq 0$ et les termes extrêmes sont $> 0$, donc $\Delta > 0$. La solution inversible $|\theta| < 1$ existe et est unique.
 
 \end{itemize}
 
@@ -2235,18 +2235,18 @@ Z_t = \varphi_1 Z_{t-1} + \varphi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
 
 \begin{itemize}
 
-\item \textbf{Cas symétrique :} $\varphi_X = \varphi_Y = \varphi$, $\sigma_X^2 = \sigma_Y^2 = \sigma^2$.\newline
+\item \textbf{Cas symétrique :} $\phi_X = \phi_Y = \phi$, $\sigma_X^2 = \sigma_Y^2 = \sigma^2$.\newline
 
-\item On obtient $A = 2(1+\varphi^2)\sigma^2$ et $B = 2\varphi\sigma^2$.\newline
+\item On obtient $A = 2(1+\phi^2)\sigma^2$ et $B = 2\phi\sigma^2$.\newline
 
 \item L'équation $B\theta^2 - A\theta + B = 0$ donne :
   \[
-  \theta = \frac{2(1+\varphi^2) \pm 2(1-\varphi^2)}{4\varphi} = \frac{(1+\varphi^2) \pm (1-\varphi^2)}{2\varphi}
+  \theta = \frac{2(1+\phi^2) \pm 2(1-\phi^2)}{4\phi} = \frac{(1+\phi^2) \pm (1-\phi^2)}{2\phi}
   \]\newline
 
-\item Les deux solutions sont $\theta = \varphi$ et $\theta = 1/\varphi$. Comme $|\varphi| < 1$, la solution inversible est $\theta = \varphi$.\newline
+\item Les deux solutions sont $\theta = \phi$ et $\theta = 1/\phi$. Comme $|\phi| < 1$, la solution inversible est $\theta = \phi$.\newline
 
-\item La variance de l'innovation est $\sigma_\eta^2 = B / \theta = 2\varphi\sigma^2 / \varphi = 2\sigma^2$.
+\item La variance de l'innovation est $\sigma_\eta^2 = B / \theta = 2\phi\sigma^2 / \phi = 2\sigma^2$.
 
 \end{itemize}
 
@@ -2258,15 +2258,15 @@ Z_t = \varphi_1 Z_{t-1} + \varphi_2 Z_{t-2} + \eta_t - \theta \eta_{t-1}
 
 \item \textbf{Définition :} Le processus $(Y_t, t \in \Z)$ est un processus \textbf{ARMA($p$,$q$)} s'il est défini par :
 \[
-Y_t = c + \varphi_1 Y_{t-1} + \cdots + \varphi_p Y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q}
+Y_t = c + \phi_1 Y_{t-1} + \cdots + \phi_p Y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q}
 \]
-avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $c$, $(\varphi_i)$, $(\theta_j)$ des paramètres réels.\newline
+avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $c$, $(\phi_i)$, $(\theta_j)$ des paramètres réels.\newline
 
 \item \textbf{Écriture avec polynômes retard :}
 \[
 \Phi(L) Y_t = c + \Theta(L) \varepsilon_t
 \]
-avec $\Phi(L) = 1 - \varphi_1 L - \cdots - \varphi_p L^p$ et $\Theta(L) = 1 + \theta_1 L + \cdots + \theta_q L^q$.
+avec $\Phi(L) = 1 - \phi_1 L - \cdots - \phi_p L^p$ et $\Theta(L) = 1 + \theta_1 L + \cdots + \theta_q L^q$.
 
 \end{itemize}
 \end{frame}
@@ -2322,17 +2322,17 @@ Y_t = \varepsilon_t
 
 \item En prenant l'espérance de l'équation définissant le processus :
 \[
-\E[Y_t] = c + \varphi_1 \E[Y_{t-1}] + \cdots + \varphi_p \E[Y_{t-p}] + \E[\varepsilon_t] + \theta_1 \E[\varepsilon_{t-1}] + \cdots
+\E[Y_t] = c + \phi_1 \E[Y_{t-1}] + \cdots + \phi_p \E[Y_{t-p}] + \E[\varepsilon_t] + \theta_1 \E[\varepsilon_{t-1}] + \cdots
 \]
 
 \item Sachant que $\E[\varepsilon_t] = 0$ et que l'espérance est constante :
 \[
-\mu = c + \varphi_1 \mu + \cdots + \varphi_p \mu
+\mu = c + \phi_1 \mu + \cdots + \phi_p \mu
 \]
 
 \item D'où :
 \[
-\boxed{\mu = \frac{c}{1 - \varphi_1 - \cdots - \varphi_p}}
+\boxed{\mu = \frac{c}{1 - \phi_1 - \cdots - \phi_p}}
 \]
 
 \item L'espérance ne dépend que de la \textbf{partie AR} du modèle.
@@ -2348,12 +2348,12 @@ Y_t = \varepsilon_t
 
 \item On pose $\tilde{Y}_t = Y_t - \mu$. On peut montrer que :
 \[
-\tilde{Y}_t = \varphi_1 \tilde{Y}_{t-1} + \cdots + \varphi_p \tilde{Y}_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q}
+\tilde{Y}_t = \phi_1 \tilde{Y}_{t-1} + \cdots + \phi_p \tilde{Y}_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q}
 \]
 
 \item C'est le même modèle ARMA($p$,$q$) mais \textbf{sans constante}.\newline
 
-\item \textbf{Démonstration :} En substituant $\mu = c/(1 - \sum \varphi_i)$ dans l'équation originale et en simplifiant.
+\item \textbf{Démonstration :} En substituant $\mu = c/(1 - \sum \phi_i)$ dans l'équation originale et en simplifiant.
 
 \end{itemize}
 \end{frame}
@@ -2364,18 +2364,18 @@ Y_t = \varepsilon_t
 
 \item Soit le processus ARMA(1,1) :
 \[
-Y_t - \varphi Y_{t-1} = \xi + \varepsilon_t - \theta \varepsilon_{t-1}
+Y_t - \phi Y_{t-1} = \xi + \varepsilon_t - \theta \varepsilon_{t-1}
 \]
-avec $|\varphi| < 1$, $|\theta| < 1$, $\varphi \neq \theta$.\newline
+avec $|\phi| < 1$, $|\theta| < 1$, $\phi \neq \theta$.\newline
 
 \item \textbf{Espérance :}
 \[
-\mu = \frac{\xi}{1 - \varphi}
+\mu = \frac{\xi}{1 - \phi}
 \]
 
 \item \textbf{Processus centré :} $\tilde{Y}_t = Y_t - \mu$ vérifie :
 \[
-\tilde{Y}_t = \varphi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}
+\tilde{Y}_t = \phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}
 \]
 
 \end{itemize}
@@ -2387,13 +2387,13 @@ avec $|\varphi| < 1$, $|\theta| < 1$, $\varphi \neq \theta$.\newline
 
 \item En multipliant l'équation centrée par $\tilde{Y}_t$ et en prenant l'espérance :
 \[
-\gamma(0) = \varphi \gamma(1) + \E[(\tilde{Y}_t) \varepsilon_t] - \theta \E[(\tilde{Y}_t) \varepsilon_{t-1}]
+\gamma(0) = \phi \gamma(1) + \E[(\tilde{Y}_t) \varepsilon_t] - \theta \E[(\tilde{Y}_t) \varepsilon_{t-1}]
 \]
 
 \item \textbf{Calcul de $\E[\tilde{Y}_t \varepsilon_t]$ :}
-Puisque $\tilde{Y}_t = \varphi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}$ :
+Puisque $\tilde{Y}_t = \phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}$ :
 \[
-\E[\tilde{Y}_t \varepsilon_t] = \E[(\varphi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}) \varepsilon_t] = \sigma^2
+\E[\tilde{Y}_t \varepsilon_t] = \E[(\phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}) \varepsilon_t] = \sigma^2
 \]
 car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
@@ -2406,15 +2406,15 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item \textbf{Calcul de $\E[\tilde{Y}_t \varepsilon_{t-1}]$ :}
 \begin{align*}
-\E[\tilde{Y}_t \varepsilon_{t-1}] &= \E[(\varphi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}) \varepsilon_{t-1}] \\
-&= \varphi \E[\tilde{Y}_{t-1} \varepsilon_{t-1}] - \theta \sigma^2 \\
-&= \varphi \E[(\varphi \tilde{Y}_{t-2} + \varepsilon_{t-1} - \theta \varepsilon_{t-2}) \varepsilon_{t-1}] - \theta \sigma^2 \\
-&= \varphi \sigma^2 - \theta \sigma^2 = (\varphi - \theta) \sigma^2
+\E[\tilde{Y}_t \varepsilon_{t-1}] &= \E[(\phi \tilde{Y}_{t-1} + \varepsilon_t - \theta \varepsilon_{t-1}) \varepsilon_{t-1}] \\
+&= \phi \E[\tilde{Y}_{t-1} \varepsilon_{t-1}] - \theta \sigma^2 \\
+&= \phi \E[(\phi \tilde{Y}_{t-2} + \varepsilon_{t-1} - \theta \varepsilon_{t-2}) \varepsilon_{t-1}] - \theta \sigma^2 \\
+&= \phi \sigma^2 - \theta \sigma^2 = (\phi - \theta) \sigma^2
 \end{align*}
 
 \item Ainsi :
 \[
-\boxed{\gamma(0) = \varphi \gamma(1) + \sigma^2 (1 + \theta^2 - \varphi \theta)}
+\boxed{\gamma(0) = \phi \gamma(1) + \sigma^2 (1 + \theta^2 - \phi \theta)}
 \]
 
 \end{itemize}
@@ -2426,7 +2426,7 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item En multipliant l'équation centrée par $\tilde{Y}_{t-1}$ et en prenant l'espérance :
 \[
-\gamma(1) = \varphi \gamma(0) + \E[\tilde{Y}_{t-1} \varepsilon_t] - \theta \E[\tilde{Y}_{t-1} \varepsilon_{t-1}]
+\gamma(1) = \phi \gamma(0) + \E[\tilde{Y}_{t-1} \varepsilon_t] - \theta \E[\tilde{Y}_{t-1} \varepsilon_{t-1}]
 \]
 
 \item $\E[\tilde{Y}_{t-1} \varepsilon_t] = 0$ car $\tilde{Y}_{t-1}$ ne dépend pas de $\varepsilon_t$\newline
@@ -2435,7 +2435,7 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item Donc :
 \[
-\boxed{\gamma(1) = \varphi \gamma(0) - \theta \sigma^2}
+\boxed{\gamma(1) = \phi \gamma(0) - \theta \sigma^2}
 \]
 
 \end{itemize}
@@ -2448,24 +2448,24 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 \item Nous avons le système :
 \[
 \begin{cases}
-\gamma(0) = \varphi \gamma(1) + \sigma^2 (1 + \theta^2 - \varphi \theta) \\
-\gamma(1) = \varphi \gamma(0) - \theta \sigma^2
+\gamma(0) = \phi \gamma(1) + \sigma^2 (1 + \theta^2 - \phi \theta) \\
+\gamma(1) = \phi \gamma(0) - \theta \sigma^2
 \end{cases}
 \]
 
 \item En substituant la deuxième équation dans la première :
 \[
-\gamma(0) = \varphi (\varphi \gamma(0) - \theta \sigma^2) + \sigma^2 (1 + \theta^2 - \varphi \theta)
+\gamma(0) = \phi (\phi \gamma(0) - \theta \sigma^2) + \sigma^2 (1 + \theta^2 - \phi \theta)
 \]
 
 \item Soit :
 \[
-(1 - \varphi^2) \gamma(0) = \sigma^2 (1 + \theta^2 - 2\varphi \theta)
+(1 - \phi^2) \gamma(0) = \sigma^2 (1 + \theta^2 - 2\phi \theta)
 \]
 
 \item D'où :
 \[
-\boxed{\gamma(0) = \sigma^2 \frac{\theta^2 - 2\varphi\theta + 1}{1 - \varphi^2}}
+\boxed{\gamma(0) = \sigma^2 \frac{\theta^2 - 2\phi\theta + 1}{1 - \phi^2}}
 \]
 
 \end{itemize}
@@ -2477,9 +2477,9 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item \textbf{Résultat :} \[
 \begin{cases}
-\gamma(0) = \sigma^2 \dfrac{\theta^2 - 2\varphi\theta + 1}{1 - \varphi^2} \\[0.3cm]
-\gamma(1) = \varphi \gamma(0) - \theta \sigma^2 \\[0.3cm]
-\gamma(h) = \varphi \gamma(h-1) \quad \forall |h| > 1
+\gamma(0) = \sigma^2 \dfrac{\theta^2 - 2\phi\theta + 1}{1 - \phi^2} \\[0.3cm]
+\gamma(1) = \phi \gamma(0) - \theta \sigma^2 \\[0.3cm]
+\gamma(h) = \phi \gamma(h-1) \quad \forall |h| > 1
 \end{cases}
 \]
 
@@ -2487,7 +2487,7 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \item Si $\theta = 0$ : on retrouve la fonction d'autocovariance de l'AR(1)\newline
 
-\item Si $\varphi = 0$ : on retrouve la fonction d'autocovariance du MA(1)\newline
+\item Si $\phi = 0$ : on retrouve la fonction d'autocovariance du MA(1)\newline
 
 \item \textbf{Propriété générale :} Dès que $h > q$ (l'ordre de la partie MA), le retour à zéro de $\gamma(h)$ est gouverné par la \textbf{partie AR} (dynamique géométrique).
 
@@ -3318,7 +3318,7 @@ Pour un ARMA($p$,$q$), la dynamique de retour à zéro de l'autocovariance est g
   \item Autocovariance : système de Yule-Walker étendu
   \end{itemize}
 
-\item La \textbf{marche aléatoire} ($\varphi = 1$) : processus $I(1)$, non stationnaire.
+\item La \textbf{marche aléatoire} ($\phi = 1$) : processus $I(1)$, non stationnaire.
 
 \end{itemize}
 
