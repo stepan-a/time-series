@@ -1394,16 +1394,16 @@
 
 \item L'\textbf{autocorrélation empirique} d'ordre $j$ est :
   \[
-  \hat{\rho}(j) = \frac{\hat{\gamma}(j)}{\hat{\gamma}(0)}
+  \hat{\rho}(j) = \frac{\hat{\gamma}(j)}{\hat{\gamma}(0)}, \quad \hat{\gamma}(j) = \frac{1}{T} \sum_{t=j+1}^{T} (y_t - \bar{y})(y_{t-j} - \bar{y}), \quad \bar{y} = \frac{1}{T}\sum_{t=1}^{T} y_t
   \]
-  où
-  \[
-  \hat{\gamma}(j) = \frac{1}{T} \sum_{t=j+1}^{T} (y_t - \bar{y})(y_{t-j} - \bar{y}), \quad \bar{y} = \frac{1}{T}\sum_{t=1}^{T} y_t
-  \]\newline
-
-\item Si les données proviennent d'un processus MA($q$), alors $\rho(j) = 0$ pour $j > q$. On s'attend donc à ce que $\hat{\rho}(j) \approx 0$ pour $j > q$.\newline
 
 \item Sous l'hypothèse de bruit blanc, $\hat{\rho}(j)$ est approximativement distribué selon $N(0, 1/T)$. L'intervalle de confiance à 95\% est $\pm 2/\sqrt{T}$.
+
+\item Si les données proviennent d'un processus MA($q$), alors $\rho(j) = 0$ pour $j > q$, mais la variance de $\hat{\rho}(j)$ est plus grande (formule de \textbf{Bartlett}) :
+  \[
+  \Var[\hat{\rho}(j)] \approx \frac{1}{T}\Big(1 + 2\sum_{i=1}^{q} \rho(i)^2\Big) \quad \text{pour } j > q
+  \]
+  Pour tester $\rho(j) = 0$ au-delà de $q$, la bande $\pm 2/\sqrt{T}$ est trop étroite : on la multiplie par $\big(1 + 2\sum_{i=1}^{q} \hat{\rho}(i)^2\big)^{1/2}$.
 
 \end{itemize}
 
