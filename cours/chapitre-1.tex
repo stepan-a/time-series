@@ -672,7 +672,7 @@
 \end{frame}
 
 %==============================================================================
-\section{Fonction d'autocorrélation}
+\section{Innovation et théorème de Wold}
 %==============================================================================
 
 \begin{frame}{Innovation d'un processus}
@@ -689,11 +689,98 @@
 
 \item Par construction, l'innovation $\varepsilon_t$ est non corrélée avec le passé de $X$ : elle peut être interprétée comme une \textbf{erreur de prévision}.\newline
 
-\item On peut montrer que si $(X_t, t \in \Z)$ est stationnaire au second ordre, alors son innovation est un \textbf{bruit blanc}.
+\item On montre (preuve du théorème de Wold ci-après) que si $(X_t, t \in \Z)$ est stationnaire au second ordre, alors son innovation est un \textbf{bruit blanc}.
 
 \end{itemize}
 
 \end{frame}
+
+\begin{frame}{Théorème de Wold}
+
+\begin{itemize}
+
+\item Soit $(X_t, t \in \Z)$ un processus stationnaire au second ordre, d'espérance nulle, dont l'innovation $(\varepsilon_t)$ a une variance $\sigma^2 > 0$. Alors :
+  \[
+  X_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j} + D_t
+  \]
+  où :
+  \begin{itemize}
+  \item $\psi_0 = 1$ et $\sum_{j=0}^{\infty} \psi_j^2 < +\infty$ ;
+  \item $(\varepsilon_t)$ est un bruit blanc $\text{BB}(0, \sigma^2)$ ;
+  \item $D_t$ n'est corrélé avec aucun $\varepsilon_s$, et il est \textbf{déterministe} : quel que soit $k$, il est prévisible sans erreur par une combinaison linéaire de $X_{t-k}, X_{t-k-1}, \ldots$
+  \end{itemize}
+
+\item Exemple de partie déterministe : $D_t = A\cos(\omega t) + B\sin(\omega t)$, où $A$ et $B$ sont tirées une fois pour toutes. On a $D_t = 2\cos(\omega)\, D_{t-1} - D_{t-2}$.
+
+\item Si $D_t = 0$, le processus est dit \textbf{purement non déterministe} (ou \textbf{régulier}) : c'est une moyenne mobile infinie de son innovation.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Théorème de Wold : éléments de preuve (1/2)}
+
+\begin{itemize}
+
+\item \textbf{Étape 1 : l'innovation est un bruit blanc.} Par construction, $\varepsilon_t = X_t - X_t^*$ n'est corrélée avec aucune des variables $X_{t-1}, X_{t-2}, \ldots$ Pour $s < t$, $\varepsilon_s = X_s - X_s^*$ est une combinaison (limite de combinaisons) de $X_s, X_{s-1}, \ldots$, qui appartiennent au passé de $X_t$. Donc :
+  \[
+  \Cov(\varepsilon_t, \varepsilon_s) = 0 \quad \text{pour } s \neq t
+  \]
+  Par stationnarité, $\Var[\varepsilon_t] = \sigma^2$ ne dépend pas de $t$.
+
+\item \textbf{Étape 2 : les coefficients.} On pose :
+  \[
+  \psi_j = \frac{\Cov(X_t, \varepsilon_{t-j})}{\sigma^2}
+  \]
+  qui ne dépend pas de $t$ par stationnarité. Comme $X_t = \varepsilon_t + X_t^*$ et que $X_t^*$ n'est pas corrélé avec $\varepsilon_t$, on a $\psi_0 = 1$.
+
+\item Les $\varepsilon$ étant non corrélés, la régression de $X_t$ sur $(\varepsilon_t, \ldots, \varepsilon_{t-k})$ a pour coefficients $\Cov(X_t, \varepsilon_{t-j}) / \Var[\varepsilon_{t-j}] = \psi_j$ : c'est $\sum_{j=0}^{k} \psi_j \varepsilon_{t-j}$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Théorème de Wold : éléments de preuve (2/2)}
+
+\begin{itemize}
+
+\item \textbf{Étape 3 : sommabilité des carrés.} Le résidu de cette régression n'est pas corrélé avec $\sum_{j=0}^{k} \psi_j \varepsilon_{t-j}$, d'où (Pythagore) :
+  \[
+  \gamma(0) = \sigma^2 \sum_{j=0}^{k} \psi_j^2 + \Var[\text{résidu}] \geq \sigma^2 \sum_{j=0}^{k} \psi_j^2 \quad \text{pour tout } k
+  \]
+  Donc $\sum_{j} \psi_j^2 \leq \gamma(0)/\sigma^2 < +\infty$, et la série $\sum_j \psi_j \varepsilon_{t-j}$ converge en moyenne quadratique (admis).
+
+\item \textbf{Étape 4 : le reste.} Soit $D_t = X_t - \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j}$.
+  \begin{itemize}
+  \item Pour $s \leq t$ : $\Cov(D_t, \varepsilon_s) = \Cov(X_t, \varepsilon_s) - \psi_{t-s}\sigma^2 = 0$.
+  \item Pour $s > t$ : $\varepsilon_s$ n'est pas corrélée avec le passé de $X_s$, qui contient $X_t$ et les $\varepsilon_{t-j}$.
+  \end{itemize}
+
+\item \textbf{Admis :} $D_t$ est déterministe. Il n'est corrélé avec aucune innovation : il ne contient que ce que le passé infiniment lointain détermine.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Portée du théorème de Wold}
+
+\begin{itemize}
+
+\item \textbf{Réciproque du théorème de construction :} une moyenne mobile infinie est stationnaire ; inversement, tout processus stationnaire régulier est une moyenne mobile infinie de son innovation. Les coefficients sont seulement de carré sommable.
+
+\item \textbf{Unicité :} $\varepsilon_t$ et les $\psi_j = \Cov(X_t, \varepsilon_{t-j})/\sigma^2$ sont entièrement déterminés par le processus.
+
+\item \textbf{Exemple :} $Y_t = X_t + \theta X_{t-1}$, avec $X$ bruit blanc et $|\theta| < 1$. Alors $X_{t-1} = \sum_{j \geq 0} (-\theta)^j Y_{t-1-j}$ appartient au passé de $Y_t$, et $X_t$ n'est pas corrélé avec ce passé : $Y_t^* = \theta X_{t-1}$, l'innovation de $Y$ est $X$, et $\psi_0 = 1$, $\psi_1 = \theta$, $\psi_j = 0$ pour $j \geq 2$. Si $|\theta| > 1$, $X$ n'est plus l'innovation de $Y$ : la représentation de Wold fait intervenir un autre bruit blanc.
+
+\item \textbf{Conséquence pour la suite :} modéliser un processus régulier, c'est approcher la suite $(\psi_j)$. Les modèles ARMA (chapitre 2) le font avec peu de paramètres.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{Fonction d'autocorrélation}
+%==============================================================================
 
 \begin{frame}{Fonction d'autocorrélation}
 
