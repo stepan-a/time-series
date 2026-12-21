@@ -889,11 +889,11 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{itemize}
 
-\item \textbf{Matrice d'information de Fisher :}
+\item \textbf{Information observée :}
   \[
-  \mathcal{I}(\bm{\theta}) = -\frac{\partial^2 \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}\, \partial \bm{\theta}'}
+  \mathcal{J}_T(\bm{\theta}) = -\frac{\partial^2 \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}\, \partial \bm{\theta}'}
   \]
-  Asymptotiquement : $\sqrt{T}(\hat{\bm{\theta}}_{\mathrm{MV}} - \bm{\theta}_0) \xrightarrow{d} N(\bm{0}, \mathcal{I}(\bm{\theta}_0)^{-1})$.\newline
+  Asymptotiquement : $\sqrt{T}(\hat{\bm{\theta}}_{\mathrm{MV}} - \bm{\theta}_0) \xrightarrow{d} N(\bm{0}, \mathcal{I}(\bm{\theta}_0)^{-1})$, où $\mathcal{I}(\bm{\theta}_0) = \operatorname{plim} \frac{1}{T}\mathcal{J}_T(\bm{\theta}_0)$ est l'information par observation. En pratique : $\widehat{\Var}(\hat{\bm{\theta}}_{\mathrm{MV}}) = \mathcal{J}_T(\hat{\bm{\theta}}_{\mathrm{MV}})^{-1}$.\newline
 
 \item \textbf{Diagnostics} sur les résidus standardisés $e_t = F_t^{-1/2} v_t$ :
   \begin{itemize}

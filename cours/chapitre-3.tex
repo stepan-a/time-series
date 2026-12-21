@@ -1039,18 +1039,18 @@
 
 \begin{itemize}
 
-\item La \textbf{matrice d'information de Fisher} est définie par :
+\item La \textbf{matrice d'information de Fisher} de l'échantillon est définie par :
   \[
-  \mathcal{I}(\bm{\theta}) = \Var_{\bm{\theta}}\!\left[\mathbf{s}(\bm{\theta})\right] = \E_{\bm{\theta}}\!\left[\mathbf{s}(\bm{\theta})\mathbf{s}(\bm{\theta})'\right]
+  \mathcal{I}_T(\bm{\theta}) = \Var_{\bm{\theta}}\!\left[\mathbf{s}(\bm{\theta})\right] = \E_{\bm{\theta}}\!\left[\mathbf{s}(\bm{\theta})\mathbf{s}(\bm{\theta})'\right]
   \]\newline
 
 \item Sous les conditions de régularité, on a l'\textbf{égalité de l'information} :
   \[
-  \mathcal{I}(\bm{\theta}) = -\E_{\bm{\theta}}\!\left[\frac{\partial^2 \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}\, \partial \bm{\theta}'}\right] = -\E_{\bm{\theta}}\!\left[\mathbf{H}(\bm{\theta})\right]
+  \mathcal{I}_T(\bm{\theta}) = -\E_{\bm{\theta}}\!\left[\frac{\partial^2 \mathcal{L}(\bm{\theta})}{\partial \bm{\theta}\, \partial \bm{\theta}'}\right] = -\E_{\bm{\theta}}\!\left[\mathbf{H}(\bm{\theta})\right]
   \]
   où $\mathbf{H}(\bm{\theta})$ est la matrice \textbf{hessienne} de la log-vraisemblance.\newline
 
-\item La matrice d'information mesure la quantité d'information que l'échantillon contient sur les paramètres.
+\item $\mathcal{I}_T$ mesure l'information que l'échantillon contient sur les paramètres ; elle croît avec $T$. On note $\mathcal{I}(\bm{\theta}) = \lim_{T \to \infty} \frac{1}{T}\mathcal{I}_T(\bm{\theta})$ l'information moyenne \textbf{par observation}.
 
 \end{itemize}
 
@@ -1062,7 +1062,7 @@
 
 \item \textbf{Borne de Cramér-Rao :} Pour tout estimateur sans biais $\hat{\bm{\theta}}$ de $\bm{\theta}$ :
   \[
-  \Var(\hat{\bm{\theta}}) \geq \mathcal{I}(\bm{\theta})^{-1}
+  \Var(\hat{\bm{\theta}}) \geq \mathcal{I}_T(\bm{\theta})^{-1}
   \]
   au sens des matrices (la différence est semi-définie positive).\newline
 
@@ -1092,7 +1092,7 @@
 
 \item En d'autres termes, pour $T$ grand :
   \[
-  \hat{\bm{\theta}} \;\overset{a}{\sim}\; N\!\left(\bm{\theta}_0,\; \frac{1}{T}\mathcal{I}(\bm{\theta}_0)^{-1}\right)
+  \hat{\bm{\theta}} \;\overset{a}{\sim}\; N\!\left(\bm{\theta}_0,\; \frac{1}{T}\mathcal{I}(\bm{\theta}_0)^{-1}\right) \approx N\!\left(\bm{\theta}_0,\; \mathcal{I}_T(\bm{\theta}_0)^{-1}\right)
   \]
 
 \end{itemize}
@@ -1103,7 +1103,7 @@
 
 \begin{itemize}
 
-\item En pratique, on estime la matrice de variance-covariance en remplaçant la matrice d'information par la \textbf{hessienne observée} :
+\item En pratique, on estime la matrice de variance-covariance en remplaçant la matrice d'information $\mathcal{I}_T(\bm{\theta}_0)$ par l'opposé de la \textbf{hessienne observée} :
   \[
   \widehat{\Var}(\hat{\bm{\theta}}) = \left[-\mathbf{H}(\hat{\bm{\theta}})\right]^{-1} = \left[-\frac{\partial^2 \mathcal{L}}{\partial \bm{\theta}\, \partial \bm{\theta}'}\bigg|_{\bm{\theta}=\hat{\bm{\theta}}}\right]^{-1}
   \]\newline
@@ -1133,7 +1133,7 @@
 
 \item La matrice d'information est estimée par :
   \[
-  \widehat{\mathcal{I}}_{\text{OPG}} = \sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}'}
+  \widehat{\mathcal{I}}_{T,\text{OPG}} = \sum_{t=1}^{T} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}} \frac{\partial \ell_t(\hat{\bm{\theta}})}{\partial \bm{\theta}'}
   \]\newline
 
 \item Cet estimateur est facile à calculer (pas besoin de dérivées secondes), mais peut être moins précis en petit échantillon.
@@ -1148,7 +1148,7 @@
 
 \item Si le modèle est mal spécifié (par exemple, on maximise une vraisemblance gaussienne alors que les erreurs ne sont pas gaussiennes), l'égalité de l'information \textbf{ne tient plus} :
   \[
-  \mathbf{A} = -\E\!\left[\mathbf{H}(\bm{\theta}_0)\right] \neq \mathbf{B} = \E\!\left[\mathbf{s}(\bm{\theta}_0)\mathbf{s}(\bm{\theta}_0)'\right]
+  \mathbf{A} = -\lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{H}(\bm{\theta}_0)\right] \neq \mathbf{B} = \lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{s}(\bm{\theta}_0)\mathbf{s}(\bm{\theta}_0)'\right]
   \]\newline
 
 \item La distribution asymptotique du QMLE est alors :
@@ -1282,7 +1282,7 @@
 
 \item Le test du \textbf{multiplicateur de Lagrange} (ou \textbf{test du score}) utilise uniquement l'estimation sous $H_0$ :
   \[
-  LM = \mathbf{s}(\tilde{\bm{\theta}})'\,\mathcal{I}(\tilde{\bm{\theta}})^{-1}\,\mathbf{s}(\tilde{\bm{\theta}})
+  LM = \mathbf{s}(\tilde{\bm{\theta}})'\,\mathcal{I}_T(\tilde{\bm{\theta}})^{-1}\,\mathbf{s}(\tilde{\bm{\theta}})
   \]
   où $\mathbf{s}(\tilde{\bm{\theta}})$ est le score évalué à l'estimateur contraint.\newline
 
