@@ -610,7 +610,7 @@
 
 \item La maximisation requiert une \textbf{optimisation numérique}.\newline
 
-\item \textbf{Condition d'inversibilité :} L'approximation conditionnelle est valide si $|\theta| < 1$. Si l'optimisation conduit à $|\hat{\theta}| > 1$, il faut recommencer avec $\hat{\theta}^{-1}$.
+\item \textbf{Condition d'inversibilité :} L'approximation conditionnelle est valide si $|\theta| < 1$. Si l'optimisation conduit à $|\hat{\theta}| > 1$, il faut recommencer avec $\hat{\theta}^{-1}$ et $\hat{\theta}^2 \hat{\sigma}^2$.
 
 \end{itemize}
 
@@ -749,7 +749,7 @@
 
 \item Cette expression est valide pour \textbf{toute} valeur de $\theta$ (pas seulement $|\theta| < 1$).\newline
 
-\item On montre que si $\theta = \hat{\theta}$ maximise cette expression, alors $\hat{\theta}^{-1}$ donne la même valeur. On retient la solution inversible : $|\hat{\theta}| < 1$.\newline
+\item On montre que si $(\hat{\theta}, \hat{\sigma}^2)$ maximise cette expression, alors $(\hat{\theta}^{-1}, \hat{\theta}^2 \hat{\sigma}^2)$ donne la même valeur (mêmes autocovariances, donc même $\bm{\Omega}$). On retient la solution inversible : $|\hat{\theta}| < 1$.\newline
 
 \item Pour la vraisemblance conditionnelle, cette propriété n'est pas garantie.
 
