@@ -943,7 +943,9 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \item \textbf{Prévision à $h$ pas :} $\hat{y}_{T+h|T} = \E[y_{T+h} | Y_T]$.\newline
 
-\item \textbf{Stratégie :} Continuer les équations de prédiction au-delà de $T$, \textbf{sans} mise à jour.
+\item \textbf{Stratégie :} Continuer les équations de prédiction au-delà de $T$, \textbf{sans} mise à jour.\newline
+
+\item Pour un ARMA, on retrouve les prévisions du chapitre 2, mais \textbf{exactes} en échantillon fini : pas d'approximation des chocs initiaux, et les données manquantes sont traitées naturellement.
 
 \end{itemize}
 
