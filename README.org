@@ -1,4 +1,5 @@
-[[https://git.ithaca.fr/stepan/time-series/badges/master/pipeline.svg]]
+#+html:<img src="https://img.shields.io/endpoint?url=https://stephane-adjemian.fr/ci-status/time-series.git.json" alt="CI status">
+
 #+html:<div align="center">
 * Cours de Séries Temporelles
    (Le Mans, L3)
