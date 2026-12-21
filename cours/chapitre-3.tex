@@ -961,9 +961,9 @@
 
 \item \textbf{Méthode de plus forte pente} (\emph{steepest ascent}) :
   \[
-  \bm{\theta}^{(n+1)} = \bm{\theta}^{(n)} + \alpha_n \mathbf{g}(\bm{\theta}^{(n)})
+  \bm{\theta}^{(n+1)} = \bm{\theta}^{(n)} + \lambda_n \mathbf{g}(\bm{\theta}^{(n)})
   \]
-  où $\alpha_n > 0$ est le \textbf{pas} de l'algorithme.\newline
+  où $\lambda_n > 0$ est le \textbf{pas} de l'algorithme.\newline
 
 \item On itère jusqu'à convergence : $\|\bm{\theta}^{(n+1)} - \bm{\theta}^{(n)}\| < \epsilon$ ou $\|\mathbf{g}(\bm{\theta}^{(n)})\| < \epsilon$.
 
@@ -1411,17 +1411,17 @@
 
 \begin{itemize}
 
-\item L'\textbf{autocorrélation partielle} empirique d'ordre $m$ est le dernier coefficient $\hat{\alpha}_m^{(m)}$ dans la régression :
+\item L'\textbf{autocorrélation partielle} empirique d'ordre $m$ est le dernier coefficient $\hat{\alpha}(m) = \hat{\alpha}_m^{(m)}$ dans la régression :
   \[
   y_{t+1} = \hat{c} + \hat{\alpha}_1^{(m)} y_t + \hat{\alpha}_2^{(m)} y_{t-1} + \cdots + \hat{\alpha}_m^{(m)} y_{t-m+1} + \hat{e}_t
   \]\newline
 
 \item Si les données proviennent d'un processus AR($p$), alors l'autocorrélation partielle est nulle pour $m > p$ :
   \[
-  \alpha_m^{(m)} = 0 \quad \text{pour } m > p
+  \alpha(m) = 0 \quad \text{pour } m > p
   \]\newline
 
-\item Sous cette hypothèse, $\Var(\hat{\alpha}_m^{(m)}) \approx 1/T$ et l'intervalle de confiance à 95\% est $\pm 2/\sqrt{T}$.
+\item Sous cette hypothèse, $\Var(\hat{\alpha}(m)) \approx 1/T$ et l'intervalle de confiance à 95\% est $\pm 2/\sqrt{T}$.
 
 \end{itemize}
 
@@ -1433,7 +1433,7 @@
 
 \item \textbf{Processus MA($q$) :} Les autocorrélations $\hat{\rho}(j)$ sont significativement non nulles pour $j \leq q$, puis deviennent nulles au-delà. Les autocorrélations partielles décroissent progressivement.\newline
 
-\item \textbf{Processus AR($p$) :} Les autocorrélations partielles $\hat{\alpha}_m^{(m)}$ sont significativement non nulles pour $m \leq p$, puis deviennent nulles au-delà. Les autocorrélations décroissent progressivement (mélange d'exponentielles ou de sinusoïdes amorties).\newline
+\item \textbf{Processus AR($p$) :} Les autocorrélations partielles $\hat{\alpha}(m)$ sont significativement non nulles pour $m \leq p$, puis deviennent nulles au-delà. Les autocorrélations décroissent progressivement (mélange d'exponentielles ou de sinusoïdes amorties).\newline
 
 \item \textbf{Processus ARMA($p$, $q$) :} Les deux fonctions décroissent progressivement. L'identification est plus difficile et demande souvent d'essayer plusieurs spécifications.
 

@@ -834,12 +834,12 @@
 
 \item En supposant $\E[X_t] = 0$ :
   \[
-  \E[X_t | X_{t-1}, \ldots, X_{t-K}] = a_1^{(K)} X_{t-1} + a_2^{(K)} X_{t-2} + \cdots + a_K^{(K)} X_{t-K}
+  \E[X_t | X_{t-1}, \ldots, X_{t-K}] = \alpha_1^{(K)} X_{t-1} + \alpha_2^{(K)} X_{t-2} + \cdots + \alpha_K^{(K)} X_{t-K}
   \]\newline
 
-\item Le vecteur $\mathbf{a}^{(K)} = (a_1^{(K)}, a_2^{(K)}, \ldots, a_K^{(K)})'$ est donné par :
+\item Le vecteur $\bm{\alpha}^{(K)} = (\alpha_1^{(K)}, \alpha_2^{(K)}, \ldots, \alpha_K^{(K)})'$ est donné par :
   \[
-  \mathbf{a}^{(K)} = R(K)^{-1} \begin{pmatrix} \rho(1) \\ \rho(2) \\ \vdots \\ \rho(K) \end{pmatrix}
+  \bm{\alpha}^{(K)} = R(K)^{-1} \begin{pmatrix} \rho(1) \\ \rho(2) \\ \vdots \\ \rho(K) \end{pmatrix}
   \]
 
 \end{itemize}
@@ -852,17 +852,17 @@
 
 \item Le \textbf{coefficient de corrélation partielle} est :
   \[
-  r(K) = a_K^{(K)}
+  \alpha(K) = \alpha_K^{(K)}
   \]
   Il mesure le lien entre $X_t$ et $X_{t-K}$ une fois que l'on a purgé l'effet de $X_{t-1}, X_{t-2}, \ldots, X_{t-K+1}$.\newline
 
 \item Les fonctions d'autocorrélation et d'autocorrélation partielle sont \textbf{équivalentes} :
   \begin{itemize}
-    \item $r(K)$ est une fonction de $(\rho(1), \ldots, \rho(K))$\newline
-    \item Inversement, on peut déduire $\rho(K)$ de $(r(1), r(2), \ldots, r(K))$
+    \item $\alpha(K)$ est une fonction de $(\rho(1), \ldots, \rho(K))$\newline
+    \item Inversement, on peut déduire $\rho(K)$ de $(\alpha(1), \alpha(2), \ldots, \alpha(K))$
   \end{itemize}
 
-\item Pour $K = 1$ : $a_1^{(1)} = r(1) = \rho(1)$.
+\item Pour $K = 1$ : $\alpha_1^{(1)} = \alpha(1) = \rho(1)$.
 
 \end{itemize}
 
@@ -874,13 +874,13 @@
 
 \item En utilisant la structure par blocs de la matrice, on peut montrer :
   \[
-  r(1) = \rho(1)
+  \alpha(1) = \rho(1)
   \]
   \[
-  r(2) = \frac{\rho(2) - \rho(1)^2}{1 - \rho(1)^2}
+  \alpha(2) = \frac{\rho(2) - \rho(1)^2}{1 - \rho(1)^2}
   \]\newline
 
-\item Plus généralement, on peut obtenir une expression explicite de $r(K)$ en exploitant la structure de la matrice d'autocorrélation.
+\item Plus généralement, on peut obtenir une expression explicite de $\alpha(K)$ en exploitant la structure de la matrice d'autocorrélation.
 
 \end{itemize}
 
@@ -1572,7 +1572,7 @@ La fonction d'autocovariance doit donc converger suffisament rapidement vers zé
 
 \item La \textbf{fonction d'autocorrélation} $\rho(h) = \gamma(h)/\gamma(0)$ normalise les dépendances.\newline
 
-\item L'\textbf{autocorrélation partielle} $r(K)$ mesure le lien direct entre $X_t$ et $X_{t-K}$.\newline
+\item L'\textbf{autocorrélation partielle} $\alpha(K)$ mesure le lien direct entre $X_t$ et $X_{t-K}$.\newline
 
 \item La \textbf{densité spectrale} $f(\omega)$ donne une vision fréquentielle équivalente.\newline
 
