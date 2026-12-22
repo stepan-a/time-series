@@ -7,11 +7,46 @@
 
 \\
 
+*** Diapositives du cours
  - [[https://le-mans.adjemian.eu/séries-temporelles/introduction][Introduction]].
- - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-1.pdf][Chapitre 1]]. Processus stochastiques stationnaires.
- - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-2.pdf][Chapitre 2]]. Modèles ARMA.
- - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-3.pdf][Chapitre 3]]. Estimation des modèles ARMA.
- - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-4.pdf][Chapitre 4]]. Modèles état-mesure et filtre de Kalman.
- - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-5.pdf][Chapitre 5]]. Processus non stationnaires et tests de racine unitaire.
+ - *Chapitre I*. [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-1.pdf][Processus stochastiques stationnaires]].
+ - *Chapitre II*. [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-2.pdf][Modèles ARMA]].
+ - *Chapitre III*. [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-3.pdf][Estimation des modèles ARMA]].
+ - *Chapitre IV*. [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-4.pdf][Modèles état-mesure et filtre de Kalman]].
+ - *Chapitre V*. [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-5.pdf][Processus non stationnaires et tests de racine unitaire]].
+
+*** Exercices
  - [[https://le-mans.adjemian.eu/séries-temporelles/fiche-exercices.pdf][Fiche d'exercices]] ([[https://le-mans.adjemian.eu/séries-temporelles/correction-exercices.pdf][corrections]]).
-\\
+
+*** Annales
+ - *2013* : [[https://le-mans.adjemian.eu/séries-temporelles/examens/partiel-05-2013.pdf][partiel]] ([[https://le-mans.adjemian.eu/séries-temporelles/examens/correction-partiel-05-2013.pdf][corrigé]]), [[https://le-mans.adjemian.eu/séries-temporelles/examens/rattrapage-2013.pdf][rattrapage]].
+ - *2017* : [[https://le-mans.adjemian.eu/séries-temporelles/examens/partiel-05-2017.pdf][partiel]] ([[https://le-mans.adjemian.eu/séries-temporelles/examens/correction-05-2017.pdf][corrigé]]), [[https://le-mans.adjemian.eu/séries-temporelles/examens/rattrapage-2017.pdf][rattrapage]] ([[https://le-mans.adjemian.eu/séries-temporelles/examens/correction-rattrapage-2017.pdf][corrigé]]).
+ - *2018* : [[https://le-mans.adjemian.eu/séries-temporelles/examens/partiel-05-2018.pdf][partiel]] ([[https://le-mans.adjemian.eu/séries-temporelles/examens/correction-05-2018.pdf][corrigé]]), [[https://le-mans.adjemian.eu/séries-temporelles/examens/rattrapage-2018.pdf][rattrapage]].
+ - *2026* : [[https://le-mans.adjemian.eu/séries-temporelles/examens/partiel-05-2026.pdf][partiel]] ([[https://le-mans.adjemian.eu/séries-temporelles/examens/correction-05-2026.pdf][corrigé]]), [[https://le-mans.adjemian.eu/séries-temporelles/examens/rattrapage-2026.pdf][rattrapage]] ([[https://le-mans.adjemian.eu/séries-temporelles/examens/correction-rattrapage-2026.pdf][corrigé]]).
+
+*** Construire le dépôt
+
+Tout passe par GNU Make et une distribution LaTeX avec =rubber=.
+
+ - =make= construit les annales, les fiches d'exercices et les transparents ;
+   =make -C cours=, =make -C td= ou =make -C ds= se limitent à une partie.
+ - =make clean-all= efface les PDF.
+
+Les compilations ne demandent pas Python : les résultats des simulations
+sont recopiés dans les fichiers =.tex= ou versionnés dans =cours/donnees/=.
+Les scripts qui les produisent demandent =numpy=, =scipy=, =statsmodels= et
+=matplotlib=.
+
+L'intégration continue tourne sur puck (=ithaca-ci.sh=) : à chaque push, elle
+construit les documents et publie les PDF.
+
+*** Organisation
+
+ - =cours/= les transparents, un fichier par chapitre, avec le préambule
+   commun =series-temporelles.sty= et, dans =donnees/=, les données des
+   figures simulées.
+ - =td/= la fiche d'exercices, ses éléments de correction et les anciennes
+   fiches de TD (=1/= et =2/=).
+ - =ds/= les sujets d'examen et leurs corrections.
+ - =scripts/= les scripts Python des simulations des transparents et, dans
+   =exercices/=, ceux des exercices sur ordinateur.
