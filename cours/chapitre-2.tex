@@ -43,13 +43,15 @@
 
 \begin{frame}{Le modèle MA(1)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$ et d'espérance nulle. On définit le processus MA(1) $(Y_t, t \in \Z)$ par :
+\begin{definition}[Processus MA(1)]
+Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$ et d'espérance nulle. On définit le processus MA(1) $(Y_t, t \in \Z)$ par :
 \[
 Y_t = \varepsilon_t + \theta \varepsilon_{t-1}
 \]
-où $\theta$ est une constante réelle.\newline
+où $\theta$ est une constante réelle.
+\end{definition}
+
+\begin{itemize}
 
 \item Le processus $Y_t$ est une combinaison linéaire des innovations $\varepsilon$ à différentes dates.\newline
 
@@ -151,11 +153,13 @@ Pour $|h| \geq 2$, les produits $Y_t$ et $Y_{t-h}$ n'ont aucune innovation $\var
 \end{cases}
 \]
 
-\item \textbf{Propriété importante :} On peut vérifier que $|\rho(1)| \leq \frac{1}{2}$ pour tout $\theta \in \R$.
+\end{itemize}
+
+\begin{proposition}
+On peut vérifier que $|\rho(1)| \leq \frac{1}{2}$ pour tout $\theta \in \R$.
+\end{proposition}
 
 En effet, en étudiant la fonction $f(\theta) = \frac{\theta}{1+\theta^2}$, on montre que son maximum est $\frac{1}{2}$ (atteint en $\theta = 1$) et son minimum est $-\frac{1}{2}$ (atteint en $\theta = -1$).
-
-\end{itemize}
 \end{frame}
 
 \begin{frame}{Démonstration : $|\rho(1)| \leq \frac{1}{2}$}
@@ -214,12 +218,14 @@ Donc $\boxed{-\frac{1}{2} \leq \rho(1) \leq \frac{1}{2}}$ pour tout $\theta \in 
 
 \begin{frame}{Processus MA(1) non centré}
 
-\begin{itemize}
-
-\item \textbf{Définition :} On peut ajouter une constante dans la définition :
+\begin{definition}[MA(1) non centré]
+On peut ajouter une constante dans la définition :
 \[
 Y_t = \mu + \varepsilon_t + \theta \varepsilon_{t-1}
 \]
+\end{definition}
+
+\begin{itemize}
 
 \item Cela n'affecte que l'espérance, pas les moments d'ordre 2 puisque nous ne faisons que rajouter une constante (déterministe):\newline
 
@@ -327,12 +333,14 @@ $\theta < 0$ : énergie concentrée aux \textbf{hautes fréquences} ($\omega \ap
 
 \begin{frame}{Le modèle MA(2)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA(2) $(Y_t, t \in \Z)$ par :
+\begin{definition}[Processus MA(2)]
+Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA(2) $(Y_t, t \in \Z)$ par :
 \[
 Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2}
 \]
+\end{definition}
+
+\begin{itemize}
 
 \item On enrichit la structure d'autocorrélation en rajoutant des retards sur les innovations $\varepsilon$.\newline
 
@@ -572,12 +580,14 @@ Le paramètre $\theta_2$ contrôle la composante en $\cos(2\omega)$, introduisan
 
 \begin{frame}{Le modèle MA(q)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA($q$) $(Y_t, t \in \Z)$ par :
+\begin{definition}[Processus MA($q$)]
+Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA($q$) $(Y_t, t \in \Z)$ par :
 \[
 Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \theta_2 \varepsilon_{t-2} + \cdots + \theta_q \varepsilon_{t-q}
 \]
+\end{definition}
+
+\begin{itemize}
 
 \item On pourrait ajouter une constante $\mu$ ou un autre terme déterministe ; cela n'affecterait que l'espérance.
 
@@ -637,12 +647,18 @@ avec la convention $\theta_0 = 1$.\newline
 \[
 \boxed{\gamma(h) = \sigma^2 \sum_{i=h}^{q} \theta_i \theta_{i-h}}
 \]
-avec la convention $\theta_0 = 1$ et $\theta_i = 0$ pour $i < 0$ ou $i > q$.\newline
+avec la convention $\theta_0 = 1$ et $\theta_i = 0$ pour $i < 0$ ou $i > q$.
 
-\item \textbf{Propriété fondamentale :} \[
+\end{itemize}
+
+\begin{proposition}
+\[
 \gamma(h) = 0 \quad \text{pour } |h| > q
 \]
-La fonction d'autocovariance d'un MA($q$) est nulle au-delà du rang $q$.\newline
+La fonction d'autocovariance d'un MA($q$) est nulle au-delà du rang $q$.
+\end{proposition}
+
+\begin{itemize}
 
 \item $\Rightarrow$ Le processus MA($q$) est \textbf{toujours stationnaire} pour toute valeur des paramètres $(\theta_1, \ldots, \theta_q)$.
 
@@ -667,9 +683,8 @@ $\Rightarrow$ On va introduire le modèle autorégressif (AR) qui permet de capt
 
 \begin{frame}{Le modèle MA($\infty$)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA($\infty$) $(Y_t, t \in \Z)$ par :
+\begin{definition}[Processus MA($\infty$)]
+Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. On définit le processus MA($\infty$) $(Y_t, t \in \Z)$ par :
 \[
 Y_t = \mu + \sum_{i=0}^{\infty} \theta_i \varepsilon_{t-i}
 \]
@@ -677,6 +692,9 @@ avec $\theta_0 = 1$ et $(\theta_i)_{i \geq 0}$ une suite \textbf{absolument somm
 \[
 \sum_{i=0}^{\infty} |\theta_i| < \infty
 \]
+\end{definition}
+
+\begin{itemize}
 
 \item L'espérance de ce processus est $\E[Y_t] = \mu$.
 
@@ -731,12 +749,14 @@ avec $\theta_0 = 1$ et $(\theta_i)_{i \geq 0}$ une suite \textbf{absolument somm
 
 \begin{frame}{Le modèle AR(1)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. Le processus $(Y_t, t \in \Z)$ est \textbf{autorégressif d'ordre 1} s'il est défini par la récurrence stochastique :
+\begin{definition}[Processus AR(1)]
+Soit $(\varepsilon_t, t \in \Z)$ un bruit blanc de variance $\sigma^2$. Le processus $(Y_t, t \in \Z)$ est \textbf{autorégressif d'ordre 1} s'il est défini par la récurrence stochastique :
 \[
 Y_t = \phi Y_{t-1} + \varepsilon_t
 \]
+\end{definition}
+
+\begin{itemize}
 
 \item On suppose que $\varepsilon_t$ est \textbf{non corrélé avec le passé} de $Y$ : c'est une innovation.\newline
 
@@ -1116,12 +1136,14 @@ Y_t &= \phi Y_{t-1} + \varepsilon_t \\
 
 \begin{frame}{Condition de stationnarité}
 
-\begin{itemize}
-
-\item \textbf{Proposition :} Si $|\phi| < 1$, le processus stochastique $Y_t = \phi Y_{t-1} + \varepsilon_t$ avec $\varepsilon_t \sim BB(0, \sigma^2)$ et condition initiale $Y_0$ est \textbf{stationnaire au second ordre} si et seulement si :
+\begin{proposition}
+Si $|\phi| < 1$, le processus stochastique $Y_t = \phi Y_{t-1} + \varepsilon_t$ avec $\varepsilon_t \sim BB(0, \sigma^2)$ et condition initiale $Y_0$ est \textbf{stationnaire au second ordre} si et seulement si :
 \[
 \mu_0 = 0 \quad \text{et} \quad \sigma_0^2 = \frac{\sigma^2}{1 - \phi^2}
 \]
+\end{proposition}
+
+\begin{itemize}
 
 \item Pour que le processus soit stationnaire au second ordre, il faut et il suffit que les moments de la condition initiale soient \textbf{identiques aux moments stationnaires} que nous avions calculés précédemment.
 
@@ -1192,13 +1214,21 @@ avec :
 
 \begin{frame}{Stationnarité asymptotique}
 
+\begin{definition}[Stationnarité asymptotique]
+Un processus stochastique est \textbf{asymptotiquement stationnaire au second ordre} s'il existe une distribution limite (quand $t \to \infty$) dont les moments d'ordre 1 et 2 sont finis et constants.
+\end{definition}
+
 \begin{itemize}
 
-\item \textbf{Définition :} Un processus stochastique est \textbf{asymptotiquement stationnaire au second ordre} s'il existe une distribution limite (quand $t \to \infty$) dont les moments d'ordre 1 et 2 sont finis et constants.\newline
+\item \textbf{Astuce pratique :} Utiliser la distribution asymptotique pour définir la condition initiale !
 
-\item \textbf{Astuce pratique :} Utiliser la distribution asymptotique pour définir la condition initiale !\newline
+\end{itemize}
 
-\item Pour que le modèle AR(1) soit asymptotiquement stationnaire au second ordre, il faut et il suffit que $|\phi| < 1$.\newline
+\begin{proposition}
+Pour que le modèle AR(1) soit asymptotiquement stationnaire au second ordre, il faut et il suffit que $|\phi| < 1$.
+\end{proposition}
+
+\begin{itemize}
 
 \item En effet, la dynamique de la distribution est caractérisée par le système :
 \[
@@ -1213,25 +1243,27 @@ Ce système est \textbf{globalement stable} si et seulement si $|\phi| < 1$.
 
 \begin{itemize}
 
-\item On dit que $|\phi| < 1$ est une \textbf{condition de stabilité} de l'AR(1).\newline
+\item On dit que $|\phi| < 1$ est une \textbf{condition de stabilité} de l'AR(1).
 
 \item \textbf{Réécriture avec le polynôme retard :}
 \[
 Y_t - \phi Y_{t-1} = \varepsilon_t \quad \Leftrightarrow \quad (1 - \phi L) Y_t = \varepsilon_t
 \]
-où $\Phi(L) = 1 - \phi L$.\newline
+où $\Phi(L) = 1 - \phi L$.
 
 \item La condition de stabilité peut s'exprimer comme une restriction sur la \textbf{racine du polynôme retard} :
 \[
 \Phi(z) = 0 \quad \Leftrightarrow \quad 1 - \phi z = 0 \quad \Leftrightarrow \quad z = \frac{1}{\phi}
 \]
 
-\item Le processus est stable si la racine du polynôme retard est \textbf{supérieure à 1 en module} :
+\end{itemize}
+
+\begin{proposition}
+Le processus est stable si la racine du polynôme retard est \textbf{supérieure à 1 en module} :
 \[
 \left|\frac{1}{\phi}\right| > 1 \quad \Leftrightarrow \quad |\phi| < 1
 \]
-
-\end{itemize}
+\end{proposition}
 \end{frame}
 
 \begin{frame}{Représentation MA($\infty$) de l'AR(1)}
@@ -1310,13 +1342,15 @@ $\Rightarrow$ Le processus stochastique est donc \textbf{non stationnaire}.
 
 \item Il n'est donc pas possible de définir une distribution stationnaire, puisque la variance augmente indéfiniment.\newline
 
-\item \textbf{Définition : Marche aléatoire :} Un processus de la forme :
+\end{itemize}
+
+\begin{definition}[Marche aléatoire]
+Un processus de la forme :
 \[
 Y_t = Y_{t-1} + \varepsilon_t
 \]
 est appelé une \textbf{marche aléatoire} (random walk).
-
-\end{itemize}
+\end{definition}
 \end{frame}
 
 \begin{frame}{Processus intégré d'ordre 1}
@@ -1328,9 +1362,15 @@ est appelé une \textbf{marche aléatoire} (random walk).
 \Delta Y_t = Y_t - Y_{t-1} = \varepsilon_t \sim BB(0, \sigma^2)
 \]
 
-\item Le processus différencié est un bruit blanc, \textit{a fortiori} stationnaire au second ordre.\newline
+\item Le processus différencié est un bruit blanc, \textit{a fortiori} stationnaire au second ordre.
 
-\item \textbf{Définition : Processus intégré :} Un processus non stationnaire qui peut être rendu stationnaire en le \textbf{différenciant}, c'est-à-dire en appliquant l'opérateur différence première, est dit \textbf{intégré d'ordre 1} (on note $I(1)$).\newline
+\end{itemize}
+
+\begin{definition}[Processus intégré]
+Un processus non stationnaire qui peut être rendu stationnaire en le \textbf{différenciant}, c'est-à-dire en appliquant l'opérateur différence première, est dit \textbf{intégré d'ordre 1} (on note $I(1)$).
+\end{definition}
+
+\begin{itemize}
 
 \item La marche aléatoire est le cas le plus simple de processus $I(1)$.
 
@@ -1404,19 +1444,19 @@ Y_t = (\lambda_1 + \lambda_2) Y_{t-1} - \lambda_1 \lambda_2 Y_{t-2} + \varepsilo
 
 \begin{frame}{Définition générale de l'AR(2)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} $(Y_t, t \in \Z)$ est un processus \textbf{AR(2)} si :
+\begin{definition}[Processus AR(2)]
+$(Y_t, t \in \Z)$ est un processus \textbf{AR(2)} si :
 \[
 Y_t = \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \varepsilon_t
 \]
-avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$.\newline
+avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$.
+\end{definition}
 
-\item Ce processus est \textbf{stable} (asymptotiquement stationnaire au second ordre et causal) si les racines du polynôme retard :
-\[
-\Phi(L) = 1 - \phi_1 L - \phi_2 L^2
-\]
-sont \textbf{supérieures à 1 en module}.\newline
+\begin{proposition}
+Ce processus est \textbf{stable} (asymptotiquement stationnaire au second ordre et causal) si les racines du polynôme retard $\Phi(L) = 1 - \phi_1 L - \phi_2 L^2$ sont \textbf{supérieures à 1 en module}.
+\end{proposition}
+
+\begin{itemize}
 
 \item \textbf{Remarque :} Les racines du polynôme retard peuvent être \textbf{complexes conjuguées}, même si le processus stochastique est à valeurs réelles $\Rightarrow$ composante cyclique.
 
@@ -1446,9 +1486,7 @@ sont \textbf{supérieures à 1 en module}.\newline
 
 \begin{frame}{Condition de stabilité équivalente}
 
-\begin{itemize}
-
-\item \textbf{Condition de stabilité :}
+\begin{proposition}[Condition de stabilité]
 La condition de stationnarité asymptotique au second ordre est équivalente à :
 
 
@@ -1464,8 +1502,7 @@ La condition de stationnarité asymptotique au second ordre est équivalente à 
 
 \item Les racines du \textbf{polynôme caractéristique} $\chi(\lambda) = \lambda^2 - \phi_1 \lambda - \phi_2$ sont $< 1$ en module (à l'intérieur du cercle unité)
 \end{itemize}
-
-\end{itemize}
+\end{proposition}
 \end{frame}
 
 \begin{frame}{Conditions de stabilité de l'AR(2) (1/3)}
@@ -1526,7 +1563,10 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\phi_1 - \sqrt{\Delta} > -2$ $\Leftrightarro
 \phi_1^2 + 4\phi_2 < \phi_1^2 + 4\phi_1 + 4 \quad \Leftrightarrow \quad \boxed{\phi_2 < 1 + \phi_1}
 \]
 
-\item \textbf{Résumé : Conditions de stabilité de l'AR(2) :} \[
+\end{itemize}
+
+\begin{proposition}[Conditions de stabilité de l'AR(2)]
+\[
 \boxed{
 \begin{cases}
 \phi_2 > -1 \\
@@ -1535,8 +1575,7 @@ $\lambda_2 > -1$ $\Leftrightarrow$ $\phi_1 - \sqrt{\Delta} > -2$ $\Leftrightarro
 \end{cases}
 }
 \]
-
-\end{itemize}
+\end{proposition}
 \end{frame}
 
 \begin{frame}{Triangle de stabilité de l'AR(2)}
@@ -1884,21 +1923,21 @@ avec $\psi_0 = 1$ et $\psi_1 = \phi_1$.\newline
 
 \begin{frame}{Définition de l'AR($p$)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Soit $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$. Le processus stochastique $(Y_t, t \in \Z)$ est un processus \textbf{autorégressif d'ordre $p$} si :
+\begin{definition}[Processus AR($p$)]
+Soit $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$. Le processus stochastique $(Y_t, t \in \Z)$ est un processus \textbf{autorégressif d'ordre $p$} si :
 \[
-Y_t = c + \sum_{i=1}^{p} \phi_i Y_{t-i} + \varepsilon_t
+Y_t = c + \sum\nolimits_{i=1}^{p} \phi_i Y_{t-i} + \varepsilon_t
 \]
-avec $c$ et $(\phi_i)_{i=1}^{p}$ des paramètres réels.\newline
+avec $c$ et $(\phi_i)_{i=1}^{p}$ des paramètres réels.
+\end{definition}
 
-\item Le processus est \textbf{asymptotiquement stationnaire au second ordre} si :\newline
-
-\item Les racines du polynôme retard $\Phi(z) = 1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p$ sont $> 1$ en module\newline
-
+\begin{proposition}
+Le processus est \textbf{asymptotiquement stationnaire au second ordre} si :
+\begin{itemize}
+\item Les racines du polynôme retard $\Phi(z) = 1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p$ sont $> 1$ en module
 \item Ou de façon équivalente : les racines du polynôme caractéristique $\chi(\lambda) = \lambda^p - \phi_1 \lambda^{p-1} - \cdots - \phi_p$ sont $< 1$ en module
-
 \end{itemize}
+\end{proposition}
 \end{frame}
 
 \begin{frame}{Remarque sur les conditions de stabilité}
@@ -1976,9 +2015,8 @@ Y_t = c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \cdots + \phi_p Y_{t-p} + \varepsilo
 
 \begin{frame}{Équations de Yule-Walker pour l'AR($p$)}
 
-\begin{itemize}
-
-\item On obtient la fonction d'autocovariance en résolvant le système linéaire :
+\begin{proposition}[Équations de Yule-Walker]
+On obtient la fonction d'autocovariance en résolvant le système linéaire :
 \[
 \begin{cases}
 \gamma(0) = \phi_1 \gamma(1) + \phi_2 \gamma(2) + \cdots + \phi_p \gamma(p) + \sigma^2 \\
@@ -1988,6 +2026,9 @@ Y_t = c + \phi_1 Y_{t-1} + \phi_2 Y_{t-2} + \cdots + \phi_p Y_{t-p} + \varepsilo
 \gamma(p) = \phi_1 \gamma(p-1) + \phi_2 \gamma(p-2) + \cdots + \phi_p \gamma(0)
 \end{cases}
 \]
+\end{proposition}
+
+\begin{itemize}
 
 \item Les termes suivants sont obtenus par \textbf{récurrence} :
 \[
@@ -2059,15 +2100,19 @@ Y_t = -\sum_{i=1}^{\infty} (-\theta)^i Y_{t-i} + \varepsilon_t
 
 \begin{frame}{Définition de l'inversibilité}
 
-\begin{itemize}
+\begin{definition}[Inversibilité]
+Un processus MA($q$) est dit \textbf{inversible} s'il est possible de le réécrire sous la forme d'un AR($\infty$).
+\end{definition}
 
-\item \textbf{Définition :} Un processus MA($q$) est dit \textbf{inversible} s'il est possible de le réécrire sous la forme d'un AR($\infty$).\newline
-
-\item \textbf{Condition d'inversibilité :} Le processus MA($q$) défini par :
+\begin{proposition}[Condition d'inversibilité]
+Le processus MA($q$) défini par :
 \[
 Y_t = \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q} = \Theta(L) \varepsilon_t
 \]
-est inversible si et seulement si les racines du polynôme $\Theta(z) = 1 + \theta_1 z + \cdots + \theta_q z^q$ sont $> 1$ en module.\newline
+est inversible si et seulement si les racines du polynôme $\Theta(z) = 1 + \theta_1 z + \cdots + \theta_q z^q$ sont $> 1$ en module.
+\end{proposition}
+
+\begin{itemize}
 
 \item \textbf{Remarque :} Un modèle MA est \textbf{toujours causal} (par construction). Un modèle AR est \textbf{toujours inversible} (par construction).
 
@@ -2189,13 +2234,15 @@ Z_t = \phi_1 Z_{t-1} + \phi_2 Z_{t-2} + \eta_t + \theta \eta_{t-1}
 
 \begin{frame}{Définition du processus ARMA($p$,$q$)}
 
-\begin{itemize}
-
-\item \textbf{Définition :} Le processus $(Y_t, t \in \Z)$ est un processus \textbf{ARMA($p$,$q$)} s'il est défini par :
+\begin{definition}[Processus ARMA($p$,$q$)]
+Le processus $(Y_t, t \in \Z)$ est un processus \textbf{ARMA($p$,$q$)} s'il est défini par :
 \[
 Y_t = c + \phi_1 Y_{t-1} + \cdots + \phi_p Y_{t-p} + \varepsilon_t + \theta_1 \varepsilon_{t-1} + \cdots + \theta_q \varepsilon_{t-q}
 \]
-avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $c$, $(\phi_i)$, $(\theta_j)$ des paramètres réels.\newline
+avec $(\varepsilon_t, t \in \Z) \sim BB(0, \sigma^2)$ et $c$, $(\phi_i)$, $(\theta_j)$ des paramètres réels.
+\end{definition}
+
+\begin{itemize}
 
 \item \textbf{Écriture avec polynômes retard :}
 \[
@@ -2234,15 +2281,21 @@ Y_t = \varepsilon_t
 
 \begin{frame}{Stationnarité et inversibilité}
 
+\begin{proposition}
 \begin{itemize}
 
 \item \textbf{Stationnarité :} Le processus ARMA($p$,$q$) est \textbf{asymptotiquement stationnaire au second ordre} si et seulement si les racines de $\Phi(z)$ sont $> 1$ en module.
 
-(Condition sur la partie AR uniquement)\newline
+(Condition sur la partie AR uniquement)
 
 \item \textbf{Inversibilité :} Le processus ARMA($p$,$q$) est \textbf{inversible} (on peut le réécrire sous forme AR($\infty$)) si et seulement si les racines de $\Theta(z)$ sont $> 1$ en module.
 
-(Condition sur la partie MA uniquement)\newline
+(Condition sur la partie MA uniquement)
+
+\end{itemize}
+\end{proposition}
+
+\begin{itemize}
 
 \item Un processus ARMA peut être stationnaire sans être inversible, et vice versa.
 
@@ -2408,25 +2461,29 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \begin{frame}{ARMA(1,1) : fonction d'autocovariance complète}
 
-\begin{itemize}
-
-\item \textbf{Résultat :} \[
+\begin{proposition}
+\[
 \begin{cases}
 \gamma(0) = \sigma^2 \dfrac{\theta^2 + 2\phi\theta + 1}{1 - \phi^2} \\[0.3cm]
 \gamma(1) = \phi \gamma(0) + \theta \sigma^2 \\[0.3cm]
 \gamma(h) = \phi \gamma(h-1) \quad \forall |h| > 1
 \end{cases}
 \]
+\end{proposition}
 
-\item \textbf{Vérifications :}\newline
+\begin{itemize}
 
-\item Si $\theta = 0$ : on retrouve la fonction d'autocovariance de l'AR(1)\newline
+\item \textbf{Vérifications :}
 
-\item Si $\phi = 0$ : on retrouve la fonction d'autocovariance du MA(1)\newline
+\item Si $\theta = 0$ : on retrouve la fonction d'autocovariance de l'AR(1)
 
-\item \textbf{Propriété générale :} Dès que $h > q$ (l'ordre de la partie MA), le retour à zéro de $\gamma(h)$ est gouverné par la \textbf{partie AR} (dynamique géométrique).
+\item Si $\phi = 0$ : on retrouve la fonction d'autocovariance du MA(1)
 
 \end{itemize}
+
+\begin{proposition}
+Dès que $h > q$ (l'ordre de la partie MA), le retour à zéro de $\gamma(h)$ est gouverné par la \textbf{partie AR} (dynamique géométrique).
+\end{proposition}
 \end{frame}
 
 %==============================================================================
@@ -2436,20 +2493,22 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 
 \begin{frame}{La fonction génératrice des autocovariances}
 
-\begin{itemize}
-
-\item Soit $\{X_t\}$ un processus stationnaire d'autocovariance $\gamma(h) = \Cov(X_t, X_{t-h})$. La \textbf{fonction génératrice des autocovariances} (FGACV) est définie par :
+\begin{definition}[Fonction génératrice des autocovariances]
+Soit $\{X_t\}$ un processus stationnaire d'autocovariance $\gamma(h) = \Cov(X_t, X_{t-h})$. La \textbf{fonction génératrice des autocovariances} (FGACV) est définie par :
   \[
   g_X(z) = \sum_{h=-\infty}^{+\infty} \gamma(h) z^h
   \]
-  où $z$ est une variable complexe.\newline
+  où $z$ est une variable complexe.
+\end{definition}
 
-\item Puisque $\gamma(-h) = \gamma(h)$ (symétrie), on a $g_X(z) = g_X(z^{-1})$.\newline
+\begin{itemize}
+
+\item Puisque $\gamma(-h) = \gamma(h)$ (symétrie), on a $g_X(z) = g_X(z^{-1})$.
 
 \item Sur le cercle unité $z = e^{-i\omega}$, la FGACV donne la densité spectrale :
   \[
   f_X(\omega) = \frac{1}{2\pi} g_X(e^{-i\omega})
-  \]\newline
+  \]
 
 \item La série converge absolument pour $|z| = 1$ lorsque $\sum_{h} |\gamma(h)| < \infty$.
 
@@ -2461,20 +2520,19 @@ car $\varepsilon_t$ est une innovation (orthogonale au passé de $Y$).
 %==============================================================================
 \begin{frame}{Représentation MA$(\infty)$}
 
-\begin{itemize}
-
-\item Sous la condition de stationnarité, le processus ARMA$(p,q)$ $\Phi(L)X_t = \Theta(L)\varepsilon_t$ admet une représentation MA($\infty$) :
+\begin{proposition}
+Sous la condition de stationnarité, le processus ARMA$(p,q)$ $\Phi(L)X_t = \Theta(L)\varepsilon_t$ admet une représentation MA($\infty$) :
   \[
   X_t = \psi(L) \varepsilon_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j}
   \]
-  où $\psi(L) = \Theta(L)/\Phi(L) = \sum_{j=0}^{\infty} \psi_j L^j$ avec $\psi_0 = 1$.\newline
+  où $\psi(L) = \Theta(L)/\Phi(L) = \sum_{j=0}^{\infty} \psi_j L^j$ avec $\psi_0 = 1$.
+\end{proposition}
 
-\item Les coefficients $\psi_j$ sont obtenus en développant $\Theta(z)/\Phi(z)$ en série entière :
-  \[
-  \psi(z) = \frac{\Theta(z)}{\Phi(z)} \quad \text{pour } |z| \leq 1
-  \]
+\begin{itemize}
 
-\item La série $\sum_{j=0}^{\infty} |\psi_j| < \infty$ est garantie par la stationnarité.\newline
+\item Les coefficients $\psi_j$ sont obtenus en développant $\Theta(z)/\Phi(z)$ en série entière : $\psi(z) = \Theta(z)/\Phi(z)$ pour $|z| \leq 1$.
+
+\item La série $\sum_{j=0}^{\infty} |\psi_j| < \infty$ est garantie par la stationnarité.
 
 \item Si de plus $\Theta$ est \textbf{inversible}, $\varepsilon_t$ est l'innovation de $X$ et cette représentation est la \textbf{représentation de Wold} de $X$. Sinon, la représentation de Wold fait intervenir un autre bruit blanc (cf. $\theta$ et $1/\theta$ pour le MA(1)).
 
@@ -2529,14 +2587,16 @@ g_X(z) &= \sigma^2 \left( \sum_{j=0}^{\infty} \psi_j z^{-j} \right) \left( \sum_
 \item En substituant :
   \[
   g_X(z) = \sigma^2 \cdot \frac{\Theta(z^{-1})}{\Phi(z^{-1})} \cdot \frac{\Theta(z)}{\Phi(z)}
-  \]\newline
-
-\item La FGACV d'un processus ARMA$(p,q)$ est donc :
-  \[
-  \boxed{g_X(z) = \sigma^2 \frac{\Theta(z)\Theta(z^{-1})}{\Phi(z)\Phi(z^{-1})}}
   \]
 
 \end{itemize}
+
+\begin{proposition}
+La FGACV d'un processus ARMA$(p,q)$ est donc :
+  \[
+  \boxed{g_X(z) = \sigma^2 \frac{\Theta(z)\Theta(z^{-1})}{\Phi(z)\Phi(z^{-1})}}
+  \]
+\end{proposition}
 
 \end{frame}
 
@@ -2662,12 +2722,14 @@ g_X(z) = \sigma^2 \frac{\Theta(z)\Theta(z^{-1})}{\Phi(z)\Phi(z^{-1})}
 
 \begin{frame}{Effet des filtres linéaires sur la FGACV}
 
-\begin{itemize}
-
-\item Soit $Y_t = \psi(L)X_t = \sum_{j=-\infty}^{\infty} \psi_j X_{t-j}$ une version filtrée de $X_t$. La FGACV du processus filtré est :
+\begin{proposition}
+Soit $Y_t = \psi(L)X_t = \sum_{j=-\infty}^{\infty} \psi_j X_{t-j}$ une version filtrée de $X_t$. La FGACV du processus filtré est :
   \[
   g_Y(z) = \psi(z)\psi(z^{-1}) g_X(z)
-  \]\newline
+  \]
+\end{proposition}
+
+\begin{itemize}
 
 \item Démonstration : puisque $Y_t = \psi(L)X_t$, nous avons :
   \[
@@ -2871,13 +2933,19 @@ Pour trouver les autocovariances d'un processus ARMA$(p,q)$ :
 
 \begin{itemize}
 
-\item On observe le passé $Y_T, Y_{T-1}, \ldots$ et l'on cherche à prévoir $Y_{T+h}$, pour un \textbf{horizon} $h \geq 1$.\newline
+\item On observe le passé $Y_T, Y_{T-1}, \ldots$ et l'on cherche à prévoir $Y_{T+h}$, pour un \textbf{horizon} $h \geq 1$.
 
-\item La \textbf{meilleure prévision linéaire} est la projection linéaire sur le passé (chapitre 1) :
+\end{itemize}
+
+\begin{definition}[Meilleure prévision linéaire]
+La \textbf{meilleure prévision linéaire} est la projection linéaire sur le passé (chapitre 1) :
   \[
   \hat{Y}_{T+h|T} = \hat{\E}[Y_{T+h} | Y_T, Y_{T-1}, \ldots]
   \]
-  C'est la combinaison linéaire du passé qui minimise $\E\big[(Y_{T+h} - \hat{Y}_{T+h|T})^2\big]$. Sous normalité, c'est l'espérance conditionnelle.\newline
+  C'est la combinaison linéaire du passé qui minimise $\E\big[(Y_{T+h} - \hat{Y}_{T+h|T})^2\big]$. Sous normalité, c'est l'espérance conditionnelle.
+\end{definition}
+
+\begin{itemize}
 
 \item L'\textbf{erreur de prévision} $e_{T+h|T} = Y_{T+h} - \hat{Y}_{T+h|T}$ n'est pas corrélée avec le passé. À un pas, c'est l'innovation : $e_{T+1|T} = \varepsilon_{T+1}$.\newline
 
