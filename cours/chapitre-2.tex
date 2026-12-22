@@ -2638,6 +2638,82 @@ Dès que $h > q$ (l'ordre de la partie MA), le retour à zéro de $\gamma(h)$ es
 \end{proposition}
 \end{frame}
 
+\begin{frame}{Yule-Walker pour l'ARMA($p$,$q$) (1/3)}
+
+\begin{itemize}
+
+\item On multiplie l'équation centrée par $\tilde{Y}_{t-h}$, $h \geq 0$, et on prend l'espérance ($\theta_0 = 1$) :
+\[
+\gamma(h) - \phi_1 \gamma(h-1) - \cdots - \phi_p \gamma(h-p) = \sum_{j=0}^{q} \theta_j\, \E[\varepsilon_{t-j}\, \tilde{Y}_{t-h}]
+\]
+
+\item Pour calculer le membre de droite, on utilise la représentation MA($\infty$) du processus stationnaire, $\tilde{Y}_t = \sum_{k \geq 0} \psi_k \varepsilon_{t-k}$ avec $\Psi(L) = \Theta(L)/\Phi(L)$. En identifiant les coefficients de $\Phi(L)\Psi(L) = \Theta(L)$ :
+\[
+\psi_0 = 1, \qquad \psi_j = \theta_j + \sum_{i=1}^{\min(j, p)} \phi_i\, \psi_{j-i} \qquad (\theta_j = 0 \text{ pour } j > q)
+\]
+
+\item $\tilde{Y}_{t-h}$ ne dépend que de $\varepsilon_{t-h}, \varepsilon_{t-h-1}, \ldots$, donc $\E[\varepsilon_{t-j}\, \tilde{Y}_{t-h}] = \sigma^2 \psi_{j-h}$ si $j \geq h$, et $0$ si $j < h$ ($\varepsilon_{t-j}$ est alors postérieur à $\tilde{Y}_{t-h}$).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Yule-Walker pour l'ARMA($p$,$q$) (2/3)}
+
+\begin{proposition}[Yule-Walker pour l'ARMA($p$,$q$)]
+Pour $h \geq 0$ :
+\[
+\gamma(h) - \sum_{i=1}^{p} \phi_i\, \gamma(h - i) =
+\begin{cases}
+\sigma^2 \sum_{j=h}^{q} \theta_j\, \psi_{j-h} & \text{si } h \leq q \\
+0 & \text{si } h > q
+\end{cases}
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item Au-delà de $q$, c'est la récurrence de l'AR($p$) : le retour à zéro de $\gamma(h)$ est gouverné par la partie AR, ce qu'énonçait la proposition précédente.
+
+\item \textbf{Forme matricielle :} avec $m = \max(p, q)$, $g = (\gamma(0), \ldots, \gamma(m))'$ et $\phi_i = 0$ pour $i > p$, les équations $h = 0, \ldots, m$ s'écrivent
+\[
+(L + H)\, g = \sigma^2 b, \qquad b_h = \sum_{j=h}^{q} \theta_j\, \psi_{j-h} \quad (b_h = 0 \text{ si } h > q)
+\]
+  avec les matrices $L$ et $H$ de l'AR($m$) : seul le second membre change. On obtient ensuite $\gamma(h)$, $h > m$, par la récurrence.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Yule-Walker pour l'ARMA($p$,$q$) (3/3)}
+
+\begin{itemize}
+
+\item \textbf{Exemple, l'ARMA(1,1) :} $\psi_0 = 1$, $\psi_1 = \theta + \phi$, $m = 1$, $b_0 = \theta_0 \psi_0 + \theta_1 \psi_1 = 1 + \theta(\phi + \theta)$ et $b_1 = \theta_1 \psi_0 = \theta$. Le système $(L + H)\, g = \sigma^2 b$ s'écrit
+\[
+\begin{pmatrix} 1 & -\phi \\ -\phi & 1 \end{pmatrix}
+\begin{pmatrix} \gamma(0) \\ \gamma(1) \end{pmatrix}
+= \sigma^2 \begin{pmatrix} 1 + \theta^2 + \phi\theta \\ \theta \end{pmatrix}
+\]
+  C'est le système résolu plus haut, d'où $\gamma(0) = \sigma^2 (1 + 2\phi\theta + \theta^2)/(1 - \phi^2)$.
+
+\item \textbf{Équations de Yule-Walker modifiées :} les équations $h = q + 1, \ldots, q + p$ ne font intervenir que la partie AR :
+\[
+\begin{pmatrix} \gamma(q+1) \\ \vdots \\ \gamma(q+p) \end{pmatrix}
+=
+\begin{pmatrix}
+\gamma(q) & \cdots & \gamma(q-p+1) \\
+\vdots & & \vdots \\
+\gamma(q+p-1) & \cdots & \gamma(q)
+\end{pmatrix}
+\begin{pmatrix} \phi_1 \\ \vdots \\ \phi_p \end{pmatrix}
+\]
+  Avec les autocovariances empiriques, elles donnent une première estimation de $\phi$, sans connaître $\theta$.
+
+\end{itemize}
+
+\end{frame}
+
 %==============================================================================
 \section{Fonction génératrice des autocovariances}
 %==============================================================================
