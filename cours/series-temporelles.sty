@@ -45,6 +45,20 @@
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
 
+% Blocs (théorèmes, définitions, propositions) en français, sur fond coloré
+\uselanguage{French}
+\languagepath{French}
+\deftranslation[to=French]{Theorem}{Théorème}
+\deftranslation[to=French]{Definition}{Définition}
+\deftranslation[to=French]{Lemma}{Lemme}
+\deftranslation[to=French]{Corollary}{Corollaire}
+\deftranslation[to=French]{Example}{Exemple}
+\newtheorem{proposition}[theorem]{Proposition}
+\setbeamertemplate{theorems}[normal font]
+\setbeamertemplate{blocks}[rounded][shadow=false]
+\setbeamercolor{block title}{fg=darkblue,bg=darkblue!12}
+\setbeamercolor{block body}{bg=darkblue!4}
+
 % Étiquette des transparents complémentaires, à placer dans le titre
 \newcommand{\complementaire}{\quad{\footnotesize\color{darkred}[Complément]}}
 
