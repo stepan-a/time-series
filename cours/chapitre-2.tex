@@ -2038,6 +2038,158 @@ On obtient la fonction d'autocovariance en résolvant le système linéaire :
 \end{itemize}
 \end{frame}
 
+\begin{frame}{Yule-Walker sous forme matricielle (1/4)}
+
+\begin{itemize}
+
+\item Les équations pour $h = 1, \ldots, p$ sont linéaires en $\phi = (\phi_1, \ldots, \phi_p)'$. Comme $\gamma(-k) = \gamma(k)$ :
+\[
+\begin{pmatrix} \gamma(1) \\ \gamma(2) \\ \vdots \\ \gamma(p) \end{pmatrix}
+=
+\begin{pmatrix}
+\gamma(0) & \gamma(1) & \cdots & \gamma(p-1) \\
+\gamma(1) & \gamma(0) & \cdots & \gamma(p-2) \\
+\vdots & \vdots & \ddots & \vdots \\
+\gamma(p-1) & \gamma(p-2) & \cdots & \gamma(0)
+\end{pmatrix}
+\begin{pmatrix} \phi_1 \\ \phi_2 \\ \vdots \\ \phi_p \end{pmatrix}
+\]
+soit $\gamma_p = \Gamma_p\, \phi$ ; l'équation pour $h = 0$ s'écrit $\gamma(0) = \phi' \gamma_p + \sigma^2$.
+
+\item $\Gamma_p = \Var[(Y_{t-1}, \ldots, Y_{t-p})']$ : matrice de \textbf{Toeplitz} (diagonales constantes), définie positive donc inversible.
+
+\end{itemize}
+
+\begin{proposition}[Yule-Walker, forme matricielle]
+\[
+\phi = \Gamma_p^{-1} \gamma_p, \qquad \sigma^2 = \gamma(0) - \gamma_p' \Gamma_p^{-1} \gamma_p
+\]
+\end{proposition}
+
+\begin{itemize}
+\item Avec les autocovariances empiriques à la place des $\gamma(h)$ : l'\textbf{estimateur de Yule-Walker}.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Yule-Walker sous forme matricielle (2/4)}
+
+\begin{itemize}
+
+\item \textbf{Des paramètres aux autocovariances :} à $\phi$ et $\sigma^2$ donnés, on cherche $g = (\gamma(0), \ldots, \gamma(p))'$. On numérote lignes et colonnes de $0$ à $p$ : la colonne $k$ multiplie $\gamma(k)$.
+
+\item L'équation $h$ ($h = 0, \ldots, p$) sépare, avec $\gamma(-k) = \gamma(k)$, les retards $i \leq h$ et $i > h$ :
+\[
+\gamma(h) - \sum_{i=1}^{h} \phi_i\, \gamma(h - i) - \sum_{i=h+1}^{p} \phi_i\, \gamma(i - h) =
+\begin{cases} \sigma^2 & \text{si } h = 0 \\ 0 & \text{sinon} \end{cases}
+\]
+  \begin{itemize}
+  \item $\gamma(h)$ et la \textbf{première somme} portent sur $\gamma(k)$, $k = h - i \leq h$ : coefficient $1$ en $k = h$, $-\phi_{h-k}$ en $k < h$. Ils forment la ligne $h$ de $L$, nulle à droite de la diagonale.
+  \item La \textbf{seconde somme} porte sur $\gamma(k)$, $k = i - h \geq 1$ : coefficient $-\phi_{h+k}$. Elle forme la ligne $h$ de $H$, dont la colonne $0$ est nulle.
+  \end{itemize}\vspace{0.2cm}
+
+\item \textbf{Exemple :} AR(3), $h = 1$. L'équation $\gamma(1) - \phi_1 \gamma(0) - \phi_2 \gamma(1) - \phi_3 \gamma(2) = 0$ donne la ligne $(-\phi_1, 1, 0, 0)$ de $L$ et la ligne $(0, -\phi_2, -\phi_3, 0)$ de $H$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Yule-Walker sous forme matricielle (3/4)}
+
+\begin{proposition}
+Les autocovariances $g = (\gamma(0), \ldots, \gamma(p))'$ d'un AR($p$) vérifient $(L + H)\, g = \sigma^2 e_1$, avec $e_1 = (1, 0, \ldots, 0)'$ et
+\[
+L = \begin{pmatrix}
+1 & 0 & \cdots & 0 \\
+-\phi_1 & 1 & \ddots & \vdots \\
+\vdots & \ddots & \ddots & 0 \\
+-\phi_p & \cdots & -\phi_1 & 1
+\end{pmatrix},
+\qquad
+H = \begin{pmatrix}
+0 & -\phi_1 & -\phi_2 & \cdots & -\phi_p \\
+0 & -\phi_2 & \cdots & -\phi_p & 0 \\
+\vdots & \vdots & & & \vdots \\
+0 & -\phi_p & 0 & \cdots & 0 \\
+0 & 0 & \cdots & \cdots & 0
+\end{pmatrix}
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item $L$ est constante le long des diagonales, $H$ le long des anti-diagonales.\newline
+
+\item Pour un AR($p$) stationnaire, $L + H$ est inversible : $g = \sigma^2 (L + H)^{-1} e_1$, puis $\gamma(h)$, $h > p$, par la récurrence $\gamma(h) = \phi_1 \gamma(h-1) + \cdots + \phi_p \gamma(h-p)$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Yule-Walker sous forme matricielle (4/4)}
+
+\begin{itemize}
+
+\item \textbf{Exemple, l'AR(2) :}
+\[
+L + H =
+\begin{pmatrix}
+1 & 0 & 0 \\
+-\phi_1 & 1 & 0 \\
+-\phi_2 & -\phi_1 & 1
+\end{pmatrix}
++
+\begin{pmatrix}
+0 & -\phi_1 & -\phi_2 \\
+0 & -\phi_2 & 0 \\
+0 & 0 & 0
+\end{pmatrix}
+=
+\begin{pmatrix}
+1 & -\phi_1 & -\phi_2 \\
+-\phi_1 & 1 - \phi_2 & 0 \\
+-\phi_2 & -\phi_1 & 1
+\end{pmatrix}
+\]
+et l'on retrouve le système résolu plus haut, ligne par ligne.\newline
+
+\item Le déterminant vaut $(1 + \phi_2)(1 - \phi_1 - \phi_2)(1 + \phi_1 - \phi_2)$ : il est non nul dans le triangle de stabilité, dont il fait apparaître les trois côtés. La règle de Cramer redonne
+\[
+\gamma(0) = \frac{(1 - \phi_2)\, \sigma^2}{(1 + \phi_2)\left[ (1 - \phi_2)^2 - \phi_1^2 \right]}
+\]
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Une autre méthode : la forme compagnon\complementaire}
+
+\begin{itemize}
+
+\item On empile $\xi_t = (\tilde{Y}_t, \tilde{Y}_{t-1}, \ldots, \tilde{Y}_{t-p+1})'$. L'AR($p$) devient un VAR(1) :
+\[
+\xi_t = F \xi_{t-1} + (\varepsilon_t, 0, \ldots, 0)', \qquad
+F = \begin{pmatrix}
+\phi_1 & \phi_2 & \cdots & \phi_{p-1} & \phi_p \\
+1 & 0 & \cdots & 0 & 0 \\
+\vdots & \ddots & \ddots & \vdots & \vdots \\
+0 & \cdots & 0 & 1 & 0
+\end{pmatrix}
+\]
+
+\item $\Var[\xi_t]$ est la matrice $\Gamma_p$ de $\gamma(0), \ldots, \gamma(p-1)$. La stationnarité donne l'\textbf{équation de Lyapunov}
+\[
+\Gamma_p = F\, \Gamma_p\, F' + \sigma^2 e_1 e_1'
+\quad \Longrightarrow \quad
+\mathrm{vec}(\Gamma_p) = \sigma^2 \left( I_{p^2} - F \otimes F \right)^{-1} \mathrm{vec}(e_1 e_1')
+\]
+
+\item C'est l'équation qui initialise le filtre de Kalman d'un modèle stationnaire (chapitre 4). Elle s'étend aux ARMA et aux VAR, mais le système est de taille $p^2$, contre $p + 1$ pour $(L + H)\, g = \sigma^2 e_1$.
+
+\end{itemize}
+
+\end{frame}
+
 %==============================================================================
 \section{Inversibilité des processus MA}
 %==============================================================================
