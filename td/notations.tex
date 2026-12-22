@@ -1,0 +1,28 @@
+% -*- mode: latex -*-
+%
+% Notations communes à la fiche d'exercices et à ses éléments de correction.
+%
+% Les définitions reprennent celles de cours/series-temporelles.sty, de façon
+% que les documents de travaux dirigés emploient les mêmes symboles que les
+% transparents sans charger le préambule beamer (qui appelle git via \write18).
+%
+% Conventions des transparents, à respecter dans les énoncés et les
+% corrections : processus notés X_t, Y_t ; bruit blanc \varepsilon_t de
+% variance \sigma^2 ; polynômes \phi(L) = 1 - \phi_1 L - ... - \phi_p L^p et
+% \theta(L) = 1 + \theta_1 L + ... + \theta_q L^q ; autocovariance \gamma(h),
+% autocorrélation \rho(h), autocorrélation partielle \alpha(h), densité
+% spectrale f(\omega) ; variance de long terme \lambda^2 ; mouvement brownien
+% W, brownien centré \underline{W}.
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Var}{\mathbb{V}}
+\newcommand{\Cov}{\mathrm{Cov}}
+\newcommand{\Corr}{\mathrm{Corr}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\BB}[2]{\mathrm{BB}\left(#1,#2\right)}
+\newcommand{\iid}[2]{\mathrm{iid}\left(#1,#2\right)}
+\newcommand{\normal}[2]{\mathcal N\left(#1,#2\right)}
+\newcommand{\dlim}{\xrightarrow{d}}
+\newcommand{\plim}{\xrightarrow{p}}

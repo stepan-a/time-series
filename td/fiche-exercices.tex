@@ -1,0 +1,839 @@
+\documentclass[10pt,a4paper,notitlepage]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsbsy}
+\usepackage{mathtools}
+\usepackage{bbm}
+\usepackage{bm}
+\usepackage{float}
+\usepackage[T1]{fontenc}
+\usepackage{palatino}
+\usepackage[french]{babel}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{manfnt}
+\usepackage{fontawesome5}
+
+ \usepackage[active]{srcltx}
+\usepackage{scrtime}
+
+% Notations communes avec les transparents et avec les éléments de correction.
+\input{notations}
+
+\newcounter{xnumber}
+\setcounter{xnumber}{0}
+
+% \exercice[<statut>][<difficulté>][<nature>] : statut E (essentiel),
+% C (complément) ou O (ouverture), difficulté de 0 à 2 (nombre de panneaux
+% « virage dangereux »), nature S (simulation) ou D (données réelles) lorsqu'au
+% moins une question demande un ordinateur.
+\newcommand{\statutE}{essentiel}
+\newcommand{\statutC}{complément}
+\newcommand{\statutO}{ouverture}
+\newcommand{\panneau}{\raisebox{-.3ex}{\scalebox{.5}{\textdbend}}}
+\newcommand{\difficulte}[1]{\ifcase#1\or\ \panneau\or\ \panneau\,\panneau\fi}
+\newcommand{\natureS}{\faLaptopCode}
+\newcommand{\natureD}{\faDatabase}
+\NewDocumentCommand{\exercice}{o O{0} o}{\refstepcounter{xnumber}%
+  \textsc{\textbf{Exercice}} \textbf{\thexnumber}%
+  \IfValueT{#1}{\ {\small(\textit{\csname statut#1\endcsname})}}%
+  \difficulte{#2}%
+  \IfValueT{#3}{\ {\small\csname nature#3\endcsname}}\,\,}
+\newcommand{\question}[1]{\textbf{(#1)}}
+\setlength{\parindent}{0cm}
+
+% Absorbe les petits dépassements de justification (lignes trop longues) en
+% répartissant l'élasticité sur les espaces plutôt que dans la marge.
+\setlength{\emergencystretch}{3em}
+
+\begin{document}
+
+\title{\textsc{Séries temporelles\\ \small{(Exercices)}}}
+\author{Stéphane Adjemian\thanks{Université du Mans. \texttt{stephane DOT adjemian AT univ DASH lemans DOT fr}}}
+\date{Le \today\ à \thistime}
+
+\maketitle
+
+\begin{quote}
+\small
+Les exercices sont regroupés par chapitre du cours et reprennent ses
+notations~: $\{\varepsilon_t\}$ désigne un bruit blanc d'espérance nulle et de
+variance $\sigma^2$, noté $\varepsilon_t\sim\BB{0}{\sigma^2}$~; $\gamma(h)$,
+$\rho(h)$ et $\alpha(h)$ sont les fonctions d'autocovariance,
+d'autocorrélation et d'autocorrélation partielle~; les polynômes retard sont
+$\phi(L) = 1-\phi_1L-\dots-\phi_pL^p$ et $\theta(L) = 1+\theta_1L+\dots+\theta_qL^q$.
+
+\smallskip
+
+Pour vous aider à hiérarchiser votre travail, chaque exercice porte une
+indication de statut et de difficulté~:
+\begin{itemize}[leftmargin=*, labelsep=.5em, topsep=2pt, itemsep=0pt, parsep=0pt]
+\item \textit{essentiel}~: le c\oe ur du cours, à traiter en priorité. Les
+  thèmes de ces exercices sont ceux qui reviennent dans les sujets d'examen~;
+\item \textit{complément}~: approfondit un résultat du cours ou en donne une
+  démonstration plus technique~;
+\item \textit{ouverture}~: un regard moins classique sur le cours, ou un lien
+  avec la pratique empirique.
+\end{itemize}
+Les panneaux \panneau\ (exercice demandant plusieurs étapes de calcul) et
+\panneau\,\panneau\ (exercice difficile ou long) signalent la difficulté~;
+sans panneau, l'exercice est une application directe du cours. Enfin,
+\natureS\ signale un exercice dont au moins une question demande des
+simulations sur ordinateur, et \natureD\ un exercice sur données réelles. Les
+données réelles sont celles du jeu \texttt{macrodata} (données trimestrielles
+américaines, 1959--2009) distribué avec la bibliothèque Python
+\texttt{statsmodels}~:
+\texttt{statsmodels.api.datasets.macrodata.load\_pandas().data}.
+\end{quote}
+
+\bigskip
+
+%==============================================================================
+\section*{Chapitre I~-- Processus stochastiques et stationnarité}
+%==============================================================================
+
+\exercice[E][0]\label{ex:covariance} Soient $X$ et $Y$ deux variables
+aléatoires de carré intégrable. \question{1} Montrer que la covariance entre
+ces deux variables peut s'écrire sous la forme~:
+\[
+  \Cov(X,Y) = \E[XY] - \E[X]\E[Y]
+\]
+\question{2} Soit $\{X_t\}$ un processus stationnaire au second ordre de
+fonction d'autocovariance $\gamma$. Montrer que $\gamma(-h)=\gamma(h)$ et que
+$|\gamma(h)|\leq\gamma(0)$ pour tout $h\in\Z$. \question{3} En déduire que
+$|\rho(h)|\leq 1$.
+
+\bigskip
+
+\exercice[E][0]\label{ex:stationnaire} Soit $\varepsilon_t\sim\iid{0}{\sigma^2}$.
+\question{1} Les processus suivants sont-ils stationnaires au second ordre~?
+Pour chacun, calculer l'espérance et la fonction d'autocovariance.
+\begin{enumerate}[label=(\alph*)]
+\item $X_t = a + bt + \varepsilon_t$, avec $a$ et $b\neq 0$ deux réels~;
+\item $X_t = \varepsilon_t\varepsilon_{t-1}$~;
+\item $X_t = A\cos(\omega t) + B\sin(\omega t)$, où $\omega\in\left]0,\pi\right[$ est
+  une constante et $A$, $B$ deux variables aléatoires d'espérance nulle, de même
+  variance $\sigma_A^2$ et non corrélées~;
+\item $X_t = X_{t-1} + \varepsilon_t$ pour $t\geq 1$, avec $X_0 = 0$~;
+\item $X_t = (-1)^t\varepsilon_t$.
+\end{enumerate}
+\question{2} On suppose de plus que $\varepsilon_t\sim\normal{0}{1}$ et l'on
+pose $X_t=\varepsilon_t$ si $t$ est pair et
+$X_t=(\varepsilon_t^2-1)/\sqrt{2}$ si $t$ est impair. Montrer que $\{X_t\}$ est
+un bruit blanc, mais que ce n'est pas un processus strictement stationnaire.
+
+\bigskip
+
+\exercice[E][0]\label{ex:ma1-numerique} Soit le processus MA(1)~:
+\[
+  X_t = 1 + \varepsilon_t - \frac{1}{2}\varepsilon_{t-1}
+\]
+\question{1} Calculer l'espérance de $X_t$. \question{2} Calculer la fonction
+d'autocovariance et la fonction d'autocorrélation, et en donner une
+représentation graphique.
+
+\bigskip
+
+\exercice[E][0]\label{ex:ma1-borne} Soit le processus MA(1)
+$X_t=\varepsilon_t+\theta\varepsilon_{t-1}$, avec $\theta\in\R$.
+\question{1} Montrer que l'autocorrélation d'ordre 1 ne peut être supérieure à
+$1/2$ en valeur absolue. Pour quelles valeurs de $\theta$ la borne
+est-elle atteinte~? \question{2} Montrer que les processus MA(1) de paramètres
+$\theta$ et $1/\theta$ ont la même fonction d'autocorrélation. Que faut-il
+ajouter pour qu'ils aient aussi la même fonction d'autocovariance~?
+\question{3} Pourquoi est-il raisonnable de travailler sous l'hypothèse que le
+paramètre $\theta$ est compris entre $-1$ et $1$~?
+
+\bigskip
+
+\exercice[E][0]\label{ex:ma2} Soit le processus MA(2)~:
+\[
+  X_t = \varepsilon_t + \theta_1\varepsilon_{t-1} + \theta_2\varepsilon_{t-2}
+\]
+\question{1} Calculer la fonction d'autocovariance et la fonction
+d'autocorrélation. \question{2} Application numérique avec $\theta_1=0{,}5$ et
+$\theta_2=-0{,}3$.
+
+\bigskip
+
+\exercice[C][1]\label{ex:contraintes-rho} Soit $\{X_t\}$ un processus
+stationnaire d'autocorrélations $\rho(1)$ et $\rho(2)$. \question{1} Écrire la
+matrice d'autocorrélation de $(X_t,X_{t-1},X_{t-2})'$ et rappeler pourquoi
+elle est semi-définie positive. \question{2} En déduire que
+$-1\leq\rho(1)\leq 1$ et que $\rho(2)\geq 2\rho(1)^2-1$. \question{3} Les valeurs
+$\rho(1)=0{,}8$ et $\rho(2)=0{,}2$ peuvent-elles être les autocorrélations d'un
+processus stationnaire~? \question{4} Pour un MA(1), $\rho(2)=0$. Quelle borne
+sur $\rho(1)$ la question~2 donne-t-elle~? La comparer à celle de
+l'exercice~\ref{ex:ma1-borne}.
+
+\bigskip
+
+\exercice[E][1]\label{ex:pacf} On rappelle que l'autocorrélation partielle
+d'ordre 2 s'écrit
+\[
+  \alpha(2) = \frac{\rho(2)-\rho(1)^2}{1-\rho(1)^2}
+\]
+\question{1} Retrouver cette expression à partir de la régression linéaire de
+$X_t$ sur $X_{t-1}$ et $X_{t-2}$. \question{2} Calculer $\alpha(1)$ et
+$\alpha(2)$ pour un AR(1) $X_t=\phi X_{t-1}+\varepsilon_t$, $|\phi|<1$. Que
+vaut $\alpha(h)$ pour $h\geq 2$~? \question{3} Calculer $\alpha(1)$ et
+$\alpha(2)$ pour un MA(1) $X_t=\varepsilon_t+\theta\varepsilon_{t-1}$.
+Comparer les deux processus.
+
+\bigskip
+
+\exercice[E][1]\label{ex:spectre} La densité spectrale d'un processus
+stationnaire $\{X_t\}$, de fonction d'autocovariance $\gamma$ absolument
+sommable, est définie par~:
+\[
+  f(\omega) = \frac{1}{2\pi}\sum_{h=-\infty}^{\infty}\gamma(h)e^{-i\omega h}
+\]
+\question{1} Montrer que la fonction $f$ est réelle, paire et périodique de
+période $2\pi$. \question{2} Représenter graphiquement la densité spectrale
+d'un bruit blanc. \question{3} Représenter la densité spectrale d'un MA(1),
+selon le signe de $\theta$. \question{4} Même question avec le MA(2) de
+l'exercice~\ref{ex:ma2}. \question{5} Soit $Y_t = X_t-X_{t-1}$. Montrer que
+$f_Y(\omega) = 2(1-\cos\omega)f_X(\omega)$. Quelles fréquences le filtre de
+différence première atténue-t-il~? Lesquelles amplifie-t-il~?
+
+\bigskip
+
+\exercice[C][0]\label{ex:retard} \question{1} Pour $|\phi|<1$, montrer que
+$(1-\phi L)^{-1}=\sum_{j=0}^\infty\phi^jL^j$, au sens où l'application de cette
+série à un processus stationnaire est bien définie et inverse $1-\phi L$.
+\question{2} Écrire $(1+\theta L)/(1-\phi L)$ sous la forme
+$\sum_{j\geq 0}\psi_jL^j$ et donner les coefficients $\psi_j$. \question{3}
+Montrer que $(1-L)(1+L+\dots+L^{s-1}) = 1-L^s$. Comment interpréter
+l'opérateur $1+L+\dots+L^{s-1}$ appliqué à une série trimestrielle ($s=4$)~?
+
+\bigskip
+
+\exercice[O][1]\label{ex:wold} \textbf{Innovations et décomposition de Wold.}
+\question{1} On reprend le processus (c) de l'exercice~\ref{ex:stationnaire}.
+Montrer que $X_t = 2\cos(\omega)X_{t-1} - X_{t-2}$. Que vaut l'erreur de
+prévision de $X_t$ connaissant son passé~? À quelle composante de la
+décomposition de Wold ce processus correspond-il~? \question{2} Soit
+$X_t=\varepsilon_t+2\varepsilon_{t-1}$. Montrer que la série
+$\sum_{j\geq 0}(-2)^jX_{t-j}$ ne converge pas, mais que $\varepsilon_t$
+s'écrit comme une combinaison linéaire des valeurs \emph{futures}
+$X_{t+1},X_{t+2},\dots$ \question{3} Montrer qu'il existe un bruit blanc
+$\{u_t\}$ tel que $X_t=u_t+\frac{1}{2}u_{t-1}$, et calculer sa variance. En la
+comparant à celle de $\varepsilon_t$, conclure que $\varepsilon_t$ n'est pas
+l'innovation de $X_t$. Quelle est l'innovation de $X_t$~?
+
+\bigskip
+
+\exercice[C][0][S]\label{ex:acf-bb} \question{1} Simuler $T=200$ réalisations
+d'un bruit blanc gaussien et calculer les autocorrélations empiriques
+$\hat\rho(h)$ pour $h=1,\dots,20$. Les représenter avec les bandes
+$\pm1{,}96/\sqrt{T}$. \question{2} Répéter l'expérience $N=1\,000$ fois.
+Quelle proportion des $\hat\rho(h)$ sort des bandes~? Quelle est la
+probabilité qu'au moins une des vingt autocorrélations sorte des bandes~?
+Qu'en conclure sur la lecture d'un corrélogramme~?
+
+\bigskip
+
+%==============================================================================
+\section*{Chapitre II~-- Processus ARMA}
+%==============================================================================
+
+\exercice[E][0]\label{ex:ar1-proba} Soit le processus AR(1)~:
+\[
+  X_t = \frac{1}{2}X_{t-1} + \varepsilon_t
+\]
+avec $\varepsilon_t\sim\iid{0}{1}$ gaussien. On suppose que la condition
+initiale est déterministe~: $X_0 = 1$. \question{1} Ce processus est-il
+stationnaire~? Asymptotiquement stationnaire~? \question{2} Calculer la
+probabilité que $X_t$ soit négatif pour $t=1$, $2$, $10$, $100$ et $500$.
+
+\bigskip
+
+\exercice[E][0]\label{ex:ar1-spectre} Soit le processus AR(1)
+$X_t=\phi X_{t-1}+\varepsilon_t$, avec $|\phi|<1$ et
+$\varepsilon_t\sim\BB{0}{\sigma^2}$. \question{1} Calculer la fonction
+d'autocovariance. \question{2} Donner l'expression de la densité spectrale.
+\question{3} Représenter graphiquement la densité spectrale pour $\phi>0$ et
+pour $\phi<0$. \question{4} Comment la forme de la densité spectrale évolue-t-elle
+quand $\phi$ augmente, pour $\phi>0$ puis pour $\phi<0$~?
+
+\bigskip
+
+\exercice[E][1]\label{ex:ar2-triangle} Soit le processus AR(2)
+$X_t=\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t$. \question{1} Montrer que les
+racines de $\phi(z)=1-\phi_1z-\phi_2z^2$ sont à l'extérieur du cercle unité si
+et seulement si
+\[
+  \phi_1+\phi_2<1,\qquad \phi_2-\phi_1<1,\qquad |\phi_2|<1
+\]
+Représenter ce domaine dans le plan $(\phi_1,\phi_2)$, et y faire figurer la
+frontière entre racines réelles et racines complexes. \question{2} Quelle(s)
+condition(s) supplémentaire(s) faut-il poser pour que le processus soit
+stationnaire, et pas seulement asymptotiquement stationnaire~?
+\question{3} Les processus suivants sont-ils asymptotiquement stationnaires~?
+\begin{enumerate}[label=(\alph*)]
+\item $X_t = \frac{1}{2}X_{t-1} - \frac{1}{4}X_{t-2} + \varepsilon_t$
+\item $X_t = \frac{1}{4}X_{t-1} + \frac{1}{8}X_{t-2} + \varepsilon_t$
+\item $X_t = \frac{1}{2}X_{t-1} + \frac{1}{2}X_{t-2} + \varepsilon_t$
+\item $X_t = \frac{1}{2}X_{t-1} + \frac{1}{16}X_{t-2} - \frac{1}{32}X_{t-3} + \varepsilon_t$
+\end{enumerate}
+
+\bigskip
+
+\exercice[E][0]\label{ex:ar2-mainf} Soit le processus AR(2)~:
+\[
+  X_t = \frac{5}{6}X_{t-1} - \frac{1}{6}X_{t-2} + \varepsilon_t
+\]
+\question{1} Factoriser le polynôme $\phi(z)$ et vérifier que le processus est
+asymptotiquement stationnaire. \question{2} Écrire la forme MA($\infty$) de ce
+processus, en donnant une expression explicite des coefficients $\psi_j$.
+
+\bigskip
+
+\exercice[E][1]\label{ex:ar2-moments} Soit le processus AR(2)~:
+\[
+  X_t = 2 + \frac{1}{2}X_{t-1} + \frac{6}{25}X_{t-2} + \varepsilon_t
+\]
+\question{1} Montrer que ce processus est asymptotiquement stationnaire~;
+on factorisera $\phi(z)$. On suppose dans la suite qu'il est stationnaire au
+second ordre. \question{2} Calculer l'espérance $\mu$ de $X_t$.
+\question{3} Calculer $\gamma(0)$, $\gamma(1)$ et $\gamma(2)$ en fonction de
+$\sigma^2$. \question{4} Donner la relation de récurrence vérifiée par
+$\gamma(h)$ pour $h\geq 1$, puis la forme générale de $\gamma(h)$. Comment
+décroît la fonction d'autocorrélation~? \question{5} Reprendre les questions
+3 et 4 avec $X_t = X_{t-1} - \frac{1}{2}X_{t-2} + \varepsilon_t$. Que
+remarque-t-on sur les racines de $\phi(z)$ et sur la forme de $\rho(h)$~?
+Calculer la pseudo-période des oscillations.
+
+\bigskip
+
+\exercice[E][1]\label{ex:ar3-autocov} Soit le processus AR(3)~:
+\[
+  X_t = \frac{1}{2}X_{t-1} + \frac{1}{16}X_{t-2} - \frac{1}{32}X_{t-3} + \varepsilon_t
+\]
+\question{1} Vérifier que
+$\phi(z)=\left(1-\frac{1}{2}z\right)\left(1-\frac{1}{4}z\right)\left(1+\frac{1}{4}z\right)$.
+\question{2} Écrire les équations de Yule-Walker pour $h=0,1,2,3$ sous la forme
+matricielle $(L+H)\mathbf g = \sigma^2 e_1$ vue en cours, où
+$\mathbf g = (\gamma(0),\gamma(1),\gamma(2),\gamma(3))'$. \question{3} Résoudre
+ce système, puis donner $\gamma(h)$ pour tout $h\geq 4$.
+
+\bigskip
+
+\exercice[E][1]\label{ex:arma11} Soit le processus ARMA(1,1)~:
+\[
+  X_t = 1 + \frac{1}{2}X_{t-1} + \varepsilon_t + \frac{2}{5}\varepsilon_{t-1}
+\]
+\question{1} Le processus est-il asymptotiquement stationnaire et
+inversible~? On suppose dans la suite qu'il est stationnaire au second ordre.
+\question{2} Calculer les coefficients $\psi_j$ de sa forme MA($\infty$).
+\question{3} Calculer l'espérance $\mu$ de $X_t$. \question{4} Calculer
+$\gamma(0)$ et $\gamma(1)$. \question{5} Calculer $\gamma(2)$, puis $\gamma(h)$
+pour tout $h\geq 2$. \question{6} En déduire la fonction d'autocorrélation et
+la comparer à celle d'un AR(1) de même paramètre autorégressif.
+
+\bigskip
+
+\exercice[E][1]\label{ex:arma12} Calculer les moments d'ordre 1 et 2 du
+processus ARMA(1,2), que nous supposerons stationnaire~:
+\[
+  X_t = c + \phi X_{t-1} + \varepsilon_t + \theta_1\varepsilon_{t-1} + \theta_2\varepsilon_{t-2}
+\]
+On procédera en deux temps~: \question{1} calculer $\psi_0$, $\psi_1$ et
+$\psi_2$, puis les covariances $\E[X_t\varepsilon_{t-j}]$ pour $j=0,1,2$~;
+\question{2} écrire les équations de Yule-Walker généralisées pour
+$h=0,1,2$, les résoudre, puis donner $\gamma(h)$ pour $h\geq 3$.
+
+\bigskip
+
+\exercice[E][0]\label{ex:identification} Les trois tableaux suivants donnent
+les autocorrélations $\rho(h)$ et les autocorrélations partielles $\alpha(h)$
+de trois processus ARMA($p$,$q$), avec $p+q\leq 2$.
+\begin{center}
+\begin{tabular}{lcccccc}
+  $h$ & 1 & 2 & 3 & 4 & 5 & 6\\
+  \hline
+  (a) $\rho(h)$ & $0{,}600$ & $0{,}360$ & $0{,}216$ & $0{,}130$ & $0{,}078$ & $0{,}047$\\
+  \phantom{(a)} $\alpha(h)$ & $0{,}600$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+  \hline
+  (b) $\rho(h)$ & $0{,}400$ & $0$ & $0$ & $0$ & $0$ & $0$\\
+  \phantom{(b)} $\alpha(h)$ & $0{,}400$ & $-0{,}190$ & $0{,}094$ & $-0{,}047$ & $0{,}023$ & $-0{,}012$\\
+  \hline
+  (c) $\rho(h)$ & $0{,}667$ & $0{,}167$ & $-0{,}167$ & $-0{,}250$ & $-0{,}167$ & $-0{,}042$\\
+  \phantom{(c)} $\alpha(h)$ & $0{,}667$ & $-0{,}500$ & $0$ & $0$ & $0$ & $0$
+\end{tabular}
+\end{center}
+\question{1} En justifiant votre réponse, déterminer la forme du processus qui
+a généré chaque tableau. \question{2} Retrouver les valeurs des paramètres
+(pour le MA, on retiendra la représentation inversible). \question{3} Sachant
+que $\gamma(0)=1$ dans les trois cas, calculer la variance $\sigma^2$ du bruit
+blanc.
+
+\bigskip
+
+\exercice[C][1]\label{ex:compagnon} On reprend l'AR(2) de
+l'exercice~\ref{ex:ar2-moments} (première version), centré~:
+$X_t=\frac{1}{2}X_{t-1}+\frac{6}{25}X_{t-2}+\varepsilon_t$.
+\question{1} Écrire sa forme compagnon
+$\mathbf X_t = F\mathbf X_{t-1} + \mathbf e_t$, avec
+$\mathbf X_t=(X_t,X_{t-1})'$. \question{2} Montrer que la matrice de variance
+$\Gamma=\Var[\mathbf X_t]$ vérifie l'équation de Lyapunov
+$\Gamma = F\Gamma F' + \Sigma$, en précisant $\Sigma$. \question{3} En
+vectorisant, retrouver $\gamma(0)$ et $\gamma(1)$ à l'aide de
+$\mathrm{vec}(\Gamma) = (I-F\otimes F)^{-1}\mathrm{vec}(\Sigma)$.
+\question{4} Comment obtenir ensuite $\Cov(\mathbf X_t,\mathbf X_{t-h})$~?
+
+\bigskip
+
+\exercice[C][1]\label{ex:fgac} La fonction génératrice des autocovariances
+d'un processus ARMA stationnaire et inversible est
+\[
+  g(z) = \sum_{h=-\infty}^{\infty}\gamma(h)z^h
+  = \sigma^2\,\frac{\theta(z)\theta(z^{-1})}{\phi(z)\phi(z^{-1})}
+\]
+\question{1} Retrouver la fonction d'autocovariance d'un MA(1) à partir de
+$g$. \question{2} Faire de même pour un AR(1), en développant $g$ en série de
+Laurent. \question{3} Soit $X_t = \phi X_{t-1}+\varepsilon_t-\phi\varepsilon_{t-1}$,
+avec $|\phi|<1$. Calculer $g$. Quelle est la nature de ce processus~?
+Qu'en conclure pour l'identification des modèles ARMA~? \question{4} Quel lien
+y a-t-il entre $g$ et la densité spectrale $f$~?
+
+\bigskip
+
+\exercice[E][1]\label{ex:prevision} \question{1} On reprend l'AR(2) centré
+$X_t = \frac{1}{2}X_{t-1}+\frac{6}{25}X_{t-2}+\varepsilon_t$, et on observe
+$X_T=2$ et $X_{T-1}=1$. Calculer les prévisions optimales
+$\hat X_{T+h|T}$ pour $h=1,2,3$, ainsi que la variance des erreurs de
+prévision associées. Vers quoi tendent la prévision et la variance de l'erreur
+quand $h\to\infty$~? \question{2} Pour le MA(1)
+$X_t=\varepsilon_t+\theta\varepsilon_{t-1}$, inversible, exprimer
+$\hat X_{T+1|T}$ en fonction des valeurs passées de $X$. Que vaut
+$\hat X_{T+h|T}$ pour $h\geq 2$~? \question{3} Pour la marche aléatoire
+$X_t=X_{t-1}+\varepsilon_t$, calculer $\hat X_{T+h|T}$ et
+$\Var[e_{T+h|T}]$. Comparer avec la question~1.
+
+\bigskip
+
+\exercice[O][1]\label{ex:agregation} \textbf{Un AR(1) observé avec un bruit.}
+Soit $X_t = \phi X_{t-1}+\varepsilon_t$ un AR(1) stationnaire, et
+$u_t\sim\BB{0}{\sigma_u^2}$ un bruit blanc non corrélé avec $\{\varepsilon_t\}$.
+On observe $Y_t = X_t + u_t$. \question{1} Calculer la fonction
+d'autocovariance de $Y_t$. \question{2} Montrer que $(1-\phi L)Y_t$ est un
+MA(1), et en déduire que $Y_t$ est un ARMA(1,1). \question{3} Application~:
+$\phi=0{,}8$, $\sigma^2=1$, $\sigma_u^2=1$. Calculer le paramètre $\theta$ (de
+la représentation inversible) et la variance de l'innovation de $Y_t$.
+\question{4} Sans calcul, quel est le processus suivi par la somme de deux
+AR(1) indépendants de paramètres différents~? \question{5} On retrouvera ce
+modèle au chapitre~IV~: lequel~?
+
+\bigskip
+
+%==============================================================================
+\section*{Chapitre III~-- Estimation et diagnostic}
+%==============================================================================
+
+\exercice[E][0]\label{ex:vrais-ar1} Soit un processus AR(1) gaussien avec
+constante, $X_t = c+\phi X_{t-1}+\varepsilon_t$, avec $|\phi|<1$ et
+$\varepsilon_t\sim\normal{0}{\sigma^2}$ iid. On observe $X_1,\dots,X_T$.
+\question{1} Écrire la vraisemblance conditionnelle à la première observation,
+et déterminer les estimateurs du maximum de vraisemblance de $c$, $\phi$ et
+$\sigma^2$ sur la base de cette expression. Quel lien y a-t-il avec les MCO~?
+\question{2} L'estimateur de $\phi$ est-il sans biais~? Pourquoi~?
+\question{3} Écrire la vraisemblance exacte. Est-il possible d'obtenir une
+expression analytique de l'estimateur du maximum de vraisemblance sur la base
+de cette expression~? \question{4} Les deux estimateurs ont-ils la même
+distribution asymptotique~?
+
+\bigskip
+
+\exercice[E][1]\label{ex:vrais-ma1} Donner l'expression des vraisemblances
+exacte et conditionnelle d'un processus MA(1) gaussien d'espérance nulle,
+$X_t = \varepsilon_t+\theta\varepsilon_{t-1}$. On notera $\mathbf
+X=(X_1,\dots,X_T)'$. \question{1} Calculer la matrice de variance $\Omega$ de
+$\mathbf X$ et écrire la vraisemblance exacte. \question{2} Sous l'hypothèse
+$\varepsilon_0=0$, montrer que l'on peut calculer récursivement les
+$\varepsilon_t$ à partir des $X_t$, et écrire la vraisemblance conditionnelle.
+\question{3} Pourquoi cette approximation est-elle mauvaise quand $|\theta|$
+est proche de 1~?
+
+\bigskip
+
+\exercice[C][1]\label{ex:fisher-ar1} On reprend l'AR(1) gaussien sans
+constante, $X_t=\phi X_{t-1}+\varepsilon_t$, et sa vraisemblance
+conditionnelle. \question{1} Calculer la matrice d'information de Fisher pour
+$(\phi,\sigma^2)$. \question{2} En déduire que
+$\sqrt T(\hat\phi-\phi)\dlim\normal{0}{1-\phi^2}$. Pourquoi la précision
+augmente-t-elle avec $|\phi|$~? \question{3} Application~: avec $T=100$ et
+$\hat\phi=0{,}7$, donner un intervalle de confiance à 95\,\% pour $\phi$.
+\question{4} Que se passe-t-il lorsque $\phi=1$~?
+
+\bigskip
+
+\exercice[C][1][S]\label{ex:biais-ar1} \textbf{Le biais de l'estimateur de
+l'AR(1).} On simule $N=10\,000$ trajectoires d'un AR(1) gaussien
+stationnaire $X_t=\phi X_{t-1}+\varepsilon_t$, et l'on estime $\phi$ par les
+MCO dans une régression avec constante. \question{1} Pour $\phi\in\{0;\,0{,}5;\,0{,}9\}$
+et $T\in\{25, 50, 100, 200\}$, calculer le biais moyen
+$\E[\hat\phi]-\phi$. \question{2} Le comparer à l'approximation
+$-(1+3\phi)/T$. \question{3} Commenter~: pourquoi le biais est-il plus fort
+lorsque $\phi$ est proche de 1~?
+
+\bigskip
+
+\exercice[E][0]\label{ex:aic} On a estimé plusieurs modèles par maximum de
+vraisemblance sur une série de $T=150$ observations (tous les modèles
+comprennent une constante). Les log-vraisemblances maximisées sont~:
+\begin{center}
+\begin{tabular}{lccccc}
+  Modèle & AR(1) & AR(2) & MA(2) & ARMA(1,1) & ARMA(2,1)\\
+  \hline
+  $\mathcal L(\hat{\bm\beta})$ & $-221{,}4$ & $-215{,}2$ & $-218{,}9$ & $-214{,}8$ & $-212{,}6$
+\end{tabular}
+\end{center}
+\question{1} Calculer les critères AIC et BIC de chaque modèle (on comptera
+la variance du bruit parmi les paramètres). \question{2} Quel modèle chaque
+critère retient-il~? \question{3} Pourquoi les deux critères peuvent-ils ne
+pas retenir le même modèle~? Lequel privilégier si l'objectif est la
+prévision~?
+
+\bigskip
+
+\exercice[E][0]\label{ex:ljung-box} On a estimé un ARMA(1,1) sur $T=200$
+observations. Les dix premières autocorrélations empiriques des résidus sont~:
+\begin{center}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcccccccccc}
+  $h$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+  \hline
+  $\hat\rho_{\hat\varepsilon}(h)$ & $0{,}02$ & $-0{,}05$ & $0{,}16$ & $0{,}04$ & $-0{,}03$ & $0{,}12$ & $0{,}01$ & $-0{,}06$ & $0{,}13$ & $0{,}02$
+\end{tabular}
+\end{center}
+\question{1} Une de ces autocorrélations est-elle, prise isolément,
+significativement différente de zéro au seuil de 5\,\% (bande
+$\pm1{,}96/\sqrt T$)~? \question{2} Calculer
+la statistique de Ljung-Box $Q(10)$. Quel est son nombre de degrés de
+liberté~? Conclure au seuil de 5\,\% (le quantile à 95\,\% d'un $\chi^2(8)$ vaut
+$15{,}51$). \question{3} La série est mensuelle, et les autocorrélations les plus
+fortes sont aux retards 3, 6 et 9. Qu'est-ce que cela suggère~?
+
+\bigskip
+
+\exercice[C][1]\label{ex:bartlett} La formule de Bartlett donne la variance
+asymptotique des autocorrélations empiriques d'un processus linéaire~:
+\[
+  T\,\Var[\hat\rho(h)] \approx \sum_{k\in\Z}
+  \left[\rho(k)^2 + \rho(k+h)\rho(k-h) + 2\rho(h)^2\rho(k)^2 - 4\rho(h)\rho(k)\rho(k-h)\right]
+\]
+\question{1} Que vaut $\Var[\hat\rho(h)]$ pour un bruit blanc~? \question{2}
+Pour un MA($q$), montrer que $T\,\Var[\hat\rho(h)]\approx 1+2\sum_{k=1}^q\rho(k)^2$
+pour $h>q$. \question{3} Application~: on observe sur $T=100$ observations
+$\hat\rho(1)=0{,}45$ et $\hat\rho(2)=0{,}21$. Faut-il rejeter l'hypothèse d'un
+MA(1)~? Comparer avec la conclusion que l'on tirerait des bandes
+$\pm 1{,}96/\sqrt T$.
+
+\bigskip
+
+\exercice[O][1][S]\label{ex:avertissement-ru} \textbf{Un avertissement.} On
+simule une marche aléatoire $X_t=X_{t-1}+\varepsilon_t$, $X_0=0$,
+$\varepsilon_t\sim\normal{0}{1}$, et l'on estime $X_t = c+\phi X_{t-1}+e_t$ par
+les MCO. \question{1} Avec $T=200$ et $N=10\,000$ réplications, représenter
+l'histogramme de $\hat\phi$ et celui de la statistique de Student
+$(\hat\phi-1)/\widehat{\mathrm{se}}(\hat\phi)$. \question{2} Calculer la
+proportion de rejets de $H_0:\phi=1$ contre $\phi<1$ au seuil nominal de 5\,\%
+avec le quantile de la loi normale. \question{3} Quel est le quantile à 5\,\%
+de la distribution simulée~? Ce problème est l'objet du chapitre~V.
+
+\bigskip
+
+\exercice[O][1][D]\label{ex:inflation} \textbf{Modéliser l'inflation
+américaine.} On utilise la série \texttt{infl} (taux d'inflation trimestriel
+annualisé) du jeu \texttt{macrodata}. \question{1} Représenter la série, ses
+autocorrélations et ses autocorrélations partielles. Quels modèles ARMA ces
+graphiques suggèrent-ils~? \question{2} Estimer les modèles ARMA($p$,$q$)
+pour $p\leq 3$ et $q\leq 2$, et sélectionner un modèle avec l'AIC et le BIC.
+On examinera les racines des polynômes des modèles retenus avant de conclure.
+\question{3} Pour le modèle retenu, examiner les résidus~: autocorrélations,
+statistique de Ljung-Box, normalité. \question{4} Les racines du polynôme
+autorégressif estimé sont-elles loin du cercle unité~? Qu'en conclure~?
+
+\bigskip
+
+%==============================================================================
+\section*{Chapitre IV~-- Modèles état-mesure et filtre de Kalman}
+%==============================================================================
+
+\exercice[E][0]\label{ex:etat-mesure} Écrire une représentation état-mesure
+(préciser l'état $\bm\alpha_t$ et les matrices $\bm Z$, $\bm G$, $\bm R$,
+$\bm H$, $\bm Q$) pour les processus suivants~:
+\begin{enumerate}[label=(\alph*)]
+\item l'AR(2) $X_t=\phi_1X_{t-1}+\phi_2X_{t-2}+\varepsilon_t$~;
+\item le MA(1) $X_t=\varepsilon_t+\theta\varepsilon_{t-1}$~;
+\item l'ARMA(1,1) $X_t=\phi X_{t-1}+\varepsilon_t+\theta\varepsilon_{t-1}$~;
+\item l'AR(1) observé avec une erreur de mesure de
+  l'exercice~\ref{ex:agregation}.
+\end{enumerate}
+La représentation est-elle unique~?
+
+\bigskip
+
+\exercice[E][1]\label{ex:niveau-local} \textbf{Le modèle de niveau local.}
+Soit $y_t=\mu_t+\varepsilon_t$ et $\mu_t=\mu_{t-1}+\eta_t$, avec
+$\varepsilon_t\sim\normal{0}{\sigma_\varepsilon^2}$ et
+$\eta_t\sim\normal{0}{\sigma_\eta^2}$ indépendants. On note
+$q=\sigma_\eta^2/\sigma_\varepsilon^2$ le rapport signal sur bruit.
+\question{1} Écrire les équations du filtre de Kalman pour ce modèle (elles
+sont scalaires). \question{2} Montrer que $p_t = P_{t|t-1}$ vérifie la
+récurrence
+\[
+  p_{t+1} = \frac{p_t\,\sigma_\varepsilon^2}{p_t+\sigma_\varepsilon^2} + \sigma_\eta^2
+\]
+\question{3} En déduire la limite $\bar p$ de $p_t$ (équation de Riccati
+stationnaire) et le gain de Kalman limite $\bar k$, en fonction de $q$.
+\question{4} Montrer qu'en régime stationnaire la prévision
+$a_{t+1|t}$ est une moyenne pondérée de $y_t$ et de $a_{t|t-1}$~: c'est le
+lissage exponentiel. Comment le poids dépend-il de $q$~? Interpréter les cas
+$q\to 0$ et $q\to\infty$. \question{5} Montrer que $\Delta y_t$ est un MA(1),
+et relier son paramètre au gain $\bar k$.
+
+\bigskip
+
+\exercice[C][1]\label{ex:vrais-kalman} On représente l'AR(1)
+$X_t=\phi X_{t-1}+\varepsilon_t$ sous forme état-mesure avec
+$\alpha_t=X_t$, $Z=1$, $H=0$, $G=\phi$, $Q=\sigma^2$, initialisé par la loi
+stationnaire. \question{1} Dérouler le filtre de Kalman~: calculer $v_t$ et
+$F_t$ pour $t=1$ puis pour $t\geq 2$. \question{2} En déduire la
+log-vraisemblance par la décomposition en erreurs de prévision, et vérifier
+que l'on retrouve la vraisemblance exacte de l'exercice~\ref{ex:vrais-ar1}
+(avec $c=0$).
+
+\bigskip
+
+\exercice[C][1]\label{ex:manquante} On reprend le modèle de niveau local, et
+l'on suppose que l'observation $y_s$ est manquante, avec $s<T$. \question{1} Comment
+adapter l'étape de mise à jour du filtre à la date $s$~? Que deviennent
+$a_{s|s}$ et $P_{s|s}$~? \question{2} Comparer $P_{s+1|s}$ avec sa valeur
+lorsque $y_s$ est observée. \question{3} Le lisseur donne une estimation
+$a_{s|T}$ de $\mu_s$~: pourquoi est-elle plus précise que $a_{s|s-1}$~?
+
+\bigskip
+
+\exercice[C][1]\label{ex:lisseur} On considère le modèle de niveau local sur
+deux périodes, avec $\mu_0\sim\normal{0}{\sigma_\eta^2}$ (c'est-à-dire
+$a_{0|0}=0$ et $P_{0|0}=\sigma_\eta^2$) et $\sigma_\varepsilon^2=\sigma_\eta^2=1$. On observe $y_1$ et $y_2$.
+\question{1} Calculer $a_{1|1}$, $P_{1|1}$, $a_{2|1}$, $P_{2|1}$, $a_{2|2}$
+et $P_{2|2}$. \question{2} Appliquer le lisseur pour obtenir $a_{1|2}$ et
+$P_{1|2}$. \question{3} Vérifier le résultat en calculant directement
+$\E[\mu_1\,|\,y_1,y_2]$ par les formules de la loi normale conditionnelle.
+
+\bigskip
+
+\exercice[O][1][S]\label{ex:kalman-simulation} Simuler $T=200$ observations du
+modèle de niveau local avec $\sigma_\varepsilon^2=1$ et $\sigma_\eta^2=0{,}1$.
+\question{1} Programmer le filtre et le lisseur de Kalman (avec une initialisation
+diffuse, $P_{0|0}$ très grand), et représenter
+sur un même graphique $y_t$, $\mu_t$, $a_{t|t}$ et $a_{t|T}$. \question{2}
+Comparer les erreurs quadratiques moyennes de $a_{t|t}$ et de $a_{t|T}$.
+\question{3} Estimer $\sigma_\varepsilon^2$ et $\sigma_\eta^2$ par maximum de
+vraisemblance.
+
+\bigskip
+
+\exercice[O][2]\label{ex:hp} \textbf{Le filtre de Hodrick-Prescott.} Le
+filtre HP décompose une série en une tendance $\tau_t$ et un cycle
+$c_t=y_t-\tau_t$ en minimisant
+\[
+  \sum_{t=1}^T(y_t-\tau_t)^2 + \lambda\sum_{t=3}^T(\Delta^2\tau_t)^2
+\]
+\question{1} On considère le modèle $y_t=\tau_t+c_t$, $\Delta^2\tau_t=\eta_t$,
+avec $c_t\sim\normal{0}{\sigma_c^2}$ et $\eta_t\sim\normal{0}{\sigma_\eta^2}$
+indépendants. Écrire une représentation état-mesure de ce modèle.
+\question{2} Écrire la log-vraisemblance jointe de $(y_t,\tau_t)_{t}$, en
+traitant $\tau_1$ et $\tau_2$ comme des paramètres (ou, ce qui revient au
+même, en leur donnant une loi a priori diffuse). En déduire que la tendance
+HP est la sortie du lisseur de Kalman initialisé de façon diffuse, lorsque
+$\lambda=\sigma_c^2/\sigma_\eta^2$. \question{3} Que suppose implicitement
+le choix usuel $\lambda=1\,600$ sur données trimestrielles~?
+
+\bigskip
+
+%==============================================================================
+\section*{Chapitre V~-- Processus non stationnaires}
+%==============================================================================
+
+\exercice[E][0]\label{ex:marche-aleatoire} Soit la marche aléatoire
+$X_t=X_{t-1}+\varepsilon_t$ pour $t\geq 1$, avec $X_0=0$. \question{1}
+Calculer $\E[X_t]$, $\Var[X_t]$ et $\Cov(X_t,X_s)$ pour $t,s\geq 1$.
+\question{2} Calculer $\Corr(X_t,X_{t+h})$ pour $h\geq 0$. Que se passe-t-il
+quand $t\to\infty$ à $h$ fixé~? \question{3} En quoi ces résultats
+expliquent-ils l'allure des autocorrélations empiriques d'une marche
+aléatoire~? \question{4} Avec une dérive, $X_t=\delta+X_{t-1}+\varepsilon_t$,
+écrire $X_t$ comme la somme d'une tendance déterministe et d'une tendance
+stochastique.
+
+\bigskip
+
+\exercice[E][1]\label{ex:brownien} Soit $W$ un mouvement brownien standard
+sur $[0,1]$. \question{1} Montrer que $\Cov(W(r),W(s))=\min(r,s)$.
+\question{2} Soit $c>0$. Montrer que $r\mapsto c^{-1/2}W(cr)$, définie sur
+$[0,1/c]$, a les mêmes propriétés que $W$ (autosimilarité). \question{3} Le
+pont brownien est défini par $V(r)=W(r)-rW(1)$. Calculer $\Var[V(r)]$ et
+$\Cov(V(r),V(s))$, et vérifier que $V(0)=V(1)=0$. \question{4} Montrer que
+$\int_0^1W(r)\,dr$ est une variable gaussienne centrée de variance $1/3$.
+On pourra écrire $\int_0^1W(r)\,dr=\int_0^1(1-s)\,dW(s)$, ou calculer
+$\int_0^1\!\int_0^1\min(r,s)\,dr\,ds$.
+
+\bigskip
+
+\exercice[E][1]\label{ex:lois-limites} Soit la marche aléatoire
+$X_t=X_{t-1}+\varepsilon_t$, $X_0=0$, $\varepsilon_t\sim\iid{0}{\sigma^2}$. On
+admet le théorème central limite fonctionnel et le théorème de l'application
+continue. \question{1} Montrer que
+$X_t^2=X_{t-1}^2+2X_{t-1}\varepsilon_t+\varepsilon_t^2$ et en déduire
+\[
+  \frac{1}{T}\sum_{t=1}^TX_{t-1}\varepsilon_t \dlim \frac{\sigma^2}{2}\left(W(1)^2-1\right)
+\]
+\question{2} Montrer que
+$T^{-3/2}\sum_{t=1}^TX_{t-1}\dlim\sigma\int_0^1W(r)\,dr$ et que
+$T^{-2}\sum_{t=1}^TX_{t-1}^2\dlim\sigma^2\int_0^1W(r)^2\,dr$. \question{3} En
+déduire la loi limite de $T(\hat\phi-1)$, où $\hat\phi$ est l'estimateur des
+MCO dans la régression sans constante de $X_t$ sur $X_{t-1}$. \question{4}
+Sachant que $\Pr\{W(1)^2<1\}\approx 0{,}68$, que peut-on dire du signe de
+$\hat\phi-1$~? Relier ce résultat au biais de
+l'exercice~\ref{ex:biais-ar1}. \question{5} Pourquoi dit-on que $\hat\phi$ est
+\emph{superconvergent}~?
+
+\bigskip
+
+\exercice[E][2][S]\label{ex:r2-fallacieux} \textbf{La distribution du $R^2$
+d'une régression fallacieuse.} Soient deux marches aléatoires
+indépendantes~:
+\[
+  X_t = X_{t-1}+u_t,\qquad Y_t=Y_{t-1}+v_t,\qquad X_0=Y_0=0
+\]
+avec $u_t\sim\iid{0}{\sigma_X^2}$ et $v_t\sim\iid{0}{\sigma_Y^2}$ indépendants.
+On estime par les MCO la régression $Y_t=a+bX_t+e_t$, $t=1,\dots,T$. On note
+$\bar X$ et $\bar Y$ les moyennes empiriques, et
+\[
+  S_{XX}=\sum_{t=1}^T(X_t-\bar X)^2,\qquad
+  S_{YY}=\sum_{t=1}^T(Y_t-\bar Y)^2,\qquad
+  S_{XY}=\sum_{t=1}^T(X_t-\bar X)(Y_t-\bar Y)
+\]
+\question{1} Montrer que $\hat b=S_{XY}/S_{XX}$ et que le coefficient de
+détermination est le carré du coefficient de corrélation empirique~:
+\[
+  R^2 = \frac{S_{XY}^2}{S_{XX}\,S_{YY}}
+\]
+\question{2} On admet que, $W_X$ et $W_Y$ désignant deux mouvements
+browniens standard indépendants, les convergences suivantes ont lieu
+conjointement~:
+\begin{gather*}
+  T^{-3/2}\sum_{t=1}^TX_t\dlim\sigma_X\!\int_0^1W_X(r)\,dr,\qquad
+  T^{-2}\sum_{t=1}^TX_t^2\dlim\sigma_X^2\!\int_0^1W_X(r)^2\,dr,\\
+  T^{-2}\sum_{t=1}^TX_tY_t\dlim\sigma_X\sigma_Y\!\int_0^1W_X(r)W_Y(r)\,dr
+\end{gather*}
+(et de même pour $Y$). Soit $\underline W(r)=W(r)-\int_0^1W(s)\,ds$ le
+brownien centré. Montrer que
+\[
+  T^{-2}S_{XX}\dlim\sigma_X^2\int_0^1\underline W_X(r)^2\,dr,
+  \qquad
+  T^{-2}S_{XY}\dlim\sigma_X\sigma_Y\int_0^1\underline W_X(r)\underline W_Y(r)\,dr
+\]
+\question{3} En déduire que $R^2\dlim\zeta$, avec
+\[
+  \zeta = \frac{\left(\int_0^1\underline W_X\underline W_Y\right)^2}
+  {\int_0^1\underline W_X^2\,\int_0^1\underline W_Y^2}
+\]
+\question{4} Commenter~: la limite dépend-elle de $\sigma_X$, de $\sigma_Y$,
+de $T$~? Montrer que $0\leq\zeta\leq 1$. Le $R^2$ converge-t-il en
+probabilité~? \question{5} Comparer avec le cas où $X_t$ et $Y_t$ sont deux
+suites iid indépendantes~: montrer que $R^2\plim 0$ et que $TR^2\dlim\chi^2(1)$.
+D'où vient la différence~? \question{6} Simuler $N=10\,000$ réalisations de
+$R^2$ pour $T=100$ et pour $T=1\,000$. Représenter les deux histogrammes,
+calculer la moyenne, la médiane, les quantiles à 90\,\% et 95\,\% et
+$\Pr\{R^2>0{,}5\}$. Les deux distributions sont-elles proches~? Que
+conclure sur l'usage du $R^2$ comme mesure de la qualité d'une régression
+entre séries intégrées~? \question{7} Reprendre la simulation avec deux AR(1)
+stationnaires indépendants de paramètre $\phi=0{,}95$, pour $T=100$,
+$1\,000$ et $10\,000$. Commenter.
+
+\bigskip
+
+\exercice[C][1]\label{ex:tendances} \textbf{Tendance déterministe ou
+stochastique~?} \question{1} Soit $X_t=a+bt+\varepsilon_t$. Montrer que
+$\Delta X_t$ est un MA(1) non inversible. Quelle conséquence pour
+l'estimation d'un modèle ARMA sur $\Delta X_t$~? \question{2} Soit
+$X_t=\delta+X_{t-1}+\varepsilon_t$, $X_0=0$. On régresse $X_t$ sur une
+constante et une tendance $t$. Les résidus $X_t-\hat a-\hat bt$ sont-ils
+stationnaires~? \question{3} Comment choisir entre différencier une série et
+lui retirer une tendance déterministe~? Quel test du cours permet de
+trancher~?
+
+\bigskip
+
+\exercice[C][1]\label{ex:variance-lt} \textbf{Variance de long terme.} On
+rappelle que $\lambda^2=\sum_{h=-\infty}^\infty\gamma(h)=g(1)=2\pi f(0)$.
+\question{1} Calculer $\lambda^2$ pour un MA(1), un AR(1) et un ARMA(1,1).
+Comparer à $\gamma(0)$, et interpréter le cas $\theta=-1$ du MA(1).
+\question{2} Montrer que $\Var\left[T^{-1/2}\sum_{t=1}^TX_t\right]\to\lambda^2$
+quand $T\to\infty$. \question{3} L'estimateur tronqué
+$\hat\gamma(0)+2\sum_{h=1}^\ell\hat\gamma(h)$ peut être négatif~: le vérifier
+avec $\ell=2$, $\hat\rho(1)=\hat\rho(2)=-0{,}3$. Calculer l'estimateur de
+Newey-West avec les poids de Bartlett $1-h/(\ell+1)$ sur le même exemple.
+\question{4} Montrer qu'avec les poids de Bartlett et $\ell=1$, l'estimateur
+est toujours positif. \textit{(Plus difficile~: montrer qu'il l'est pour tout
+$\ell$.)}
+
+\bigskip
+
+\exercice[C][2]\label{ex:kpss} \textbf{La statistique KPSS.} Sous $H_0$, on
+observe $X_t=\mu+u_t$, où $\{u_t\}$ est stationnaire de variance de long terme
+$\lambda^2$. On note $\hat u_t=X_t-\bar X$, $S_t=\sum_{s=1}^t\hat u_s$, et
+\[
+  \eta = \frac{1}{\hat\lambda^2\,T^2}\sum_{t=1}^TS_t^2
+\]
+\question{1} Montrer que $T^{-1/2}S_{\lfloor Tr\rfloor}\Rightarrow\lambda V(r)$,
+où $V$ est le pont brownien de l'exercice~\ref{ex:brownien}. \question{2} En
+déduire que $\eta\dlim\int_0^1V(r)^2\,dr$ si $\hat\lambda^2\plim\lambda^2$.
+\question{3} Calculer l'espérance de la loi limite. La comparer à la valeur
+critique à 5\,\%, $0{,}463$. \question{4} Sous l'alternative, $X_t$ est une
+marche aléatoire. Montrer que $T^{-2}\sum S_t^2$ diverge et que, si
+$\hat\lambda^2$ est calculé avec $\ell$ retards, $\eta$ est d'ordre $T/\ell$.
+Pourquoi faut-il que $\ell/T\to 0$~?
+
+\bigskip
+
+\exercice[E][1]\label{ex:ecm} \textbf{Cointégration et modèle à correction
+d'erreur.} Soient
+\[
+  X_t = X_{t-1}+\eta_t,\qquad Y_t=\beta X_t+u_t,\qquad u_t=\rho u_{t-1}+e_t
+\]
+avec $\beta\neq0$, $|\rho|<1$, $X_0=0$, $\{u_t\}$ stationnaire, et $\eta_t$
+et $e_t$ deux bruits blancs indépendants.
+\question{1} Montrer que $X_t$ et $Y_t$ sont intégrés d'ordre 1 et
+cointégrés. Quel est le vecteur de cointégration~? \question{2} Montrer que
+\[
+  \Delta Y_t = (\rho-1)\left(Y_{t-1}-\beta X_{t-1}\right) + \beta\,\Delta X_t + e_t
+\]
+Interpréter chacun des termes. Quel est le signe du coefficient de rappel~?
+Que se passe-t-il si $\rho=1$~? \question{3} On estime $\beta$ par les MCO
+dans la régression de $Y_t$ sur $X_t$ (sans constante). Écrire
+$T(\hat\beta-\beta)$ comme un rapport et montrer que le dénominateur est
+d'ordre $T^2$ et le numérateur d'ordre $T$. Conclure.
+
+\bigskip
+
+\exercice[O][1][D]\label{ex:engle-granger} \textbf{Consommation et revenu
+disponible.} On utilise les séries \texttt{realcons} et \texttt{realdpi} du
+jeu \texttt{macrodata}, en logarithmes. \question{1} Représenter les deux
+séries. Tester la présence d'une racine unitaire dans chacune (ADF et KPSS).
+\question{2} Estimer la relation de long terme
+$\log C_t=a+b\log R_t+u_t$ par les MCO. Tester la stationnarité des résidus
+avec la valeur critique d'Engle-Granger ($-3{,}34$ à 5\,\% pour deux
+variables). Le résultat dépend-il du nombre de retards de la régression de
+test~? Les résidus de cette régression sont-ils un bruit blanc~?
+\question{3} Estimer le modèle à correction d'erreur
+$\Delta\log C_t = c + \alpha\hat u_{t-1} + \delta\,\Delta\log R_t + e_t$.
+Interpréter $\hat\alpha$ et $\hat\delta$. Que vaut l'inférence sur $\alpha$
+si la cointégration n'est pas établie~? \question{4} Quelle part d'un écart
+à la relation de long terme est résorbée en un an~?
+
+\end{document}
