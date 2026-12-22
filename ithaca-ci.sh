@@ -23,6 +23,7 @@ cp cours/chapitre-4.pdf "$TARGET/"
 cp cours/chapitre-5.pdf "$TARGET/"
 
 cp td/fiche-exercices.pdf "$TARGET/"
+cp td/correction-exercices.pdf "$TARGET/"
 
 # Sujets commités avant l'épreuve : construits, mais pas mis en ligne. Indiquer
 # le nom sans extension (p. ex. « partiel-05-2027 ») et vider cette liste une

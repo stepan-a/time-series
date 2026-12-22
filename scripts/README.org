@@ -37,3 +37,26 @@ python3 chapitre-5-brownien.py
 #+end_src
 
 Dépendances : =numpy=, =scipy= et =statsmodels=.
+
+* Scripts des exercices
+
+Le sous-répertoire =exercices/= contient les scripts des exercices de
+simulation et sur données réelles de la fiche (=td/fiche-exercices.tex=). Les
+éléments de correction (=td/correction-exercices.tex=) en recopient les
+chiffres. Chaque script porte le nom du label de l'exercice, sans le préfixe
+=ex:=. Les graines sont fixées, et les données réelles sont celles du jeu
+=macrodata= distribué avec =statsmodels=.
+
+| Script                            | Chapitre | Exercice                                              |
+|-----------------------------------+----------+-------------------------------------------------------|
+| =exercices/acf-bb.py=             |        1 | Autocorrélations empiriques d'un bruit blanc          |
+| =exercices/biais-ar1.py=          |        3 | Biais de l'estimateur de l'AR(1)                      |
+| =exercices/avertissement-ru.py=   |        3 | Statistique de Student quand φ = 1                    |
+| =exercices/inflation.py=          |        3 | Modélisation ARMA de l'inflation américaine           |
+| =exercices/kalman-simulation.py=  |        4 | Filtre et lisseur de Kalman du modèle de niveau local |
+| =exercices/r2-fallacieux.py=      |        5 | Distribution du R² d'une régression fallacieuse       |
+| =exercices/engle-granger.py=      |        5 | Consommation et revenu disponible : Engle-Granger     |
+
+Les scripts qui produisent une figure l'écrivent dans =/tmp= ou l'affichent
+(voir leur documentation) ; rien n'est écrit dans le dépôt.
+
