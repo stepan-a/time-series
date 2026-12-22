@@ -22,11 +22,11 @@
 
 \begin{frame}{Définition d'un processus stochastique}
 
+\begin{definition}[Processus stochastique]
+Un \textbf{processus stochastique} est une suite de variables aléatoires réelles $\{X_t\}_{t \in \Z}$. Une \textbf{série temporelle} est une réalisation d'un processus stochastique.
+\end{definition}
+
 \begin{itemize}
-
-\item Un \textbf{processus stochastique} est une suite de variables aléatoires réelles $\{X_t\}_{t \in \Z}$.\newline
-
-\item Une \textbf{série temporelle} est une réalisation d'un processus stochastique.\newline
 
 \item Pour caractériser complètement un processus stochastique, il faut spécifier la distribution jointe de $(X_{t_1}, X_{t_2}, \ldots, X_{t_n})$ pour tout $(t_1, t_2, \ldots, t_n) \in \Z^n$ et pour tout $n \in \N$, avec $t_i \neq t_j$ pour tout $i \neq j$.\newline
 
@@ -99,9 +99,11 @@
 
 \begin{frame}{Définition de la stationnarité (au sens strict)}
 
-\begin{itemize}
+\begin{definition}[Stationnarité stricte]
+Le processus stochastique $(X_t, t \in \Z)$ est \textbf{stationnaire} si et seulement si la distribution jointe de $(X_{t_1}, X_{t_2}, \ldots, X_{t_n})$ est identique à la distribution jointe de $(X_{t_1+h}, X_{t_2+h}, \ldots, X_{t_n+h})$ pour tout $(t_1, t_2, \ldots, t_n) \in \Z^n$, pour tout $n \in \N$, pour tout $h \in \Z$, avec $t_i \neq t_j$ pour $i \neq j$.
+\end{definition}
 
-\item Le processus stochastique $(X_t, t \in \Z)$ est \textbf{stationnaire} si et seulement si la distribution jointe de $(X_{t_1}, X_{t_2}, \ldots, X_{t_n})$ est identique à la distribution jointe de $(X_{t_1+h}, X_{t_2+h}, \ldots, X_{t_n+h})$ pour tout $(t_1, t_2, \ldots, t_n) \in \Z^n$, pour tout $n \in \N$, pour tout $h \in \Z$, avec $t_i \neq t_j$ pour $i \neq j$.\newline
+\begin{itemize}
 
 \item La distribution jointe est \textbf{invariante dans le temps}.\newline
 
@@ -113,18 +115,20 @@
 
 \begin{frame}{Stationnarité au second ordre}
 
-\begin{itemize}
+\begin{definition}[Stationnarité au second ordre]
+Le processus stochastique $(X_t, t \in \Z)$ est dit \textbf{stationnaire au second ordre} si et seulement si ses moments d'ordre 1 et 2 sont invariants :
+\[
+\E[X_t] = \mu \quad \forall t
+\]
+\[
+\Var[X_t] = \gamma(0) \quad \forall t
+\]
+\[
+\Cov(X_t, X_s) = \gamma(t-s)
+\]
+\end{definition}
 
-\item Le processus stochastique $(X_t, t \in \Z)$ est dit \textbf{stationnaire au second ordre} si et seulement si ses moments d'ordre 1 et 2 sont invariants :
-  \[
-  \E[X_t] = \mu \quad \forall t
-  \]
-  \[
-  \Var[X_t] = \gamma(0) \quad \forall t
-  \]
-  \[
-  \Cov(X_t, X_s) = \gamma(t-s)
-  \]\newline
+\begin{itemize}
 
 \item Un processus stochastique $(X_t, t \in \Z)$ stationnaire au second ordre appartient à l'espace des variables aléatoires de carré intégrable $(L_2)$. La norme dans cet espace est définie par :
   \[
@@ -261,13 +265,15 @@
 
 \begin{frame}{Condition suffisante de convergence}
 
-\begin{itemize}
+\begin{proposition}
+Si la fonction d'autocovariance est \textbf{absolument sommable} :
+\[
+\sum_{h=-\infty}^{+\infty} |\gamma(h)| < +\infty
+\]
+alors $\Var[\bar{X}_n] \to 0$ quand $n \to \infty$.
+\end{proposition}
 
-\item Si la fonction d'autocovariance est \textbf{absolument sommable} :
-  \[
-  \sum_{h=-\infty}^{+\infty} |\gamma(h)| < +\infty
-  \]
-  alors $\Var[\bar{X}_n] \to 0$ quand $n \to \infty$.\newline
+\begin{itemize}
 
 \item Démonstration : Si $\sum_{h} |\gamma(h)| < \infty$, alors :
   \[
@@ -308,27 +314,28 @@
 
 \begin{frame}{Fonction d'autocovariance}
 
-\begin{itemize}
+\begin{definition}[Fonction d'autocovariance]
+On note $\gamma : \Z \to \R$, $h \mapsto \gamma(h)$ la \textbf{fonction d'autocovariance} d'un processus stochastique stationnaire au second ordre.
+\end{definition}
 
-\item On note $\gamma : \Z \to \R$, $h \mapsto \gamma(h)$ la \textbf{fonction d'autocovariance} d'un processus stochastique stationnaire au second ordre.\newline
-
-\item Propriétés :
-  \begin{enumerate}
-    \item $\gamma(0) = \Var[X_t] \geq 0$\newline
-    \item $\gamma(h) = \gamma(-h)$ \quad (parité)\newline
-    \item $|\gamma(h)| \leq \gamma(0)$ \quad pour tout $h$\newline
-    \item $\gamma$ est une fonction \textbf{positive} (au sens de la positivité définie)
-  \end{enumerate}
-
-\end{itemize}
+\begin{proposition}
+\begin{enumerate}
+  \item $\gamma(0) = \Var[X_t] \geq 0$
+  \item $\gamma(h) = \gamma(-h)$ \quad (parité)
+  \item $|\gamma(h)| \leq \gamma(0)$ \quad pour tout $h$
+  \item $\gamma$ est une fonction \textbf{positive} (au sens de la positivité définie)
+\end{enumerate}
+\end{proposition}
 
 \end{frame}
 
 \begin{frame}{Démonstration de la parité}
 
-\begin{itemize}
+\begin{proposition}[Parité]
+$\gamma(h) = \gamma(-h)$.
+\end{proposition}
 
-\item \textbf{Propriété :} $\gamma(h) = \gamma(-h)$.\newline
+\begin{itemize}
 
 \item Démonstration : Il suffit de remarquer que
   \begin{align*}
@@ -344,12 +351,14 @@
 
 \begin{frame}{Inégalité de Cauchy-Schwarz pour la covariance (1/2)}
 
-\begin{itemize}
+\begin{lemma}[Cauchy-Schwarz]
+Pour deux variables aléatoires $U$ et $V$ de carré intégrable :
+\[
+|\Cov(U, V)| \leq \sqrt{\Var(U)} \cdot \sqrt{\Var(V)}
+\]
+\end{lemma}
 
-\item Pour deux variables aléatoires $U$ et $V$ de carré intégrable :
-  \[
-  |\Cov(U, V)| \leq \sqrt{\Var(U)} \cdot \sqrt{\Var(V)}
-  \]\newline
+\begin{itemize}
 
 \item Démonstration : Sans perte de généralité, supposons $\E[U] = \E[V] = 0$. Alors $\Cov(U,V) = \E[UV]$ et $\Var(U) = \E[U^2]$.\newline
 
@@ -392,9 +401,11 @@
 
 \begin{frame}{Démonstration de $|\gamma(h)| \leq \gamma(0)$}
 
-\begin{itemize}
+\begin{proposition}
+$|\gamma(h)| \leq \gamma(0)$ pour tout $h$.
+\end{proposition}
 
-\item \textbf{Propriété :} $|\gamma(h)| \leq \gamma(0)$ pour tout $h$.\newline
+\begin{itemize}
 
 \item Cette propriété découle de l'inégalité de Cauchy-Schwarz.\newline
 
@@ -456,19 +467,17 @@
 
 \begin{frame}{Théorème de construction}
 
-\begin{itemize}
-
-\item Si $(X_t, t \in \Z)$ est un processus stochastique stationnaire et si $(a_i)_{i \geq 0}$ est une suite de nombres réels \textbf{absolument sommable} :
-  \[
-  \sum_{i=0}^{\infty} |a_i| < +\infty
-  \]
-  alors
-  \[
-  Y_t = \sum_{i=0}^{\infty} a_i X_{t-i}
-  \]
-  définit un nouveau processus stochastique stationnaire.
-
-\end{itemize}
+\begin{theorem}
+Si $(X_t, t \in \Z)$ est un processus stochastique stationnaire et si $(a_i)_{i \geq 0}$ est une suite de nombres réels \textbf{absolument sommable} :
+\[
+\sum_{i=0}^{\infty} |a_i| < +\infty
+\]
+alors
+\[
+Y_t = \sum_{i=0}^{\infty} a_i X_{t-i}
+\]
+définit un nouveau processus stochastique stationnaire.
+\end{theorem}
 
 \end{frame}
 
@@ -517,18 +526,20 @@
 
 \begin{frame}{Bruit blanc}
 
-\begin{itemize}
+\begin{definition}[Bruit blanc]
+Un \textbf{bruit blanc} est une suite $(X_t, t \in \Z)$ de variables aléatoires \textbf{non corrélées} entre elles, avec :
+\[
+\E[X_t] = 0 \quad \forall t
+\]
+\[
+\Var[X_t] = \sigma^2 \quad \forall t
+\]
+\[
+\gamma(h) = 0 \quad \forall h \neq 0
+\]
+\end{definition}
 
-\item Un \textbf{bruit blanc} est une suite $(X_t, t \in \Z)$ de variables aléatoires \textbf{non corrélées} entre elles, avec :
-  \[
-  \E[X_t] = 0 \quad \forall t
-  \]
-  \[
-  \Var[X_t] = \sigma^2 \quad \forall t
-  \]
-  \[
-  \gamma(h) = 0 \quad \forall h \neq 0
-  \]\newline
+\begin{itemize}
 
 \item Ce processus stochastique est stationnaire au second ordre. Si les $X_t$ sont de plus indépendantes et identiquement distribuées, on parle de \textbf{bruit blanc fort}.\newline
 
@@ -540,12 +551,14 @@
 
 \begin{frame}{Définition du processus MA(1)}
 
-\begin{itemize}
+\begin{definition}[Processus MA(1)]
+Définissons un nouveau processus stochastique $(Y_t, t \in \Z)$ :
+\[
+Y_t = X_t + \theta X_{t-1}
+\]
+\end{definition}
 
-\item Définissons un nouveau processus stochastique $(Y_t, t \in \Z)$ :
-  \[
-  Y_t = X_t + \theta X_{t-1}
-  \]\newline
+\begin{itemize}
 
 \item En termes du théorème précédent : $a_0 = 1$, $a_1 = \theta$, $a_i = 0$ pour $i \notin \{0, 1\}$.\newline
 
@@ -597,18 +610,20 @@
   \gamma(h) &= \Cov(X_t + \theta X_{t-1}, X_{t-h} + \theta X_{t-h-1}) \\
   &= \Cov(X_t, X_{t-h}) + \theta \Cov(X_t, X_{t-h-1}) \\
   &\quad + \theta \Cov(X_{t-1}, X_{t-h}) + \theta^2 \Cov(X_{t-1}, X_{t-h-1})
-  \end{align*}\newline
-
-\item Au total :
-  \[
-  \gamma(h) = \begin{cases}
-  (1 + \theta^2)\sigma^2 & \text{si } h = 0 \\
-  \theta\sigma^2 & \text{si } h = \pm 1 \\
-  0 & \text{sinon}
-  \end{cases}
-  \]
+  \end{align*}
 
 \end{itemize}
+
+\begin{proposition}
+La fonction d'autocovariance du processus MA(1) est :
+\[
+\gamma(h) = \begin{cases}
+(1 + \theta^2)\sigma^2 & \text{si } h = 0 \\
+\theta\sigma^2 & \text{si } h = \pm 1 \\
+0 & \text{sinon}
+\end{cases}
+\]
+\end{proposition}
 
 \end{frame}
 
@@ -634,13 +649,15 @@
 
 \begin{frame}{Innovation d'un processus}
 
-\begin{itemize}
+\begin{definition}[Innovation]
+Si $(X_t, t \in \Z)$ est un processus stochastique stationnaire au second ordre, on définit son \textbf{innovation} par :
+\[
+\varepsilon_t = X_t - X_t^*
+\]
+où $X_t^*$ est la régression linéaire de $X_t$ sur son passé $(X_s, s < t)$.
+\end{definition}
 
-\item Si $(X_t, t \in \Z)$ est un processus stochastique stationnaire au second ordre, on définit son \textbf{innovation} par :
-  \[
-  \varepsilon_t = X_t - X_t^*
-  \]
-  où $X_t^*$ est la régression linéaire de $X_t$ sur son passé $(X_s, s < t)$.\newline
+\begin{itemize}
 
 \item $X_t^*$ est la meilleure prévision (linéaire) de $X_t$ basée sur l'ensemble d'information $I_t = \{X_{t-1}, X_{t-2}, \ldots\}$.\newline
 
@@ -652,20 +669,26 @@
 
 \end{frame}
 
-\begin{frame}{Théorème de Wold}
+\begin{frame}{Théorème de Wold (1/2)}
+
+\begin{theorem}[Wold]
+Soit $(X_t, t \in \Z)$ un processus stationnaire au second ordre, d'espérance nulle, dont l'innovation $(\varepsilon_t)$ a une variance $\sigma^2 > 0$. Alors :
+\[
+X_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j} + D_t
+\]
+où :
+\begin{itemize}
+\item $\psi_0 = 1$ et $\sum_{j=0}^{\infty} \psi_j^2 < +\infty$ ;
+\item $(\varepsilon_t)$ est un bruit blanc $\text{BB}(0, \sigma^2)$ ;
+\item $D_t$ n'est corrélé avec aucun $\varepsilon_s$, et il est \textbf{déterministe} : quel que soit $k$, il est prévisible sans erreur par une combinaison linéaire de $X_{t-k}, X_{t-k-1}, \ldots$
+\end{itemize}
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Théorème de Wold (2/2)}
 
 \begin{itemize}
-
-\item Soit $(X_t, t \in \Z)$ un processus stationnaire au second ordre, d'espérance nulle, dont l'innovation $(\varepsilon_t)$ a une variance $\sigma^2 > 0$. Alors :
-  \[
-  X_t = \sum_{j=0}^{\infty} \psi_j \varepsilon_{t-j} + D_t
-  \]
-  où :
-  \begin{itemize}
-  \item $\psi_0 = 1$ et $\sum_{j=0}^{\infty} \psi_j^2 < +\infty$ ;
-  \item $(\varepsilon_t)$ est un bruit blanc $\text{BB}(0, \sigma^2)$ ;
-  \item $D_t$ n'est corrélé avec aucun $\varepsilon_s$, et il est \textbf{déterministe} : quel que soit $k$, il est prévisible sans erreur par une combinaison linéaire de $X_{t-k}, X_{t-k-1}, \ldots$
-  \end{itemize}
 
 \item Exemple de partie déterministe : $D_t = A\cos(\omega t) + B\sin(\omega t)$, où $A$ et $B$ sont tirées une fois pour toutes. On a $D_t = 2\cos(\omega)\, D_{t-1} - D_{t-2}$.
 
@@ -741,12 +764,14 @@
 
 \begin{frame}{Fonction d'autocorrélation}
 
-\begin{itemize}
+\begin{definition}[Fonction d'autocorrélation]
+La \textbf{fonction d'autocorrélation} est définie par :
+\[
+\rho(h) = \frac{\gamma(h)}{\gamma(0)}
+\]
+\end{definition}
 
-\item La \textbf{fonction d'autocorrélation} est définie par :
-  \[
-  \rho(h) = \frac{\gamma(h)}{\gamma(0)}
-  \]\newline
+\begin{itemize}
 
 \item $\rho(h)$ mesure la corrélation entre $X_t$ et $X_{t+h}$ (ou $X_{t-h}$) :
   \[
@@ -796,18 +821,20 @@
 
 \begin{frame}{Matrice d'autocorrélation}
 
-\begin{itemize}
+\begin{definition}[Matrice d'autocorrélation]
+La \textbf{matrice d'autocorrélation} d'ordre $m$ contient les corrélations entre $m$ $X$ successifs : $X_t, X_{t+1}, \ldots, X_{t+m-1}$.
+\[
+R(m) = \begin{pmatrix}
+1 & \rho(1) & \rho(2) & \cdots & \rho(m-1) \\
+\rho(1) & 1 & \rho(1) & \cdots & \rho(m-2) \\
+\rho(2) & \rho(1) & 1 & \cdots & \rho(m-3) \\
+\vdots & \vdots & \vdots & \ddots & \vdots \\
+\rho(m-1) & \rho(m-2) & \rho(m-3) & \cdots & 1
+\end{pmatrix}
+\]
+\end{definition}
 
-\item La \textbf{matrice d'autocorrélation} d'ordre $m$ contient les corrélations entre $m$ $X$ successifs : $X_t, X_{t+1}, \ldots, X_{t+m-1}$.
-  \[
-  R(m) = \begin{pmatrix}
-  1 & \rho(1) & \rho(2) & \cdots & \rho(m-1) \\
-  \rho(1) & 1 & \rho(1) & \cdots & \rho(m-2) \\
-  \rho(2) & \rho(1) & 1 & \cdots & \rho(m-3) \\
-  \vdots & \vdots & \vdots & \ddots & \vdots \\
-  \rho(m-1) & \rho(m-2) & \rho(m-3) & \cdots & 1
-  \end{pmatrix}
-  \]\newline
+\begin{itemize}
 
 \item La positivité de la fonction $\rho(h)$ implique que $R(m)$ est une \textbf{matrice semi-définie positive} :
   \[
@@ -893,13 +920,16 @@
 
 \begin{frame}{Coefficient de corrélation partielle}
 
+\begin{definition}[Autocorrélation partielle]
+Le \textbf{coefficient de corrélation partielle} est :
+\[
+\alpha(K) = \alpha_K^{(K)}
+\]
+\end{definition}
+
 \begin{itemize}
 
-\item Le \textbf{coefficient de corrélation partielle} est :
-  \[
-  \alpha(K) = \alpha_K^{(K)}
-  \]
-  Il mesure le lien entre $X_t$ et $X_{t-K}$ une fois que l'on a purgé l'effet de $X_{t-1}, X_{t-2}, \ldots, X_{t-K+1}$.\newline
+\item Il mesure le lien entre $X_t$ et $X_{t-K}$ une fois que l'on a purgé l'effet de $X_{t-1}, X_{t-2}, \ldots, X_{t-K+1}$.\newline
 
 \item Les fonctions d'autocorrélation et d'autocorrélation partielle sont \textbf{équivalentes} :
   \begin{itemize}
@@ -975,9 +1005,9 @@ Par parité : $\gamma(-h) = \gamma(h)$.
 \end{frame}
 
 \begin{frame}{Sommabilité absolue de $\gamma(h)$}
-\begin{block}{Théorème}
+\begin{theorem}
 Si $(a_i)$ est absolument sommable, alors $\gamma(h)$ est absolument sommable.
-\end{block}
+\end{theorem}
 
 \textbf{Démonstration :}
 \begin{align*}
@@ -995,20 +1025,22 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Définition de la densité spectrale}
 
+\begin{definition}[Densité spectrale]
+La \textbf{densité spectrale} du processus $(X_t, t \in \Z)$ est la fonction réelle définie par :
+\[
+f(\omega) = \frac{1}{2\pi} \sum_{h=-\infty}^{+\infty} \gamma(h) e^{-i\omega h}
+\]
+pour tout $\omega \in \R$.
+\end{definition}
+
 \begin{itemize}
 
-\item La \textbf{densité spectrale} du processus $(X_t, t \in \Z)$ est la fonction réelle définie par :
-  \[
-  f(\omega) = \frac{1}{2\pi} \sum_{h=-\infty}^{+\infty} \gamma(h) e^{-i\omega h}
-  \]
-  pour tout $\omega \in \R$.\newline
-
-\item Cette fonction existe car $\gamma(h)$ est absolument sommable.\newline
+\item Cette fonction existe car $\gamma(h)$ est absolument sommable.
 
 \item On peut montrer que :
   \[
   f(\omega) = \frac{\gamma(0)}{2\pi} + \frac{1}{\pi} \sum_{h=1}^{\infty} \gamma(h) \cos(\omega h)
-  \]\newline
+  \]
 
 \item La densité spectrale est une fonction continue, périodique et symétrique.
 
@@ -1152,9 +1184,11 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Réciproque}
 
-\begin{itemize}
+\begin{proposition}
+Si la densité spectrale est plate (constante), alors le processus associé est un bruit blanc.
+\end{proposition}
 
-\item Si la densité spectrale est plate (constante), alors le processus associé est un bruit blanc.\newline
+\begin{itemize}
 
 \item Démonstration : Supposons que $f(\omega) = \kappa > 0$ pour tout $\omega$. Alors :
   \[
@@ -1216,18 +1250,16 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Densité spectrale d'une transformation linéaire}
 
-\begin{itemize}
-
-\item Soit $(X_t, t \in \Z)$ un processus stationnaire de densité spectrale $f_X(\omega)$. Soit $(a_j)_{j \geq 0}$ une suite absolument sommable. Alors le processus $(Y_t, t \in \Z)$ défini par :
-  \[
-  Y_t = \sum_{j=0}^{\infty} a_j X_{t-j}
-  \]
-  a pour densité spectrale :
-  \[
-  f_Y(\omega) = \left|\sum_{j=0}^{\infty} a_j e^{-i\omega j}\right|^2 f_X(\omega)
-  \]
-
-\end{itemize}
+\begin{proposition}
+Soit $(X_t, t \in \Z)$ un processus stationnaire de densité spectrale $f_X(\omega)$. Soit $(a_j)_{j \geq 0}$ une suite absolument sommable. Alors le processus $(Y_t, t \in \Z)$ défini par :
+\[
+Y_t = \sum_{j=0}^{\infty} a_j X_{t-j}
+\]
+a pour densité spectrale :
+\[
+f_Y(\omega) = \left|\sum_{j=0}^{\infty} a_j e^{-i\omega j}\right|^2 f_X(\omega)
+\]
+\end{proposition}
 
 \end{frame}
 
@@ -1237,12 +1269,14 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Définition de l'opérateur retard}
 
-\begin{itemize}
+\begin{definition}[Opérateur retard]
+L'\textbf{opérateur retard} $L$ transforme un processus $(X_t, t \in \Z)$ en un processus $(Y_t, t \in \Z)$ tel que :
+\[
+Y_t = LX_t = X_{t-1}
+\]
+\end{definition}
 
-\item L'\textbf{opérateur retard} $L$ transforme un processus $(X_t, t \in \Z)$ en un processus $(Y_t, t \in \Z)$ tel que :
-  \[
-  Y_t = LX_t = X_{t-1}
-  \]
+\begin{itemize}
 
 \item Cet opérateur est linéaire et inversible.\newline
 
@@ -1285,13 +1319,14 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Propriétés des séries en $L$}
 
+\begin{proposition}
 \begin{itemize}
 
 \item \textbf{Addition :}
   \[
   \left(\sum_{i=0}^{\infty} a_i L^i + \sum_{i=0}^{\infty} b_i L^i\right) X_t = \sum_{i=0}^{\infty} (a_i + b_i) L^i X_t
   \]
-  où la suite $(a_i + b_i)$ est absolument sommable.\newline
+  où la suite $(a_i + b_i)$ est absolument sommable.
 
 \item \textbf{Multiplication :}
   \[
@@ -1300,6 +1335,7 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
   où $c_k = \sum_{i=0}^{k} a_i b_{k-i}$ et la suite $(c_k)$ est absolument sommable.
 
 \end{itemize}
+\end{proposition}
 
 \end{frame}
 
@@ -1349,9 +1385,11 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Inversibilité du polynôme $(1 - \lambda L)$}
 
-\begin{itemize}
+\begin{proposition}
+Le polynôme retard $\Phi(L) = 1 - \lambda L$ est inversible dès lors que $|\lambda| < 1$.
+\end{proposition}
 
-\item Le polynôme retard $\Phi(L) = 1 - \lambda L$ est inversible dès lors que $|\lambda| < 1$.\newline
+\begin{itemize}
 
 \item Démonstration : Posons $a_i = \lambda^i$ pour $i \geq 0$. La suite $(a_i)$ est absolument sommable (série géométrique convergente car $|\lambda| < 1$).\newline
 
@@ -1369,18 +1407,18 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Interprétation}
 
+\begin{proposition}
+Soit $(X_t, t \in \Z)$ un processus stationnaire au second ordre. Alors le processus $(Y_t, t \in \Z)$ défini par :
+\[
+Y_t = \sum_{i=0}^{\infty} \lambda^i X_{t-i}
+\]
+est l'unique processus stationnaire au second ordre solution de l'équation :
+\[
+Z_t - \lambda Z_{t-1} = X_t \quad \Leftrightarrow \quad (1 - \lambda L) Z_t = X_t
+\]
+\end{proposition}
+
 \begin{itemize}
-
-\item Soit $(X_t, t \in \Z)$ un processus stationnaire au second ordre.\newline
-
-\item Alors le processus $(Y_t, t \in \Z)$ défini par :
-  \[
-  Y_t = \sum_{i=0}^{\infty} \lambda^i X_{t-i}
-  \]
-  est l'unique processus stationnaire au second ordre solution de l'équation :
-  \[
-  Z_t - \lambda Z_{t-1} = X_t \quad \Leftrightarrow \quad (1 - \lambda L) Z_t = X_t
-  \]\newline
 
 \item Il existe d'autres solutions (une infinité), mais elles ne sont pas stationnaires au second ordre.\newline
 
@@ -1392,19 +1430,17 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Inversion d'un polynôme général}
 
+\begin{proposition}
+Soit la fonction polynomiale :
+\[
+\Phi(z) = 1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p
+\]
+dont les racines $z_1, \ldots, z_p$ sont plus grandes que 1 en module.
 \begin{itemize}
-
-\item Soit la fonction polynomiale :
-  \[
-  \Phi(z) = 1 - \phi_1 z - \phi_2 z^2 - \cdots - \phi_p z^p
-  \]
-  dont les racines $z_1, \ldots, z_p$ sont plus grandes que 1 en module.\newline
-
-\item Il existe une série $\psi(z) = \sum_{i=0}^{\infty} \psi_i z^i$ telle que $\Phi(z) \cdot \psi(z) = 1$.\newline
-
+\item Il existe une série $\psi(z) = \sum_{i=0}^{\infty} \psi_i z^i$ telle que $\Phi(z) \cdot \psi(z) = 1$.
 \item Le polynôme retard $\Phi(L) = 1 - \phi_1 L - \phi_2 L^2 - \cdots - \phi_p L^p$ est inversible et admet pour inverse $\psi(L)$.
-
 \end{itemize}
+\end{proposition}
 
 \end{frame}
 
@@ -1523,14 +1559,17 @@ La fonction d'autocovariance doit donc converger suffisamment rapidement vers z�
 
 \begin{frame}{Processus intégrés}
 
+\begin{definition}[Processus intégré]
+Un processus $(Y_t)$ est dit \textbf{intégré d'ordre $k \geq 1$}, noté $Y_t \sim I(k)$, si $k$ est le \textbf{plus petit} entier tel que $\Delta^k Y_t$ soit stationnaire :
+\begin{itemize}
+  \item $\Delta^{k-1} Y_t$ n'est pas stationnaire
+  \item $\Delta^k Y_t = (1-L)^k Y_t$ est stationnaire
+\end{itemize}
+\end{definition}
+
 \begin{itemize}
 
-\item Un processus $(Y_t)$ est dit \textbf{intégré d'ordre $k \geq 1$}, noté $Y_t \sim I(k)$, si $k$ est le \textbf{plus petit} entier tel que $\Delta^k Y_t$ soit stationnaire :
-  \begin{itemize}
-    \item $\Delta^{k-1} Y_t$ n'est pas stationnaire\newline
-    \item $\Delta^k Y_t = (1-L)^k Y_t$ est stationnaire
-  \end{itemize}
-  Sans la minimalité, un processus $I(1)$ serait aussi $I(2)$, car la différence d'un processus stationnaire est stationnaire.
+\item Sans la minimalité, un processus $I(1)$ serait aussi $I(2)$, car la différence d'un processus stationnaire est stationnaire.\newline
 
 \item \textbf{Exemple :} La marche aléatoire $Y_t = Y_{t-1} + \varepsilon_t$ où $\varepsilon_t \sim BB(0,\sigma^2)$.\newline
 
