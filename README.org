@@ -48,8 +48,7 @@ construit les documents et publie les PDF.
  - =cours/= les transparents, un fichier par chapitre, avec le préambule
    commun =series-temporelles.sty= et, dans =donnees/=, les données des
    figures simulées.
- - =td/= la fiche d'exercices, ses éléments de correction et les anciennes
-   fiches de TD (=1/= et =2/=).
+ - =td/= la fiche d'exercices et ses éléments de correction.
  - =ds/= les sujets d'examen et leurs corrections.
  - =scripts/= les scripts Python des simulations des transparents et, dans
    =exercices/=, ceux des exercices sur ordinateur.
