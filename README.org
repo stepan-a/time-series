@@ -42,6 +42,9 @@ construit les documents et publie les PDF.
 
 *** Organisation
 
+ - =introduction/= la page d'introduction du cours, un notebook [[https://marimo.io][marimo]]
+   (=introduction.py=) exporté en WebAssembly par =make -C introduction=, avec
+   les copies des données qu'il lit (=public/=) et le script qui les met à jour.
  - =cours/= les transparents, un fichier par chapitre, avec le préambule
    commun =series-temporelles.sty= et, dans =donnees/=, les données des
    figures simulées.
