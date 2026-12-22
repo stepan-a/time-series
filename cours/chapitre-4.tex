@@ -42,21 +42,23 @@
 
 \begin{frame}{Formulation générale}
 
+\begin{definition}[Modèle état-mesure]
 \begin{itemize}
 
 \item \textbf{Équation de mesure} (observation) :
   \[
   \bm{y}_t = \bm{Z}_t \bm{\alpha}_t + \bm{d}_t + \bm{\varepsilon}_t, \quad \bm{\varepsilon}_t \sim N(\bm{0}, \bm{H}_t)
-  \]\newline
+  \]
 
 \item \textbf{Équation d'état} (transition) :
   \[
   \bm{\alpha}_t = \bm{G}_t \bm{\alpha}_{t-1} + \bm{c}_t + \bm{R}_t \bm{\eta}_t, \quad \bm{\eta}_t \sim N(\bm{0}, \bm{Q}_t)
-  \]\newline
+  \]
 
 \item \textbf{Dimensions :} $\bm{y}_t \in \R^n$ (observations), $\bm{\alpha}_t \in \R^m$ (état), $\bm{\varepsilon}_t \in \R^n$, $\bm{\eta}_t \in \R^r$.
 
 \end{itemize}
+\end{definition}
 
 \end{frame}
 
@@ -404,9 +406,10 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
 
 \begin{frame}{Équations du filtre de Kalman (1/2)}
 
+\begin{proposition}[Filtre de Kalman]
 \begin{itemize}
 
-\item \textbf{Initialisation :} $\bm{a}_{0|0} = \bm{a}_0$, $\bm{P}_{0|0} = \bm{P}_0$.\newline
+\item \textbf{Initialisation :} $\bm{a}_{0|0} = \bm{a}_0$, $\bm{P}_{0|0} = \bm{P}_0$.
 
 \item \textbf{Étape de prédiction :}
   \begin{align*}
@@ -415,11 +418,13 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
   \end{align*}
 
 \end{itemize}
+\end{proposition}
 
 \end{frame}
 
 \begin{frame}{Équations du filtre de Kalman (2/2)}
 
+\begin{block}{Filtre de Kalman (suite)}
 \begin{itemize}
 
 \item \textbf{Étape de mise à jour :}
@@ -432,21 +437,24 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
   \end{align*}
 
 \end{itemize}
+\end{block}
 
 \end{frame}
 
 \begin{frame}{Preuve : lemme préliminaire\complementaire}
 
-\begin{itemize}
-
-\item \textbf{Lemme} (distribution conditionnelle gaussienne). Soit
+\begin{lemma}[Distribution conditionnelle gaussienne]
+Soit
   \[
   \begin{pmatrix} \bm{x} \\ \bm{y} \end{pmatrix} \sim N\!\left( \begin{pmatrix} \bm{\mu}_x \\ \bm{\mu}_y \end{pmatrix}, \begin{pmatrix} \bm{\Sigma}_{xx} & \bm{\Sigma}_{xy} \\ \bm{\Sigma}_{yx} & \bm{\Sigma}_{yy} \end{pmatrix} \right)
   \]
   Alors :
   \[
   \bm{x} | \bm{y} \sim N\!\left( \bm{\mu}_x + \bm{\Sigma}_{xy} \bm{\Sigma}_{yy}^{-1} (\bm{y} - \bm{\mu}_y), \; \bm{\Sigma}_{xx} - \bm{\Sigma}_{xy} \bm{\Sigma}_{yy}^{-1} \bm{\Sigma}_{yx} \right)
-  \]\newline
+  \]
+\end{lemma}
+
+\begin{itemize}
 
 \item On applique ce lemme avec $\bm{x} = \bm{\alpha}_t$ (état) et $\bm{y} = \bm{y}_t$ (observation), conditionnellement à $Y_{t-1}$.
 
@@ -583,13 +591,15 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
 
 \begin{frame}{Formule de Joseph\complementaire}
 
-\begin{itemize}
-
-\item \textbf{Forme numériquement stable} pour $\bm{P}_{t|t}$ :
+\begin{proposition}[Formule de Joseph]
+\textbf{Forme numériquement stable} pour $\bm{P}_{t|t}$ :
   \[
   \bm{P}_{t|t} = (\bm{I} - \bm{K}_t \bm{Z}_t) \bm{P}_{t|t-1} (\bm{I} - \bm{K}_t \bm{Z}_t)' + \bm{K}_t \bm{H}_t \bm{K}_t'
   \]
-  Cette forme garantit que $\bm{P}_{t|t}$ reste symétrique et semi-définie positive.\newline
+  Cette forme garantit que $\bm{P}_{t|t}$ reste symétrique et semi-définie positive.
+\end{proposition}
+
+\begin{itemize}
 
 \item \textbf{Démonstration de l'équivalence.} En développant et utilisant $\bm{K}_t \bm{F}_t = \bm{P}_{t|t-1} \bm{Z}_t'$ :
   \begin{align*}
@@ -606,14 +616,19 @@ Le filtre alterne entre \textbf{prédiction} (projeter l'état via le modèle) e
 
 \begin{itemize}
 
-\item L'\textbf{innovation} $\bm{v}_t = \bm{y}_t - \bm{Z}_t \bm{a}_{t|t-1} - \bm{d}_t$ est la partie de $\bm{y}_t$ non prévisible à partir de $Y_{t-1}$.\newline
+\item L'\textbf{innovation} $\bm{v}_t = \bm{y}_t - \bm{Z}_t \bm{a}_{t|t-1} - \bm{d}_t$ est la partie de $\bm{y}_t$ non prévisible à partir de $Y_{t-1}$.
 
-\item \textbf{Propriétés fondamentales :}
-  \begin{itemize}
-  \item $\E[\bm{v}_t | Y_{t-1}] = 0$,
-  \item $\Var[\bm{v}_t | Y_{t-1}] = \bm{F}_t$,
-  \item $\Cov(\bm{v}_t, \bm{v}_s) = 0$ pour $t \neq s$.
-  \end{itemize}
+\end{itemize}
+
+\begin{proposition}[Propriétés fondamentales]
+\begin{itemize}
+\item $\E[\bm{v}_t | Y_{t-1}] = 0$,
+\item $\Var[\bm{v}_t | Y_{t-1}] = \bm{F}_t$,
+\item $\Cov(\bm{v}_t, \bm{v}_s) = 0$ pour $t \neq s$.
+\end{itemize}
+\end{proposition}
+
+\begin{itemize}
 
 \item La suite $\{\bm{v}_t\}_{t=1}^T$ forme un \textbf{bruit blanc} (sous hypothèses gaussiennes). C'est essentiel pour le calcul de la vraisemblance et les diagnostics du modèle.
 
@@ -701,18 +716,24 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{frame}{Lisseur}
 
+\begin{proposition}[Lisseur de Kalman]
 \begin{itemize}
 
-\item \textbf{Initialisation :} $\bm{a}_{T|T}$, $\bm{P}_{T|T}$ (issus du filtre).\newline
+\item \textbf{Initialisation :} $\bm{a}_{T|T}$, $\bm{P}_{T|T}$ (issus du filtre).
 
 \item \textbf{Récurrence arrière} pour $t = T-1, T-2, \ldots, 0$ :
   \begin{align*}
   \bm{J}_t &= \bm{P}_{t|t} \bm{G}_{t+1}' \bm{P}_{t+1|t}^{-1} & &\text{(gain de lissage)} \\
   \bm{a}_{t|T} &= \bm{a}_{t|t} + \bm{J}_t (\bm{a}_{t+1|T} - \bm{a}_{t+1|t}) \\
   \bm{P}_{t|T} &= \bm{P}_{t|t} + \bm{J}_t (\bm{P}_{t+1|T} - \bm{P}_{t+1|t}) \bm{J}_t'
-  \end{align*}\newline
+  \end{align*}
 
-\item \textbf{Attention :} $\bm{P}_{t+1|t}$ peut être singulière, ce qui est fréquent dans les représentations ARMA où une partie de l'état est observée exactement ($H = 0$). On remplace alors l'inverse par une pseudo-inverse, ou on utilise le lisseur de Durbin et Koopman, qui n'inverse que $\bm{F}_t$.\newline
+\end{itemize}
+\end{proposition}
+
+\begin{itemize}
+
+\item \textbf{Attention :} $\bm{P}_{t+1|t}$ peut être singulière, ce qui est fréquent dans les représentations ARMA où une partie de l'état est observée exactement ($H = 0$). On remplace alors l'inverse par une pseudo-inverse, ou on utilise le lisseur de Durbin et Koopman, qui n'inverse que $\bm{F}_t$.
 
 \item \textbf{Complexité :} une passe avant (filtre) + une passe arrière. Total : $O(Tm^3)$.
 
@@ -805,12 +826,14 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{frame}{Log-vraisemblance}
 
-\begin{itemize}
-
-\item La \textbf{log-vraisemblance} s'écrit :
+\begin{proposition}
+La \textbf{log-vraisemblance} s'écrit :
   \[
-  \boxed{\mathcal{L}(\bm{\beta}) = -\frac{nT}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log |\bm{F}_t| - \frac{1}{2} \sum_{t=1}^{T} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t}
-  \]\newline
+  \mathcal{L}(\bm{\beta}) = -\frac{nT}{2} \log(2\pi) - \frac{1}{2} \sum_{t=1}^{T} \log |\bm{F}_t| - \frac{1}{2} \sum_{t=1}^{T} \bm{v}_t' \bm{F}_t^{-1} \bm{v}_t
+  \]
+\end{proposition}
+
+\begin{itemize}
 
 \item Pour évaluer $\mathcal{L}(\bm{\beta})$, il suffit d'exécuter le \textbf{filtre de Kalman} qui produit les innovations $\bm{v}_t$ et leurs variances $\bm{F}_t$.\newline
 
@@ -917,6 +940,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
 
 \begin{frame}{Équations de prévision}
 
+\begin{proposition}[Prévision]
 \begin{itemize}
 
 \item \textbf{Prévision de l'état} (pour $h \geq 1$) :
@@ -924,7 +948,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
   \bm{a}_{T+h|T} &= \bm{G}_{T+h} \bm{a}_{T+h-1|T} + \bm{c}_{T+h} \\
   \bm{P}_{T+h|T} &= \bm{G}_{T+h} \bm{P}_{T+h-1|T} \bm{G}_{T+h}' + \bm{R}_{T+h} \bm{Q}_{T+h} \bm{R}_{T+h}'
   \end{align*}
-  Initialisation : $\bm{a}_{T|T}$, $\bm{P}_{T|T}$ (issus du filtre).\newline
+  Initialisation : $\bm{a}_{T|T}$, $\bm{P}_{T|T}$ (issus du filtre).
 
 \item \textbf{Prévision de l'observation :}
   \begin{align*}
@@ -933,6 +957,7 @@ Le lisseur exploite l'information future : $\bm{P}_{t|T} \leq \bm{P}_{t|t}$.
   \end{align*}
 
 \end{itemize}
+\end{proposition}
 
 \end{frame}
 
