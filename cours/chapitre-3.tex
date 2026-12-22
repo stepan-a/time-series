@@ -49,11 +49,13 @@
   \[
   f_{Y_T, Y_{T-1}, \ldots, Y_1}(y_T, y_{T-1}, \ldots, y_1; \bm{\beta})
   \]
-  vue comme une fonction de $\bm{\beta}$ pour les données observées.\newline
-
-\item L'\textbf{estimateur du maximum de vraisemblance} (EMV) est la valeur $\hat{\bm{\beta}}$ qui maximise cette fonction, c'est-à-dire la valeur des paramètres pour laquelle l'échantillon observé est le plus probable.
+  vue comme une fonction de $\bm{\beta}$ pour les données observées.
 
 \end{itemize}
+
+\begin{definition}[Maximum de vraisemblance]
+L'\textbf{estimateur du maximum de vraisemblance} (EMV) est la valeur $\hat{\bm{\beta}}$ qui maximise cette fonction, c'est-à-dire la valeur des paramètres pour laquelle l'échantillon observé est le plus probable.
+\end{definition}
 
 \end{frame}
 
@@ -438,11 +440,15 @@
   \hat{\sigma}^2 = \frac{1}{T-p} \sum_{t=p+1}^{T} (y_t - \hat{c} - \hat{\phi}_1 y_{t-1} - \hat{\phi}_2 y_{t-2} - \cdots - \hat{\phi}_p y_{t-p})^2
   \]\newline
 
-\item Les estimateurs exact et conditionnel ont la même distribution asymptotique.\newline
-
-\item \textbf{Résultat important :} Pour un processus AR($p$), les estimateurs conditionnels du maximum de vraisemblance sont identiques aux estimateurs des MCO. L'estimation d'un AR($p$) est donc particulièrement simple.
+\item Les estimateurs exact et conditionnel ont la même distribution asymptotique.
 
 \end{itemize}
+
+\begin{proposition}
+Pour un processus AR($p$), les estimateurs conditionnels du maximum de vraisemblance sont identiques aux estimateurs des MCO.
+\end{proposition}
+
+L'estimation d'un AR($p$) est donc particulièrement simple.
 
 \end{frame}
 
@@ -470,11 +476,15 @@
 
 \begin{frame}{Estimateur de quasi-maximum de vraisemblance}
 
+\begin{definition}[Quasi-maximum de vraisemblance]
+Un estimateur obtenu en maximisant une vraisemblance mal spécifiée (par exemple, gaussienne alors que les données ne le sont pas) est appelé estimateur de \textbf{quasi-maximum de vraisemblance} (QMLE).
+\end{definition}
+
+\begin{proposition}
+Le QMLE fournit des estimateurs \textbf{convergents} des paramètres $(\phi_1, \ldots, \phi_p)$.
+\end{proposition}
+
 \begin{itemize}
-
-\item Un estimateur obtenu en maximisant une vraisemblance mal spécifiée (par exemple, gaussienne alors que les données ne le sont pas) est appelé estimateur de \textbf{quasi-maximum de vraisemblance} (QMLE).\newline
-
-\item \textbf{Propriété :} Le QMLE fournit des estimateurs \textbf{convergents} des paramètres $(\phi_1, \ldots, \phi_p)$.\newline
 
 \item Cependant, les erreurs standard calculées sous l'hypothèse gaussienne peuvent ne pas être correctes. Il faut utiliser un estimateur robuste de la matrice de variance-covariance.\newline
 
@@ -973,18 +983,22 @@
 
 \begin{frame}{La fonction de score}
 
+\begin{definition}[Fonction de score]
+On appelle \textbf{fonction de score} le gradient de la log-vraisemblance :
+\[
+\mathbf{s}(\bm{\beta}) = \frac{\partial \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}}
+\]
+C'est un vecteur de dimension $(p+q+2) \times 1$.
+\end{definition}
+
+\begin{proposition}
+Sous des conditions de régularité (échange dérivée/intégrale), le score a une espérance nulle évaluée en la vraie valeur :
+\[
+\E_{\bm{\beta}_0}\!\left[\mathbf{s}(\bm{\beta}_0)\right] = \mathbf{0}
+\]
+\end{proposition}
+
 \begin{itemize}
-
-\item On appelle \textbf{fonction de score} le gradient de la log-vraisemblance :
-  \[
-  \mathbf{s}(\bm{\beta}) = \frac{\partial \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}}
-  \]
-  C'est un vecteur de dimension $(p+q+2) \times 1$.\newline
-
-\item Sous des conditions de régularité (échange dérivée/intégrale), le score a une espérance nulle évaluée en la vraie valeur :
-  \[
-  \E_{\bm{\beta}_0}\!\left[\mathbf{s}(\bm{\beta}_0)\right] = \mathbf{0}
-  \]\newline
 
 \item Intuition : à la vraie valeur des paramètres, la log-vraisemblance est en moyenne à son maximum.
 
@@ -994,18 +1008,22 @@
 
 \begin{frame}{Matrice d'information de Fisher}
 
+\begin{definition}[Information de Fisher]
+La \textbf{matrice d'information de Fisher} de l'échantillon est définie par :
+\[
+\mathcal{I}_T(\bm{\beta}) = \Var_{\bm{\beta}}\!\left[\mathbf{s}(\bm{\beta})\right] = \E_{\bm{\beta}}\!\left[\mathbf{s}(\bm{\beta})\mathbf{s}(\bm{\beta})'\right]
+\]
+\end{definition}
+
+\begin{proposition}[Égalité de l'information]
+Sous les conditions de régularité :
+\[
+\mathcal{I}_T(\bm{\beta}) = -\E_{\bm{\beta}}\!\left[\frac{\partial^2 \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}\, \partial \bm{\beta}'}\right] = -\E_{\bm{\beta}}\!\left[\mathbf{H}(\bm{\beta})\right]
+\]
+où $\mathbf{H}(\bm{\beta})$ est la matrice \textbf{hessienne} de la log-vraisemblance.
+\end{proposition}
+
 \begin{itemize}
-
-\item La \textbf{matrice d'information de Fisher} de l'échantillon est définie par :
-  \[
-  \mathcal{I}_T(\bm{\beta}) = \Var_{\bm{\beta}}\!\left[\mathbf{s}(\bm{\beta})\right] = \E_{\bm{\beta}}\!\left[\mathbf{s}(\bm{\beta})\mathbf{s}(\bm{\beta})'\right]
-  \]\newline
-
-\item Sous les conditions de régularité, on a l'\textbf{égalité de l'information} :
-  \[
-  \mathcal{I}_T(\bm{\beta}) = -\E_{\bm{\beta}}\!\left[\frac{\partial^2 \mathcal{L}(\bm{\beta})}{\partial \bm{\beta}\, \partial \bm{\beta}'}\right] = -\E_{\bm{\beta}}\!\left[\mathbf{H}(\bm{\beta})\right]
-  \]
-  où $\mathbf{H}(\bm{\beta})$ est la matrice \textbf{hessienne} de la log-vraisemblance.\newline
 
 \item $\mathcal{I}_T$ mesure l'information que l'échantillon contient sur les paramètres ; elle croît avec $T$. On note $\mathcal{I}(\bm{\beta}) = \lim_{T \to \infty} \frac{1}{T}\mathcal{I}_T(\bm{\beta})$ l'information moyenne \textbf{par observation}.
 
@@ -1015,13 +1033,15 @@
 
 \begin{frame}{Borne de Cramér-Rao}
 
-\begin{itemize}
+\begin{theorem}[Borne de Cramér-Rao]
+Pour tout estimateur sans biais $\hat{\bm{\beta}}$ de $\bm{\beta}$ :
+\[
+\Var(\hat{\bm{\beta}}) \geq \mathcal{I}_T(\bm{\beta})^{-1}
+\]
+au sens des matrices (la différence est semi-définie positive).
+\end{theorem}
 
-\item \textbf{Borne de Cramér-Rao :} Pour tout estimateur sans biais $\hat{\bm{\beta}}$ de $\bm{\beta}$ :
-  \[
-  \Var(\hat{\bm{\beta}}) \geq \mathcal{I}_T(\bm{\beta})^{-1}
-  \]
-  au sens des matrices (la différence est semi-définie positive).\newline
+\begin{itemize}
 
 \item L'estimateur du maximum de vraisemblance \textbf{atteint} cette borne asymptotiquement : c'est l'estimateur le plus précis (asymptotiquement) parmi les estimateurs réguliers.\newline
 
@@ -1033,19 +1053,21 @@
 
 \begin{frame}{Distribution asymptotique de l'EMV}
 
+\begin{proposition}
+Sous des conditions de régularité (stationnarité, ergodicité, identifiabilité, $\bm{\beta}_0$ intérieur à l'espace des paramètres), l'EMV vérifie :
 \begin{itemize}
-
-\item Sous des conditions de régularité (stationnarité, ergodicité, identifiabilité, $\bm{\beta}_0$ intérieur à l'espace des paramètres), l'EMV vérifie :\newline
-
 \item \textbf{Convergence :}
   \[
   \hat{\bm{\beta}} \xrightarrow{p} \bm{\beta}_0 \quad \text{quand } T \to \infty
   \]
-
 \item \textbf{Normalité asymptotique :}
   \[
   \boxed{\sqrt{T}\left(\hat{\bm{\beta}} - \bm{\beta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathcal{I}(\bm{\beta}_0)^{-1}\right)}
   \]
+\end{itemize}
+\end{proposition}
+
+\begin{itemize}
 
 \item En d'autres termes, pour $T$ grand :
   \[
@@ -1106,12 +1128,18 @@
 \item Si le modèle est mal spécifié (par exemple, on maximise une vraisemblance gaussienne alors que les erreurs ne sont pas gaussiennes), l'égalité de l'information \textbf{ne tient plus} :
   \[
   \mathbf{A} = -\lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{H}(\bm{\beta}_0)\right] \neq \mathbf{B} = \lim_{T \to \infty} \tfrac{1}{T}\E\!\left[\mathbf{s}(\bm{\beta}_0)\mathbf{s}(\bm{\beta}_0)'\right]
-  \]\newline
+  \]
 
-\item La distribution asymptotique du QMLE est alors :
-  \[
-  \sqrt{T}\left(\hat{\bm{\beta}} - \bm{\beta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathbf{A}^{-1}\mathbf{B}\,\mathbf{A}^{-1}\right)
-  \]\newline
+\end{itemize}
+
+\begin{proposition}
+La distribution asymptotique du QMLE est alors :
+\[
+\sqrt{T}\left(\hat{\bm{\beta}} - \bm{\beta}_0\right) \xrightarrow{d} N\!\left(\mathbf{0},\; \mathbf{A}^{-1}\mathbf{B}\,\mathbf{A}^{-1}\right)
+\]
+\end{proposition}
+
+\begin{itemize}
 
 \item La matrice $\mathbf{A}^{-1}\mathbf{B}\,\mathbf{A}^{-1}$ est appelée \textbf{matrice sandwich} (ou estimateur de White/Huber). Il faut l'utiliser pour obtenir des erreurs standard robustes.
 
@@ -1148,17 +1176,22 @@
 
 \begin{itemize}
 
-\item On souhaite tester l'hypothèse linéaire $H_0 : \mathbf{R}\bm{\beta} = \mathbf{r}$ où $\mathbf{R}$ est une matrice $(J \times k)$ de rang $J$ et $k = p + q + 2$.\newline
+\item On souhaite tester l'hypothèse linéaire $H_0 : \mathbf{R}\bm{\beta} = \mathbf{r}$ où $\mathbf{R}$ est une matrice $(J \times k)$ de rang $J$ et $k = p + q + 2$.
 
-\item La \textbf{statistique de Wald} est :
-  \[
-  W = (\mathbf{R}\hat{\bm{\beta}} - \mathbf{r})'\left[\mathbf{R}\,\widehat{\Var}(\hat{\bm{\beta}})\,\mathbf{R}'\right]^{-1}(\mathbf{R}\hat{\bm{\beta}} - \mathbf{r})
-  \]\newline
+\end{itemize}
 
-\item Sous $H_0$ et asymptotiquement :
-  \[
-  W \xrightarrow{d} \chi^2(J)
-  \]\newline
+\begin{proposition}[Test de Wald]
+La \textbf{statistique de Wald} est :
+\[
+W = (\mathbf{R}\hat{\bm{\beta}} - \mathbf{r})'\left[\mathbf{R}\,\widehat{\Var}(\hat{\bm{\beta}})\,\mathbf{R}'\right]^{-1}(\mathbf{R}\hat{\bm{\beta}} - \mathbf{r})
+\]
+Sous $H_0$ et asymptotiquement :
+\[
+W \xrightarrow{d} \chi^2(J)
+\]
+\end{proposition}
+
+\begin{itemize}
 
 \item \textbf{Avantage :} Ne nécessite que l'estimation du modèle \textbf{non contraint}.
 
@@ -1190,17 +1223,22 @@
 
 \begin{itemize}
 
-\item On estime le modèle sous $H_0$ (contraint, $\tilde{\bm{\beta}}$) et sous $H_1$ (non contraint, $\hat{\bm{\beta}}$).\newline
+\item On estime le modèle sous $H_0$ (contraint, $\tilde{\bm{\beta}}$) et sous $H_1$ (non contraint, $\hat{\bm{\beta}}$).
 
-\item La \textbf{statistique du rapport de vraisemblance} (\emph{likelihood ratio}) est :
-  \[
-  LR = 2\left[\mathcal{L}(\hat{\bm{\beta}}) - \mathcal{L}(\tilde{\bm{\beta}})\right]
-  \]\newline
+\end{itemize}
 
-\item Sous $H_0$ et asymptotiquement :
-  \[
-  LR \xrightarrow{d} \chi^2(J)
-  \]\newline
+\begin{proposition}[Rapport de vraisemblance]
+La \textbf{statistique du rapport de vraisemblance} (\emph{likelihood ratio}) est :
+\[
+LR = 2\left[\mathcal{L}(\hat{\bm{\beta}}) - \mathcal{L}(\tilde{\bm{\beta}})\right]
+\]
+Sous $H_0$ et asymptotiquement :
+\[
+LR \xrightarrow{d} \chi^2(J)
+\]
+\end{proposition}
+
+\begin{itemize}
 
 \item \textbf{Avantage :} Ne nécessite pas le calcul de la matrice de variance-covariance.\newline
 
@@ -1235,18 +1273,18 @@
 
 \begin{frame}{Test du multiplicateur de Lagrange}
 
+\begin{proposition}[Multiplicateur de Lagrange]
+Le test du \textbf{multiplicateur de Lagrange} (ou \textbf{test du score}) utilise uniquement l'estimation sous $H_0$ :
+\[
+LM = \mathbf{s}(\tilde{\bm{\beta}})'\,\mathcal{I}_T(\tilde{\bm{\beta}})^{-1}\,\mathbf{s}(\tilde{\bm{\beta}})
+\]
+où $\mathbf{s}(\tilde{\bm{\beta}})$ est le score évalué à l'estimateur contraint. Sous $H_0$ et asymptotiquement :
+\[
+LM \xrightarrow{d} \chi^2(J)
+\]
+\end{proposition}
+
 \begin{itemize}
-
-\item Le test du \textbf{multiplicateur de Lagrange} (ou \textbf{test du score}) utilise uniquement l'estimation sous $H_0$ :
-  \[
-  LM = \mathbf{s}(\tilde{\bm{\beta}})'\,\mathcal{I}_T(\tilde{\bm{\beta}})^{-1}\,\mathbf{s}(\tilde{\bm{\beta}})
-  \]
-  où $\mathbf{s}(\tilde{\bm{\beta}})$ est le score évalué à l'estimateur contraint.\newline
-
-\item Sous $H_0$ et asymptotiquement :
-  \[
-  LM \xrightarrow{d} \chi^2(J)
-  \]\newline
 
 \item \textbf{Intuition :} Si $H_0$ est vraie, le score $\mathbf{s}(\tilde{\bm{\beta}})$ doit être proche de zéro. Un score élevé (en norme) fournit une preuve contre $H_0$.\newline
 
@@ -1283,18 +1321,22 @@
 
 \begin{itemize}
 
-\item Pour comparer des modèles \textbf{non emboîtés}, on utilise des critères d'information qui pénalisent la complexité.\newline
+\item Pour comparer des modèles \textbf{non emboîtés}, on utilise des critères d'information qui pénalisent la complexité.
 
-\item \textbf{Critère d'Akaike} (AIC, 1973) :
-  \[
-  \text{AIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + 2k
-  \]
-  où $k$ est le nombre de paramètres estimés.\newline
+\end{itemize}
 
-\item \textbf{Critère bayésien de Schwarz} (BIC, 1978) :
-  \[
-  \text{BIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + k\log T
-  \]\newline
+\begin{definition}[Critères d'information]
+\textbf{Critère d'Akaike} (AIC, 1973) :
+\[
+\text{AIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + 2k
+\]
+où $k$ est le nombre de paramètres estimés. \textbf{Critère bayésien de Schwarz} (BIC, 1978) :
+\[
+\text{BIC} = -2\mathcal{L}(\hat{\bm{\beta}}) + k\log T
+\]
+\end{definition}
+
+\begin{itemize}
 
 \item On sélectionne le modèle qui \textbf{minimise} le critère. Le BIC pénalise davantage la complexité ($\log T > 2$ dès que $T \geq 8$) et sélectionne des modèles plus parcimonieux.
 
@@ -1411,22 +1453,35 @@
 
 \end{frame}
 
-\begin{frame}{Autocorrélations empiriques}
+\begin{frame}{Autocorrélations empiriques (1/2)}
+
+\begin{definition}[Autocorrélation empirique]
+L'\textbf{autocorrélation empirique} d'ordre $j$ est :
+\[
+\hat{\rho}(j) = \frac{\hat{\gamma}(j)}{\hat{\gamma}(0)}, \quad \hat{\gamma}(j) = \frac{1}{T} \sum_{t=j+1}^{T} (y_t - \bar{y})(y_{t-j} - \bar{y}), \quad \bar{y} = \frac{1}{T}\sum_{t=1}^{T} y_t
+\]
+\end{definition}
 
 \begin{itemize}
 
-\item L'\textbf{autocorrélation empirique} d'ordre $j$ est :
-  \[
-  \hat{\rho}(j) = \frac{\hat{\gamma}(j)}{\hat{\gamma}(0)}, \quad \hat{\gamma}(j) = \frac{1}{T} \sum_{t=j+1}^{T} (y_t - \bar{y})(y_{t-j} - \bar{y}), \quad \bar{y} = \frac{1}{T}\sum_{t=1}^{T} y_t
-  \]
-
 \item Sous l'hypothèse de bruit blanc, $\hat{\rho}(j)$ est approximativement distribué selon $N(0, 1/T)$. L'intervalle de confiance à 95\% est $\pm 2/\sqrt{T}$.
 
-\item Si les données proviennent d'un processus MA($q$), alors $\rho(j) = 0$ pour $j > q$, mais la variance de $\hat{\rho}(j)$ est plus grande (formule de \textbf{Bartlett}) :
-  \[
-  \Var[\hat{\rho}(j)] \approx \frac{1}{T}\Big(1 + 2\sum_{i=1}^{q} \rho(i)^2\Big) \quad \text{pour } j > q
-  \]
-  Pour tester $\rho(j) = 0$ au-delà de $q$, la bande $\pm 2/\sqrt{T}$ est trop étroite : on la multiplie par $\big(1 + 2\sum_{i=1}^{q} \hat{\rho}(i)^2\big)^{1/2}$.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Autocorrélations empiriques (2/2)}
+
+\begin{proposition}[Formule de Bartlett]
+Si les données proviennent d'un processus MA($q$), alors $\rho(j) = 0$ pour $j > q$, mais la variance de $\hat{\rho}(j)$ est plus grande :
+\[
+\Var[\hat{\rho}(j)] \approx \frac{1}{T}\Big(1 + 2\sum_{i=1}^{q} \rho(i)^2\Big) \quad \text{pour } j > q
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item Pour tester $\rho(j) = 0$ au-delà de $q$, la bande $\pm 2/\sqrt{T}$ est trop étroite : on la multiplie par $\big(1 + 2\sum_{i=1}^{q} \hat{\rho}(i)^2\big)^{1/2}$.
 
 \end{itemize}
 
@@ -1434,12 +1489,14 @@
 
 \begin{frame}{Autocorrélations partielles empiriques}
 
-\begin{itemize}
+\begin{definition}[Autocorrélation partielle empirique]
+L'\textbf{autocorrélation partielle} empirique d'ordre $m$ est le dernier coefficient $\hat{\alpha}(m) = \hat{\alpha}_m^{(m)}$ dans la régression :
+\[
+y_{t+1} = \hat{c} + \hat{\alpha}_1^{(m)} y_t + \hat{\alpha}_2^{(m)} y_{t-1} + \cdots + \hat{\alpha}_m^{(m)} y_{t-m+1} + \hat{e}_t
+\]
+\end{definition}
 
-\item L'\textbf{autocorrélation partielle} empirique d'ordre $m$ est le dernier coefficient $\hat{\alpha}(m) = \hat{\alpha}_m^{(m)}$ dans la régression :
-  \[
-  y_{t+1} = \hat{c} + \hat{\alpha}_1^{(m)} y_t + \hat{\alpha}_2^{(m)} y_{t-1} + \cdots + \hat{\alpha}_m^{(m)} y_{t-m+1} + \hat{e}_t
-  \]\newline
+\begin{itemize}
 
 \item Si les données proviennent d'un processus AR($p$), alors l'autocorrélation partielle est nulle pour $m > p$ :
   \[
@@ -1509,7 +1566,7 @@
 
 \end{frame}
 
-\begin{frame}{Tests portmanteau de Box-Pierce et de Ljung-Box}
+\begin{frame}{Tests portmanteau de Box-Pierce et de Ljung-Box (1/2)}
 
 \begin{itemize}
 
@@ -1520,10 +1577,26 @@
   Q_{BP}(m) = T \sum_{k=1}^{m} \hat{\rho}(k)^2 \xrightarrow{d} \chi^2(m)
   \]
 
-\item En petit échantillon, $\Var[\hat{\rho}(k)] \approx \dfrac{T-k}{T(T+2)}$ est plus précis que $1/T$. D'où la statistique de \textbf{Ljung-Box} (1978), utilisée en pratique :
-  \[
-  Q_{LB}(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{\rho}(k)^2}{T-k} \xrightarrow{d} \chi^2(m)
-  \]
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Tests portmanteau de Box-Pierce et de Ljung-Box (2/2)}
+
+\begin{itemize}
+
+\item En petit échantillon, $\Var[\hat{\rho}(k)] \approx \dfrac{T-k}{T(T+2)}$ est plus précis que $1/T$.
+
+\end{itemize}
+
+\begin{proposition}[Ljung et Box, 1978]
+Sous $H_0$, la statistique de \textbf{Ljung-Box}, utilisée en pratique, vérifie :
+\[
+Q_{LB}(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{\rho}(k)^2}{T-k} \xrightarrow{d} \chi^2(m)
+\]
+\end{proposition}
+
+\begin{itemize}
 
 \item On rejette $H_0$ au niveau 5\% si $Q_{LB}(m)$ dépasse le quantile à 95\% du $\chi^2(m)$ : au moins une des $m$ premières autocorrélations est non nulle.
 
@@ -1533,17 +1606,20 @@
 
 \begin{frame}{Test de Ljung-Box sur les résidus d'un ARMA}
 
+\begin{proposition}
+Appliqué aux résidus d'un ARMA($p$, $q$) estimé, le test perd \textbf{$p + q$ degrés de liberté} :
+\[
+Q_{LB}(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{\rho}_{\hat{\varepsilon}}(k)^2}{T-k} \xrightarrow{d} \chi^2(m - p - q)
+\]
+\end{proposition}
+
 \begin{itemize}
 
-\item Appliqué aux résidus d'un ARMA($p$, $q$) estimé, le test perd \textbf{$p + q$ degrés de liberté} :
-  \[
-  Q_{LB}(m) = T(T+2) \sum_{k=1}^{m} \frac{\hat{\rho}_{\hat{\varepsilon}}(k)^2}{T-k} \xrightarrow{d} \chi^2(m - p - q)
-  \]
-  L'estimation choisit les $p + q$ coefficients pour rendre les résidus aussi peu corrélés que possible, ce qui réduit $Q$. Avec un $\chi^2(m)$, on rejetterait trop rarement.\newline
+\item L'estimation choisit les $p + q$ coefficients pour rendre les résidus aussi peu corrélés que possible, ce qui réduit $Q$. Avec un $\chi^2(m)$, on rejetterait trop rarement.
 
-\item \textbf{Choix de $m$ :} il faut $m > p + q$. Un $m$ trop petit ne teste pas la dynamique lointaine ; un $m$ trop grand dilue la puissance. On prend souvent $m = 10$ ou $20$.\newline
+\item \textbf{Choix de $m$ :} il faut $m > p + q$. Un $m$ trop petit ne teste pas la dynamique lointaine ; un $m$ trop grand dilue la puissance. On prend souvent $m = 10$ ou $20$.
 
-\item \textbf{En cas de rejet,} on revient à l'étape d'identification.\newline
+\item \textbf{En cas de rejet,} on revient à l'étape d'identification.
 
 \item \textbf{Autres diagnostics :} sur-ajustement (estimer un ARMA($p+1$, $q$) ou ARMA($p$, $q+1$) et tester le coefficient ajouté par Wald ou LR), normalité des résidus (Jarque-Bera), hétéroscédasticité conditionnelle (autocorrélations de $\hat{\varepsilon}_t^2$).
 
