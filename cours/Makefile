@@ -7,6 +7,8 @@ all: $(PDFS)
 	@rubber --src-specials --unsafe --pdf $<
 	@rubber --clean $<
 
+chapitre-5.pdf: $(wildcard donnees/chapitre-5-*.dat)
+
 clean-all:
 	@rm -f *.pdf
 

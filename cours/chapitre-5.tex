@@ -1,0 +1,1542 @@
+\synctex=1
+\documentclass[11pt,aspectratio=169]{beamer}
+
+\usepackage{series-temporelles}
+
+\title{Processus non stationnaires et tests de racine unitaire}
+\subtitle{Séries Temporelles}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}{Plan}
+\tableofcontents
+\end{frame}
+
+%==============================================================================
+\section{Introduction}
+%==============================================================================
+
+\begin{frame}{Pourquoi un chapitre sur la non-stationnarité ?}
+
+\begin{itemize}
+
+\item Les résultats asymptotiques du chapitre 3 (normalité de l'EMV, tests de Wald, du rapport de vraisemblance et du multiplicateur de Lagrange) supposent la \textbf{stationnarité}.\newline
+
+\item Au chapitre 3, on a vu qu'en $\phi = 1$ la statistique de Student de $H_0 : \phi = 1$ n'a plus une loi $N(0,1)$ : avec la valeur critique $-1{,}645$, on rejette à tort $H_0$ dans 45\,\% des cas.\newline
+
+\item Ce chapitre donne les outils pour étudier les processus intégrés d'ordre 1 :
+  \begin{itemize}
+  \item le \textbf{mouvement brownien} et le \textbf{théorème central limite fonctionnel} ;
+  \item la loi limite de $\hat{\phi}$ quand $\phi = 1$ (Dickey-Fuller) ;
+  \item des tests dont l'hypothèse nulle est la racine unitaire (Dickey-Fuller, Schmidt-Phillips) ou la stationnarité (KPSS).
+  \end{itemize}\vspace{0.3cm}
+
+\item Référence : Hamilton (1994), \textit{Time Series Analysis}, chapitre 17.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Régression fallacieuse}
+
+\begin{itemize}
+
+\item Soient $X_t$ et $Y_t$ deux marches aléatoires \textbf{indépendantes}. On régresse $Y_t$ sur une constante et $X_t$ :
+  \[
+  Y_t = \alpha + \beta X_t + u_t
+  \]
+  et l'on teste $H_0 : \beta = 0$ (qui est vraie) au seuil de 5\,\%.\newline
+
+\item Simulation (5000 tirages par taille d'échantillon) :
+\begin{center}
+\begin{tabular}{lcccccc}
+\hline
+$T$ & 25 & 50 & 100 & 200 & 500 & 1000 \\
+\hline
+Rejet de $H_0$ & 55\,\% & 68\,\% & 78\,\% & 84\,\% & 90\,\% & 92\,\% \\
+Médiane du $R^2$ & 0,18 & 0,17 & 0,18 & 0,16 & 0,18 & 0,16 \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.3cm}
+
+\item Le test conclut à une relation qui n'existe pas, et d'autant plus souvent que $T$ est grand ; le $R^2$ ne tend pas vers zéro (Granger et Newbold, 1974).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Régression fallacieuse : pourquoi ?}
+
+\begin{itemize}
+
+\item Sous $H_0$, le résidu $u_t = Y_t - \alpha$ est une marche aléatoire : les hypothèses de la régression (erreurs stationnaires) ne sont pas satisfaites.\newline
+
+\item Phillips (1986) montre que :
+  \begin{itemize}
+  \item $\hat{\beta}$ ne converge pas vers $0$ mais vers une \textbf{variable aléatoire} ;
+  \item la statistique de Student \textbf{diverge} à la vitesse $\sqrt{T}$ : la probabilité de rejet tend vers 1 ;
+  \item le $R^2$ converge vers une variable aléatoire non nulle.
+  \end{itemize}\vspace{0.3cm}
+
+\item Ces lois limites ne relèvent pas du théorème central limite usuel : elles s'écrivent avec des \textbf{intégrales du mouvement brownien}. La section suivante en donne les outils, et l'on reviendra sur ce résultat.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{Mouvement brownien et théorème central limite fonctionnel}
+%==============================================================================
+
+\begin{frame}{Le mouvement brownien standard}
+
+\begin{definition}[Mouvement brownien standard]
+Un processus en temps continu $(W(r), r \in [0,1])$ tel que :
+\begin{enumerate}
+\item $W(0) = 0$ ;
+\item pour $0 \leq r_1 < r_2 < \cdots < r_k \leq 1$, les accroissements $W(r_2) - W(r_1), \ldots, W(r_k) - W(r_{k-1})$ sont \textbf{indépendants} ;
+\item pour $r < s$, $W(s) - W(r) \sim N(0, s - r)$ ;
+\item les trajectoires $r \mapsto W(r)$ sont continues.
+\end{enumerate}
+\end{definition}
+
+\begin{itemize}
+
+\item En particulier $W(r) \sim N(0, r)$ et $W(1) \sim N(0,1)$, donc $W(1)^2 \sim \chi^2(1)$.
+
+\item Les trajectoires sont continues mais \textbf{nulle part dérivables}.
+
+\item Le processus $\sigma W(r)$ est un mouvement brownien de variance $\sigma^2$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{La marche aléatoire renormalisée}
+
+\begin{itemize}
+
+\item Soit $(\varepsilon_t)$ une suite i.i.d. d'espérance nulle et de variance $\sigma^2$, et $Y_t = \varepsilon_1 + \cdots + \varepsilon_t$ la marche aléatoire ($Y_0 = 0$).\newline
+
+\item Pour $r \in [0,1]$, on définit la marche aléatoire \textbf{renormalisée} :
+  \[
+  X_T(r) = \frac{1}{\sigma\sqrt{T}} \sum_{t=1}^{\lfloor Tr \rfloor} \varepsilon_t = \frac{Y_{\lfloor Tr \rfloor}}{\sigma\sqrt{T}}
+  \]
+
+\item C'est une fonction \textbf{en escalier} de $r$, qui saute en $r = 1/T, 2/T, \ldots, 1$.\newline
+
+\item On renormalise le temps (les $T$ dates deviennent l'intervalle $[0,1]$) et l'amplitude (division par $\sigma\sqrt{T}$, car $\Var[Y_T] = T\sigma^2$).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Convergence pour $r$ fixé}
+
+\begin{itemize}
+
+\item Pour $r$ fixé, le théorème central limite donne :
+  \[
+  X_T(r) = \sqrt{\frac{\lfloor Tr \rfloor}{T}} \cdot \frac{1}{\sigma\sqrt{\lfloor Tr \rfloor}} \sum_{t=1}^{\lfloor Tr \rfloor} \varepsilon_t \xrightarrow{d} \sqrt{r}\, N(0,1) = N(0, r)
+  \]
+  C'est la loi de $W(r)$.\newline
+
+\item De même, pour $r < s$, l'accroissement $X_T(s) - X_T(r)$ ne fait intervenir que les $\varepsilon_t$ de dates comprises entre $Tr$ et $Ts$ : il converge vers une loi $N(0, s - r)$, et les accroissements sur des intervalles disjoints sont indépendants.\newline
+
+\item Les lois de $X_T$ ressemblent donc de plus en plus à celles du mouvement brownien. Le transparent suivant le montre sur une trajectoire.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Du bruit blanc au mouvement brownien : illustration}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\linewidth,
+    height=5.8cm,
+    xmin=0, xmax=1,
+    ymin=-3.3, ymax=0.5,
+    xlabel={$r$},
+    ylabel={$X_T(r)$},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+]
+\addplot[darkred, thick, const plot] coordinates {(0.000,0.000) (0.100,-0.547) (0.200,-0.835) (0.300,-1.251) (0.400,-1.337) (0.500,-2.029) (0.600,-2.537) (0.700,-2.410) (0.800,-2.683) (0.900,-2.781) (1.000,-2.286)};
+\addlegendentry{$T = 10$}
+\addplot[darkgreen, const plot] coordinates {(0.000,0.000) (0.010,-0.064) (0.020,-0.200) (0.030,-0.393) (0.040,-0.500) (0.050,-0.463) (0.060,-0.397) (0.070,-0.466) (0.080,-0.446) (0.090,-0.460) (0.100,-0.547) (0.110,-0.545) (0.120,-0.556) (0.130,-0.735) (0.140,-0.743) (0.150,-0.746) (0.160,-0.855) (0.170,-0.937) (0.180,-1.007) (0.190,-0.978) (0.200,-0.835) (0.210,-0.793) (0.220,-0.958) (0.230,-1.130) (0.240,-1.128) (0.250,-1.246) (0.260,-1.348) (0.270,-1.346) (0.280,-1.342) (0.290,-1.321) (0.300,-1.251) (0.310,-1.203) (0.320,-1.257) (0.330,-1.191) (0.340,-1.209) (0.350,-1.141) (0.360,-1.172) (0.370,-1.174) (0.380,-1.231) (0.390,-1.206) (0.400,-1.337) (0.410,-1.380) (0.420,-1.229) (0.430,-1.316) (0.440,-1.465) (0.450,-1.483) (0.460,-1.561) (0.470,-1.728) (0.480,-1.847) (0.490,-1.906) (0.500,-2.029) (0.510,-2.160) (0.520,-2.136) (0.530,-2.248) (0.540,-2.444) (0.550,-2.558) (0.560,-2.556) (0.570,-2.500) (0.580,-2.672) (0.590,-2.601) (0.600,-2.537) (0.610,-2.756) (0.620,-2.710) (0.630,-2.564) (0.640,-2.502) (0.650,-2.516) (0.660,-2.561) (0.670,-2.340) (0.680,-2.477) (0.690,-2.524) (0.700,-2.410) (0.710,-2.215) (0.720,-2.317) (0.730,-2.360) (0.740,-2.518) (0.750,-2.399) (0.760,-2.402) (0.770,-2.343) (0.780,-2.375) (0.790,-2.527) (0.800,-2.683) (0.810,-2.550) (0.820,-2.692) (0.830,-2.662) (0.840,-2.873) (0.850,-2.992) (0.860,-2.968) (0.870,-2.919) (0.880,-2.746) (0.890,-2.689) (0.900,-2.781) (0.910,-2.544) (0.920,-2.551) (0.930,-2.510) (0.940,-2.490) (0.950,-2.512) (0.960,-2.337) (0.970,-2.215) (0.980,-2.291) (0.990,-2.278) (1.000,-2.286)};
+\addlegendentry{$T = 100$}
+\addplot[darkblue, thin, const plot] coordinates {(0.000,0.000) (0.001,0.000) (0.002,0.009) (0.003,0.001) (0.004,-0.027) (0.005,-0.042) (0.006,-0.073) (0.007,-0.071) (0.008,-0.029) (0.009,-0.044) (0.010,-0.064) (0.011,-0.048) (0.012,-0.037) (0.013,-0.034) (0.014,-0.063) (0.015,-0.064) (0.016,-0.042) (0.017,-0.085) (0.018,-0.099) (0.019,-0.159) (0.020,-0.200) (0.021,-0.258) (0.022,-0.266) (0.023,-0.306) (0.024,-0.297) (0.025,-0.292) (0.026,-0.298) (0.027,-0.378) (0.028,-0.395) (0.029,-0.396) (0.030,-0.393) (0.031,-0.441) (0.032,-0.456) (0.033,-0.487) (0.034,-0.513) (0.035,-0.479) (0.036,-0.505) (0.037,-0.506) (0.038,-0.478) (0.039,-0.496) (0.040,-0.500) (0.041,-0.496) (0.042,-0.494) (0.043,-0.533) (0.044,-0.531) (0.045,-0.488) (0.046,-0.537) (0.047,-0.509) (0.048,-0.506) (0.049,-0.526) (0.050,-0.463) (0.051,-0.439) (0.052,-0.477) (0.053,-0.474) (0.054,-0.456) (0.055,-0.462) (0.056,-0.440) (0.057,-0.442) (0.058,-0.421) (0.059,-0.376) (0.060,-0.397) (0.061,-0.391) (0.062,-0.405) (0.063,-0.401) (0.064,-0.439) (0.065,-0.457) (0.066,-0.463) (0.067,-0.435) (0.068,-0.399) (0.069,-0.441) (0.070,-0.466) (0.071,-0.445) (0.072,-0.508) (0.073,-0.523) (0.074,-0.526) (0.075,-0.486) (0.076,-0.465) (0.077,-0.475) (0.078,-0.487) (0.079,-0.494) (0.080,-0.446) (0.081,-0.460) (0.082,-0.469) (0.083,-0.458) (0.084,-0.462) (0.085,-0.468) (0.086,-0.504) (0.087,-0.504) (0.088,-0.518) (0.089,-0.481) (0.090,-0.460) (0.091,-0.461) (0.092,-0.440) (0.093,-0.451) (0.094,-0.418) (0.095,-0.418) (0.096,-0.399) (0.097,-0.440) (0.098,-0.429) (0.099,-0.482) (0.100,-0.547) (0.101,-0.556) (0.102,-0.585) (0.103,-0.580) (0.104,-0.509) (0.105,-0.535) (0.106,-0.555) (0.107,-0.548) (0.108,-0.533) (0.109,-0.538) (0.110,-0.545) (0.111,-0.523) (0.112,-0.506) (0.113,-0.539) (0.114,-0.541) (0.115,-0.540) (0.116,-0.574) (0.117,-0.565) (0.118,-0.592) (0.119,-0.562) (0.120,-0.556) (0.121,-0.553) (0.122,-0.572) (0.123,-0.575) (0.124,-0.638) (0.125,-0.674) (0.126,-0.663) (0.127,-0.730) (0.128,-0.703) (0.129,-0.758) (0.130,-0.735) (0.131,-0.761) (0.132,-0.737) (0.133,-0.733) (0.134,-0.781) (0.135,-0.742) (0.136,-0.696) (0.137,-0.698) (0.138,-0.707) (0.139,-0.712) (0.140,-0.743) (0.141,-0.708) (0.142,-0.725) (0.143,-0.727) (0.144,-0.752) (0.145,-0.772) (0.146,-0.812) (0.147,-0.772) (0.148,-0.777) (0.149,-0.747) (0.150,-0.746) (0.151,-0.768) (0.152,-0.778) (0.153,-0.796) (0.154,-0.796) (0.155,-0.808) (0.156,-0.817) (0.157,-0.861) (0.158,-0.886) (0.159,-0.834) (0.160,-0.855) (0.161,-0.889) (0.162,-0.878) (0.163,-0.833) (0.164,-0.879) (0.165,-0.886) (0.166,-0.906) (0.167,-0.962) (0.168,-0.938) (0.169,-0.939) (0.170,-0.937) (0.171,-0.961) (0.172,-0.946) (0.173,-0.963) (0.174,-0.968) (0.175,-1.003) (0.176,-1.041) (0.177,-0.999) (0.178,-1.015) (0.179,-1.006) (0.180,-1.007) (0.181,-1.021) (0.182,-1.037) (0.183,-1.017) (0.184,-1.027) (0.185,-1.032) (0.186,-1.031) (0.187,-0.994) (0.188,-0.972) (0.189,-0.960) (0.190,-0.978) (0.191,-1.022) (0.192,-0.991) (0.193,-0.961) (0.194,-0.965) (0.195,-0.948) (0.196,-0.924) (0.197,-0.897) (0.198,-0.868) (0.199,-0.883) (0.200,-0.835) (0.201,-0.874) (0.202,-0.847) (0.203,-0.831) (0.204,-0.804) (0.205,-0.744) (0.206,-0.697) (0.207,-0.733) (0.208,-0.787) (0.209,-0.761) (0.210,-0.793) (0.211,-0.793) (0.212,-0.767) (0.213,-0.819) (0.214,-0.886) (0.215,-0.877) (0.216,-0.876) (0.217,-0.884) (0.218,-0.883) (0.219,-0.910) (0.220,-0.958) (0.221,-0.963) (0.222,-0.994) (0.223,-1.046) (0.224,-1.030) (0.225,-1.032) (0.226,-1.019) (0.227,-1.050) (0.228,-1.071) (0.229,-1.102) (0.230,-1.130) (0.231,-1.124) (0.232,-1.149) (0.233,-1.138) (0.234,-1.127) (0.235,-1.063) (0.236,-1.107) (0.237,-1.079) (0.238,-1.082) (0.239,-1.082) (0.240,-1.128) (0.241,-1.143) (0.242,-1.119) (0.243,-1.122) (0.244,-1.119) (0.245,-1.128) (0.246,-1.092) (0.247,-1.092) (0.248,-1.162) (0.249,-1.184) (0.250,-1.246) (0.251,-1.349) (0.252,-1.366) (0.253,-1.324) (0.254,-1.322) (0.255,-1.359) (0.256,-1.389) (0.257,-1.353) (0.258,-1.348) (0.259,-1.347) (0.260,-1.348) (0.261,-1.347) (0.262,-1.322) (0.263,-1.304) (0.264,-1.297) (0.265,-1.330) (0.266,-1.314) (0.267,-1.336) (0.268,-1.301) (0.269,-1.341) (0.270,-1.346) (0.271,-1.346) (0.272,-1.388) (0.273,-1.333) (0.274,-1.287) (0.275,-1.302) (0.276,-1.278) (0.277,-1.266) (0.278,-1.348) (0.279,-1.340) (0.280,-1.342) (0.281,-1.340) (0.282,-1.374) (0.283,-1.382) (0.284,-1.388) (0.285,-1.350) (0.286,-1.340) (0.287,-1.340) (0.288,-1.292) (0.289,-1.309) (0.290,-1.321) (0.291,-1.379) (0.292,-1.329) (0.293,-1.299) (0.294,-1.270) (0.295,-1.249) (0.296,-1.245) (0.297,-1.238) (0.298,-1.246) (0.299,-1.253) (0.300,-1.251) (0.301,-1.203) (0.302,-1.186) (0.303,-1.187) (0.304,-1.206) (0.305,-1.226) (0.306,-1.175) (0.307,-1.159) (0.308,-1.157) (0.309,-1.168) (0.310,-1.203) (0.311,-1.205) (0.312,-1.178) (0.313,-1.190) (0.314,-1.197) (0.315,-1.204) (0.316,-1.201) (0.317,-1.251) (0.318,-1.258) (0.319,-1.285) (0.320,-1.257) (0.321,-1.282) (0.322,-1.264) (0.323,-1.215) (0.324,-1.225) (0.325,-1.244) (0.326,-1.238) (0.327,-1.238) (0.328,-1.270) (0.329,-1.255) (0.330,-1.191) (0.331,-1.200) (0.332,-1.206) (0.333,-1.239) (0.334,-1.229) (0.335,-1.268) (0.336,-1.303) (0.337,-1.263) (0.338,-1.292) (0.339,-1.257) (0.340,-1.209) (0.341,-1.201) (0.342,-1.184) (0.343,-1.122) (0.344,-1.128) (0.345,-1.147) (0.346,-1.190) (0.347,-1.188) (0.348,-1.141) (0.349,-1.111) (0.350,-1.141) (0.351,-1.168) (0.352,-1.184) (0.353,-1.175) (0.354,-1.181) (0.355,-1.174) (0.356,-1.165) (0.357,-1.174) (0.358,-1.176) (0.359,-1.169) (0.360,-1.172) (0.361,-1.156) (0.362,-1.097) (0.363,-1.078) (0.364,-1.076) (0.365,-1.130) (0.366,-1.117) (0.367,-1.179) (0.368,-1.223) (0.369,-1.196) (0.370,-1.174) (0.371,-1.179) (0.372,-1.233) (0.373,-1.245) (0.374,-1.266) (0.375,-1.246) (0.376,-1.175) (0.377,-1.168) (0.378,-1.192) (0.379,-1.229) (0.380,-1.231) (0.381,-1.237) (0.382,-1.273) (0.383,-1.269) (0.384,-1.306) (0.385,-1.271) (0.386,-1.237) (0.387,-1.203) (0.388,-1.218) (0.389,-1.201) (0.390,-1.206) (0.391,-1.218) (0.392,-1.229) (0.393,-1.270) (0.394,-1.315) (0.395,-1.290) (0.396,-1.296) (0.397,-1.290) (0.398,-1.258) (0.399,-1.313) (0.400,-1.337) (0.401,-1.332) (0.402,-1.319) (0.403,-1.331) (0.404,-1.299) (0.405,-1.292) (0.406,-1.331) (0.407,-1.360) (0.408,-1.335) (0.409,-1.320) (0.410,-1.380) (0.411,-1.337) (0.412,-1.318) (0.413,-1.276) (0.414,-1.288) (0.415,-1.297) (0.416,-1.333) (0.417,-1.253) (0.418,-1.258) (0.419,-1.208) (0.420,-1.229) (0.421,-1.223) (0.422,-1.276) (0.423,-1.288) (0.424,-1.257) (0.425,-1.297) (0.426,-1.263) (0.427,-1.252) (0.428,-1.285) (0.429,-1.301) (0.430,-1.316) (0.431,-1.317) (0.432,-1.334) (0.433,-1.360) (0.434,-1.370) (0.435,-1.402) (0.436,-1.443) (0.437,-1.445) (0.438,-1.417) (0.439,-1.465) (0.440,-1.465) (0.441,-1.486) (0.442,-1.517) (0.443,-1.490) (0.444,-1.506) (0.445,-1.459) (0.446,-1.483) (0.447,-1.471) (0.448,-1.478) (0.449,-1.502) (0.450,-1.483) (0.451,-1.488) (0.452,-1.469) (0.453,-1.471) (0.454,-1.505) (0.455,-1.508) (0.456,-1.507) (0.457,-1.476) (0.458,-1.505) (0.459,-1.506) (0.460,-1.561) (0.461,-1.540) (0.462,-1.574) (0.463,-1.631) (0.464,-1.633) (0.465,-1.598) (0.466,-1.647) (0.467,-1.681) (0.468,-1.705) (0.469,-1.740) (0.470,-1.728) (0.471,-1.754) (0.472,-1.777) (0.473,-1.758) (0.474,-1.782) (0.475,-1.768) (0.476,-1.799) (0.477,-1.837) (0.478,-1.895) (0.479,-1.837) (0.480,-1.847) (0.481,-1.839) (0.482,-1.840) (0.483,-1.835) (0.484,-1.833) (0.485,-1.773) (0.486,-1.806) (0.487,-1.855) (0.488,-1.887) (0.489,-1.929) (0.490,-1.906) (0.491,-1.880) (0.492,-1.910) (0.493,-1.954) (0.494,-1.965) (0.495,-1.921) (0.496,-2.011) (0.497,-1.994) (0.498,-2.028) (0.499,-1.995) (0.500,-2.029) (0.501,-2.038) (0.502,-2.086) (0.503,-2.117) (0.504,-2.073) (0.505,-2.047) (0.506,-2.060) (0.507,-2.087) (0.508,-2.147) (0.509,-2.159) (0.510,-2.160) (0.511,-2.163) (0.512,-2.166) (0.513,-2.201) (0.514,-2.204) (0.515,-2.205) (0.516,-2.164) (0.517,-2.105) (0.518,-2.109) (0.519,-2.134) (0.520,-2.136) (0.521,-2.155) (0.522,-2.178) (0.523,-2.180) (0.524,-2.213) (0.525,-2.194) (0.526,-2.197) (0.527,-2.189) (0.528,-2.195) (0.529,-2.218) (0.530,-2.248) (0.531,-2.256) (0.532,-2.273) (0.533,-2.266) (0.534,-2.266) (0.535,-2.309) (0.536,-2.307) (0.537,-2.349) (0.538,-2.369) (0.539,-2.378) (0.540,-2.444) (0.541,-2.441) (0.542,-2.436) (0.543,-2.441) (0.544,-2.454) (0.545,-2.466) (0.546,-2.497) (0.547,-2.506) (0.548,-2.523) (0.549,-2.520) (0.550,-2.558) (0.551,-2.551) (0.552,-2.546) (0.553,-2.551) (0.554,-2.565) (0.555,-2.547) (0.556,-2.600) (0.557,-2.585) (0.558,-2.577) (0.559,-2.569) (0.560,-2.556) (0.561,-2.577) (0.562,-2.585) (0.563,-2.565) (0.564,-2.552) (0.565,-2.545) (0.566,-2.593) (0.567,-2.576) (0.568,-2.539) (0.569,-2.507) (0.570,-2.500) (0.571,-2.549) (0.572,-2.519) (0.573,-2.524) (0.574,-2.604) (0.575,-2.592) (0.576,-2.639) (0.577,-2.680) (0.578,-2.700) (0.579,-2.660) (0.580,-2.672) (0.581,-2.663) (0.582,-2.608) (0.583,-2.557) (0.584,-2.561) (0.585,-2.568) (0.586,-2.608) (0.587,-2.630) (0.588,-2.617) (0.589,-2.604) (0.590,-2.601) (0.591,-2.569) (0.592,-2.594) (0.593,-2.595) (0.594,-2.572) (0.595,-2.554) (0.596,-2.520) (0.597,-2.507) (0.598,-2.517) (0.599,-2.506) (0.600,-2.537) (0.601,-2.589) (0.602,-2.571) (0.603,-2.573) (0.604,-2.563) (0.605,-2.617) (0.606,-2.628) (0.607,-2.647) (0.608,-2.674) (0.609,-2.746) (0.610,-2.756) (0.611,-2.728) (0.612,-2.716) (0.613,-2.735) (0.614,-2.735) (0.615,-2.711) (0.616,-2.799) (0.617,-2.803) (0.618,-2.785) (0.619,-2.764) (0.620,-2.710) (0.621,-2.674) (0.622,-2.664) (0.623,-2.655) (0.624,-2.630) (0.625,-2.647) (0.626,-2.648) (0.627,-2.620) (0.628,-2.558) (0.629,-2.563) (0.630,-2.564) (0.631,-2.558) (0.632,-2.515) (0.633,-2.516) (0.634,-2.470) (0.635,-2.500) (0.636,-2.506) (0.637,-2.513) (0.638,-2.488) (0.639,-2.455) (0.640,-2.502) (0.641,-2.531) (0.642,-2.521) (0.643,-2.542) (0.644,-2.590) (0.645,-2.557) (0.646,-2.541) (0.647,-2.526) (0.648,-2.541) (0.649,-2.508) (0.650,-2.516) (0.651,-2.481) (0.652,-2.510) (0.653,-2.537) (0.654,-2.530) (0.655,-2.553) (0.656,-2.531) (0.657,-2.523) (0.658,-2.552) (0.659,-2.550) (0.660,-2.561) (0.661,-2.532) (0.662,-2.552) (0.663,-2.566) (0.664,-2.528) (0.665,-2.457) (0.666,-2.394) (0.667,-2.392) (0.668,-2.385) (0.669,-2.336) (0.670,-2.340) (0.671,-2.371) (0.672,-2.367) (0.673,-2.353) (0.674,-2.379) (0.675,-2.431) (0.676,-2.477) (0.677,-2.456) (0.678,-2.480) (0.679,-2.484) (0.680,-2.477) (0.681,-2.458) (0.682,-2.469) (0.683,-2.453) (0.684,-2.481) (0.685,-2.492) (0.686,-2.525) (0.687,-2.489) (0.688,-2.490) (0.689,-2.513) (0.690,-2.524) (0.691,-2.531) (0.692,-2.509) (0.693,-2.560) (0.694,-2.592) (0.695,-2.604) (0.696,-2.524) (0.697,-2.494) (0.698,-2.498) (0.699,-2.475) (0.700,-2.410) (0.701,-2.417) (0.702,-2.429) (0.703,-2.391) (0.704,-2.375) (0.705,-2.354) (0.706,-2.370) (0.707,-2.309) (0.708,-2.255) (0.709,-2.237) (0.710,-2.215) (0.711,-2.280) (0.712,-2.259) (0.713,-2.266) (0.714,-2.252) (0.715,-2.230) (0.716,-2.241) (0.717,-2.294) (0.718,-2.283) (0.719,-2.306) (0.720,-2.317) (0.721,-2.336) (0.722,-2.347) (0.723,-2.420) (0.724,-2.381) (0.725,-2.373) (0.726,-2.338) (0.727,-2.275) (0.728,-2.275) (0.729,-2.332) (0.730,-2.360) (0.731,-2.398) (0.732,-2.414) (0.733,-2.412) (0.734,-2.475) (0.735,-2.464) (0.736,-2.512) (0.737,-2.502) (0.738,-2.506) (0.739,-2.516) (0.740,-2.518) (0.741,-2.535) (0.742,-2.554) (0.743,-2.608) (0.744,-2.609) (0.745,-2.550) (0.746,-2.488) (0.747,-2.446) (0.748,-2.424) (0.749,-2.445) (0.750,-2.399) (0.751,-2.401) (0.752,-2.403) (0.753,-2.412) (0.754,-2.410) (0.755,-2.423) (0.756,-2.426) (0.757,-2.460) (0.758,-2.472) (0.759,-2.400) (0.760,-2.402) (0.761,-2.410) (0.762,-2.393) (0.763,-2.370) (0.764,-2.406) (0.765,-2.412) (0.766,-2.383) (0.767,-2.375) (0.768,-2.371) (0.769,-2.322) (0.770,-2.343) (0.771,-2.340) (0.772,-2.357) (0.773,-2.310) (0.774,-2.372) (0.775,-2.393) (0.776,-2.409) (0.777,-2.388) (0.778,-2.369) (0.779,-2.325) (0.780,-2.375) (0.781,-2.351) (0.782,-2.360) (0.783,-2.382) (0.784,-2.364) (0.785,-2.394) (0.786,-2.459) (0.787,-2.471) (0.788,-2.518) (0.789,-2.539) (0.790,-2.527) (0.791,-2.517) (0.792,-2.467) (0.793,-2.473) (0.794,-2.522) (0.795,-2.546) (0.796,-2.575) (0.797,-2.613) (0.798,-2.600) (0.799,-2.620) (0.800,-2.683) (0.801,-2.660) (0.802,-2.664) (0.803,-2.653) (0.804,-2.649) (0.805,-2.629) (0.806,-2.628) (0.807,-2.589) (0.808,-2.576) (0.809,-2.563) (0.810,-2.550) (0.811,-2.596) (0.812,-2.602) (0.813,-2.610) (0.814,-2.603) (0.815,-2.646) (0.816,-2.594) (0.817,-2.591) (0.818,-2.630) (0.819,-2.684) (0.820,-2.692) (0.821,-2.695) (0.822,-2.718) (0.823,-2.715) (0.824,-2.735) (0.825,-2.718) (0.826,-2.741) (0.827,-2.742) (0.828,-2.711) (0.829,-2.630) (0.830,-2.662) (0.831,-2.676) (0.832,-2.703) (0.833,-2.678) (0.834,-2.714) (0.835,-2.730) (0.836,-2.731) (0.837,-2.762) (0.838,-2.792) (0.839,-2.807) (0.840,-2.873) (0.841,-2.919) (0.842,-2.932) (0.843,-2.927) (0.844,-2.933) (0.845,-2.989) (0.846,-3.004) (0.847,-2.979) (0.848,-2.961) (0.849,-2.964) (0.850,-2.992) (0.851,-2.972) (0.852,-2.990) (0.853,-3.027) (0.854,-3.052) (0.855,-3.007) (0.856,-3.000) (0.857,-2.963) (0.858,-2.978) (0.859,-2.949) (0.860,-2.968) (0.861,-2.973) (0.862,-2.894) (0.863,-2.870) (0.864,-2.885) (0.865,-2.888) (0.866,-2.878) (0.867,-2.840) (0.868,-2.855) (0.869,-2.910) (0.870,-2.919) (0.871,-2.918) (0.872,-2.915) (0.873,-2.873) (0.874,-2.863) (0.875,-2.838) (0.876,-2.872) (0.877,-2.845) (0.878,-2.779) (0.879,-2.754) (0.880,-2.746) (0.881,-2.741) (0.882,-2.685) (0.883,-2.714) (0.884,-2.718) (0.885,-2.703) (0.886,-2.680) (0.887,-2.693) (0.888,-2.684) (0.889,-2.693) (0.890,-2.689) (0.891,-2.693) (0.892,-2.729) (0.893,-2.730) (0.894,-2.702) (0.895,-2.733) (0.896,-2.740) (0.897,-2.719) (0.898,-2.753) (0.899,-2.747) (0.900,-2.781) (0.901,-2.745) (0.902,-2.672) (0.903,-2.608) (0.904,-2.615) (0.905,-2.591) (0.906,-2.587) (0.907,-2.584) (0.908,-2.535) (0.909,-2.577) (0.910,-2.544) (0.911,-2.545) (0.912,-2.501) (0.913,-2.495) (0.914,-2.516) (0.915,-2.507) (0.916,-2.484) (0.917,-2.483) (0.918,-2.467) (0.919,-2.484) (0.920,-2.551) (0.921,-2.523) (0.922,-2.501) (0.923,-2.496) (0.924,-2.494) (0.925,-2.461) (0.926,-2.476) (0.927,-2.498) (0.928,-2.504) (0.929,-2.466) (0.930,-2.510) (0.931,-2.472) (0.932,-2.493) (0.933,-2.527) (0.934,-2.488) (0.935,-2.491) (0.936,-2.532) (0.937,-2.543) (0.938,-2.514) (0.939,-2.476) (0.940,-2.490) (0.941,-2.477) (0.942,-2.454) (0.943,-2.474) (0.944,-2.463) (0.945,-2.464) (0.946,-2.481) (0.947,-2.497) (0.948,-2.495) (0.949,-2.494) (0.950,-2.512) (0.951,-2.525) (0.952,-2.490) (0.953,-2.483) (0.954,-2.455) (0.955,-2.417) (0.956,-2.398) (0.957,-2.327) (0.958,-2.353) (0.959,-2.327) (0.960,-2.337) (0.961,-2.279) (0.962,-2.225) (0.963,-2.287) (0.964,-2.317) (0.965,-2.296) (0.966,-2.271) (0.967,-2.248) (0.968,-2.250) (0.969,-2.236) (0.970,-2.215) (0.971,-2.218) (0.972,-2.185) (0.973,-2.257) (0.974,-2.237) (0.975,-2.269) (0.976,-2.239) (0.977,-2.246) (0.978,-2.274) (0.979,-2.262) (0.980,-2.291) (0.981,-2.320) (0.982,-2.370) (0.983,-2.371) (0.984,-2.355) (0.985,-2.322) (0.986,-2.327) (0.987,-2.294) (0.988,-2.293) (0.989,-2.296) (0.990,-2.278) (0.991,-2.245) (0.992,-2.255) (0.993,-2.263) (0.994,-2.268) (0.995,-2.266) (0.996,-2.294) (0.997,-2.262) (0.998,-2.274) (0.999,-2.260) (1.000,-2.286)};
+\addlegendentry{$T = 1000$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+{\small Une même trajectoire, vue avec $T = 10$, $100$ et $1000$ pas : quand $T$ augmente, la fonction en escalier $X_T$ ressemble de plus en plus à une trajectoire du mouvement brownien.}
+
+\end{frame}
+
+\begin{frame}{Quelques trajectoires du mouvement brownien}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\linewidth,
+    height=6cm,
+    xmin=0, xmax=1,
+    ymin=-2.6, ymax=2.6,
+    xlabel={$r$},
+    ylabel={$W(r)$},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    legend style={font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
+]
+\addplot[gray, dashed, domain=0:1, samples=200] {1.96*sqrt(x)};
+\addlegendentry{$\pm 1{,}96\sqrt{r}$}
+\addplot[gray, dashed, domain=0:1, samples=200, forget plot] {-1.96*sqrt(x)};
+\addplot[darkblue, very thin] table[x=r, y=w1] {donnees/chapitre-5-trajectoires.dat};
+\addplot[darkred, very thin] table[x=r, y=w2] {donnees/chapitre-5-trajectoires.dat};
+\addplot[darkgreen, very thin] table[x=r, y=w3] {donnees/chapitre-5-trajectoires.dat};
+\addplot[orange, very thin] table[x=r, y=w4] {donnees/chapitre-5-trajectoires.dat};
+\addplot[violet, very thin] table[x=r, y=w5] {donnees/chapitre-5-trajectoires.dat};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+{\small Cinq marches aléatoires gaussiennes renormalisées de $T = 100\,000$ pas, $X_T(r)$ : à cette échelle, on ne distingue plus les sauts. En pointillés, les bornes de l'intervalle de probabilité 95\,\% de $W(r) \sim N(0, r)$.}
+
+\end{frame}
+
+\begin{frame}{Propriétés du mouvement brownien}
+
+\begin{itemize}
+
+\item \textbf{Covariance :} pour $r \leq s$, $W(s) = W(r) + (W(s) - W(r))$ avec un accroissement indépendant de $W(r)$, donc $\Cov(W(r), W(s)) = \Var[W(r)] = \min(r, s)$.
+
+\item \textbf{Martingale :} $\E[W(s) \mid W(u), u \leq r] = W(r)$ pour $r \leq s$, comme pour la marche aléatoire.
+
+\item \textbf{Autosimilarité :} pour tout $c > 0$, le processus $r \mapsto W(c\, r) / \sqrt{c}$ est encore un mouvement brownien. Une portion de trajectoire, agrandie avec le bon facteur, ressemble à la trajectoire entière : un zoom ne la lisse pas. L'exposant $1/2$ est essentiel : $r \mapsto r Z$, avec $Z \sim N(0,1)$, est autosimilaire d'exposant 1 ($c\,r Z / c = r Z$), et c'est une droite, dérivable.
+
+\item \textbf{Non-dérivabilité :} conséquence de l'autosimilarité d'exposant $1/2$ (deux transparents plus loin). Presque sûrement, la trajectoire n'est dérivable en \textbf{aucun} point (Paley, Wiener et Zygmund, 1933, admis).
+
+\item \textbf{Variation :} sur $T$ intervalles de longueur $1/T$, $\sum |\Delta W_t|$ est d'ordre $\sqrt{T}$ (longueur infinie), mais $\sum (\Delta W_t)^2 \to 1$ (variation quadratique finie). On s'en servira pour l'intégrale d'Itô.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Autosimilarité}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.9\linewidth,
+    height=5.4cm,
+    xmin=0, xmax=1,
+    xlabel={$s$},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    legend columns=3,
+    legend cell align=left,
+    legend style={font=\scriptsize, at={(0.5,1.03)}, anchor=south, draw=none},
+]
+\addplot[darkblue, very thin] table[x=s, y=z1] {donnees/chapitre-5-zoom.dat};
+\addlegendentry{$W(s)$\quad}
+\addplot[darkred, very thin] table[x=s, y=z10] {donnees/chapitre-5-zoom.dat};
+\addlegendentry{$\sqrt{10}\, W(s/10)$\quad}
+\addplot[darkgreen, very thin] table[x=s, y=z100] {donnees/chapitre-5-zoom.dat};
+\addlegendentry{$10\, W(s/100)$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+{\small Une même trajectoire regardée sur $[0, 1]$, $[0;\, 0{,}1]$ et $[0;\, 0{,}01]$. Chaque zoom, étiré à $[0, 1]$ en temps et multiplié par la racine du facteur d'agrandissement, a l'allure, et la loi, d'une trajectoire entière : les irrégularités se retrouvent à toutes les échelles.}
+
+\end{frame}
+
+\begin{frame}{Non-dérivabilité : des sécantes de plus en plus courtes}
+
+\begin{center}
+\begin{tikzpicture}
+\pgfplotsset{
+  fenetre/.style={
+    width=0.34\linewidth, height=2.75cm,
+    xmin=0, xmax=1, xtick={0,1}, xticklabels={$r_0$, $r_0 + h$},
+    tick label style={font=\tiny},
+    yticklabel style={/pgf/number format/fixed},
+    title style={font=\scriptsize, yshift=-5pt},
+    every y tick scale label/.style={at={(rel axis cs:0,1)}, anchor=south west, inner sep=1pt, font=\tiny},
+  },
+}
+\begin{axis}[fenetre, name=p1, title={$h = 0{,}1$}]
+\addplot[darkblue, very thin] table[x=s, y=dw] {donnees/chapitre-5-fenetre-1.dat};
+\addplot[darkred, thick, mark=*, mark size=1.1pt] table[x=s, y=dw, skip coords between index={1}{1000}] {donnees/chapitre-5-fenetre-1.dat};
+\end{axis}
+\begin{axis}[fenetre, name=p2, at={($(p1.east)+(1.5cm,0)$)}, anchor=west, title={$h = 0{,}01$}]
+\addplot[darkblue, very thin] table[x=s, y=dw] {donnees/chapitre-5-fenetre-2.dat};
+\addplot[darkred, thick, mark=*, mark size=1.1pt] table[x=s, y=dw, skip coords between index={1}{1000}] {donnees/chapitre-5-fenetre-2.dat};
+\end{axis}
+\begin{axis}[fenetre, name=p3, at={($(p2.east)+(1.5cm,0)$)}, anchor=west, title={$h = 0{,}001$}]
+\addplot[darkblue, very thin] table[x=s, y=dw] {donnees/chapitre-5-fenetre-3.dat};
+\addplot[darkred, thick, mark=*, mark size=1.1pt] table[x=s, y=dw, skip coords between index={1}{100}] {donnees/chapitre-5-fenetre-3.dat};
+\end{axis}
+\begin{axis}[fenetre, name=p4, at={($(p1.south)+(0,-0.95cm)$)}, anchor=north, title={$h = 10^{-4}$}]
+\addplot[darkblue, very thin] table[x=s, y=dw] {donnees/chapitre-5-fenetre-4.dat};
+\addplot[darkred, thick, mark=*, mark size=1.1pt] table[x=s, y=dw, skip coords between index={1}{1000}] {donnees/chapitre-5-fenetre-4.dat};
+\end{axis}
+\begin{axis}[fenetre, name=p5, at={($(p4.east)+(1.5cm,0)$)}, anchor=west, title={$h = 10^{-5}$}]
+\addplot[darkblue, very thin] table[x=s, y=dw] {donnees/chapitre-5-fenetre-5.dat};
+\addplot[darkred, thick, mark=*, mark size=1.1pt] table[x=s, y=dw, skip coords between index={1}{1000}] {donnees/chapitre-5-fenetre-5.dat};
+\end{axis}
+\begin{axis}[fenetre, name=p6, at={($(p5.east)+(1.5cm,0)$)}, anchor=west, title={$h = 10^{-6}$}]
+\addplot[darkblue, very thin] table[x=s, y=dw] {donnees/chapitre-5-fenetre-6.dat};
+\addplot[darkred, thick, mark=*, mark size=1.1pt] table[x=s, y=dw, skip coords between index={1}{1000}] {donnees/chapitre-5-fenetre-6.dat};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-10pt}
+\begin{center}
+\footnotesize
+\begin{tabular}{lccccccc}
+\hline
+Pente de la sécante, $h =$ & $0{,}1$ & $0{,}01$ & $0{,}001$ & $10^{-4}$ & $10^{-5}$ & $10^{-6}$ & $h \to 0$ \\
+\hline
+Brownien $W$ & $-4{,}5$ & $-8{,}6$ & $32{,}9$ & $-35{,}9$ & $291$ & $1137$ & pas de limite \\
+Fonction lisse $\sin(2\pi r)$ & $-5{,}88$ & $-6{,}28$ & $-6{,}28$ & $-6{,}28$ & $-6{,}28$ & $-6{,}28$ & $-2\pi$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{-4pt}
+{\scriptsize Axe vertical : $W(r) - W(r_0)$, avec $r_0 = 0{,}5$. En rouge, la sécante entre $r_0$ et $r_0 + h$. En dessous de $h = 10^{-4}$, la trajectoire est raffinée par des ponts browniens.}
+
+\end{frame}
+
+\begin{frame}{Non-dérivabilité : hauteur et largeur des sécantes}
+
+\begin{itemize}
+
+\item Sur la fenêtre $[r_0, r_0 + h]$, la pente de la sécante est le rapport de sa \textbf{hauteur} $\Delta = W(r_0 + h) - W(r_0)$ (axe vertical) à sa \textbf{largeur} $h$ (axe horizontal).\newline
+
+\item \textbf{Fonction dérivable :} $\Delta \approx f'(r_0)\, h$. La hauteur est proportionnelle à la largeur, et la pente $\Delta / h$ tend vers $f'(r_0)$.\newline
+
+\item \textbf{Mouvement brownien :} $\Delta \sim N(0, h)$, de taille typique (l'écart type) $\sqrt{h}$, bien plus grande que $h$ quand $h$ est petit :
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Largeur $h$ & $10^{-2}$ & $10^{-4}$ & $10^{-6}$ \\
+Hauteur typique $\sqrt{h}$ & $10^{-1}$ & $10^{-2}$ & $10^{-3}$ \\
+Pente typique $\sqrt{h} / h = 1/\sqrt{h}$ & $10$ & $100$ & $1000$ \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.2cm}
+
+\item Ce sont les échelles des axes verticaux des panneaux du transparent précédent : quand la largeur est divisée par $100$, la hauteur n'est divisée que par $10$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Non-dérivabilité : la pente n'a pas de limite}
+
+\begin{itemize}
+\setlength{\itemsep}{6pt}
+
+\item \textbf{Raisonnons par l'absurde :} supposons $W$ dérivable en $r_0$. La pente $\Delta / h$ tend alors vers le nombre fini $W'(r_0)$, et
+  \[
+  \frac{\Delta}{\sqrt{h}} = \sqrt{h} \times \frac{\Delta}{h} \xrightarrow[h \to 0]{} 0 \times W'(r_0) = 0
+  \]
+
+\item \textbf{Or} $\Delta / \sqrt{h} \sim N(0, 1)$ \textbf{pour tout} $h$ : sa loi ne change pas quand $h$ diminue. En particulier, $P\left( |\Delta / \sqrt{h}| > 1 \right) = 0{,}32$ pour tout $h$, alors qu'une quantité qui tend vers $0$ finit par rester sous $1$.
+
+\item \textbf{Contradiction :} $W$ n'est presque sûrement pas dérivable en $r_0$.
+
+\item \textbf{Autosimilarité :} il en va de même pour toute la fenêtre. Divisé par $\sqrt{h}$, chaque panneau des sécantes est une trajectoire brownienne standard : le zoom ne la redresse jamais.
+
+\item \textbf{Sur la simulation :} $\Delta / \sqrt{h}$ (pente $\times \sqrt{h}$) vaut $-1{,}42$ ; $-0{,}86$ ; $1{,}04$ ; $-0{,}36$ ; $0{,}92$ ; $1{,}14$ pour $h = 10^{-1}, \ldots, 10^{-6}$ : aucune tendance vers $0$.
+
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Théorème central limite fonctionnel}
+
+\begin{theorem}[Donsker, admis]
+Si $(\varepsilon_t)$ est i.i.d. d'espérance nulle et de variance $\sigma^2$, alors
+\[
+X_T(\cdot) \Rightarrow W(\cdot)
+\]
+où $\Rightarrow$ désigne la convergence en loi de la \textbf{fonction} $X_T$ (dans l'espace des fonctions sur $[0,1]$) vers le mouvement brownien standard.
+\end{theorem}
+
+\begin{itemize}
+
+\item Ce n'est pas seulement la convergence de $X_T(r)$ pour chaque $r$ : c'est la convergence de la \textbf{trajectoire entière}.\newline
+
+\item C'est ce qui permet de traiter des quantités qui dépendent de toute la trajectoire, comme $\int_0^1 X_T(r)^2\, dr$.\newline
+
+\item Le théorème reste vrai sous des hypothèses plus faibles (différences de martingale). On verra le cas des processus linéaires dans la section sur la variance de long terme.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Théorème de l'application continue}
+
+\begin{theorem}[Application continue, admis]
+Si $S_T(\cdot) \Rightarrow S(\cdot)$ et si $g$ est une fonctionnelle continue, alors $g(S_T) \xrightarrow{d} g(S)$.
+\end{theorem}
+
+\begin{itemize}
+
+\item \textbf{Exemples}, appliqués au théorème de Donsker :
+  \[
+  X_T(1)^2 \xrightarrow{d} W(1)^2, \qquad
+  \int_0^1 X_T(r)\, dr \xrightarrow{d} \int_0^1 W(r)\, dr,
+  \]
+  \[
+  \int_0^1 X_T(r)^2\, dr \xrightarrow{d} \int_0^1 W(r)^2\, dr
+  \]
+
+\item Le théorème s'applique à plusieurs fonctionnelles à la fois : leurs limites sont des fonctions de la \textbf{même} trajectoire $W$, donc dépendantes.\newline
+
+\item Les intégrales $\int_0^1 W(r)\,dr$ et $\int_0^1 W(r)^2\,dr$ sont des variables aléatoires (une valeur par trajectoire). Leurs lois n'ont pas d'expression simple, mais se simulent facilement.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Lois limites des moments empiriques}
+
+\begin{proposition}
+Soit $Y_t = Y_{t-1} + \varepsilon_t$, $Y_0 = 0$, avec $(\varepsilon_t)$ i.i.d. d'espérance nulle et de variance $\sigma^2$. Alors, conjointement :
+\begin{align*}
+\text{(a)} \quad & T^{-1/2} \sum_{t=1}^T \varepsilon_t \xrightarrow{d} \sigma W(1) \\
+\text{(b)} \quad & T^{-1} \sum_{t=1}^T Y_{t-1} \varepsilon_t \xrightarrow{d} \sigma^2 \int_0^1 W(r)\, dW(r) = \frac{\sigma^2}{2} \left( W(1)^2 - 1 \right) \\
+\text{(c)} \quad & T^{-3/2} \sum_{t=1}^T Y_{t-1} \xrightarrow{d} \sigma \int_0^1 W(r)\, dr \\
+\text{(d)} \quad & T^{-2} \sum_{t=1}^T Y_{t-1}^2 \xrightarrow{d} \sigma^2 \int_0^1 W(r)^2\, dr
+\end{align*}
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Preuve de (a), (c) et (d)}
+
+\begin{itemize}
+
+\item \textbf{(a)} $T^{-1/2} \sum_{t=1}^T \varepsilon_t = \sigma X_T(1)$, qui converge vers $\sigma W(1)$ par le théorème de Donsker (ou le TCL usuel).
+
+\item \textbf{(c) et (d)} Pour $r \in \left[\frac{t-1}{T}, \frac{t}{T}\right[$, $\lfloor Tr \rfloor = t - 1$, donc $X_T(r) = \frac{Y_{t-1}}{\sigma\sqrt{T}}$. $X_T$ est constante sur chacun des $T$ intervalles de longueur $1/T$, et les sommes sont \textbf{exactement} des intégrales :
+  \[
+  \int_0^1 X_T(r)\, dr = \sum_{t=1}^T \frac{1}{T} \cdot \frac{Y_{t-1}}{\sigma\sqrt{T}} = \frac{1}{\sigma}\, T^{-3/2} \sum_{t=1}^T Y_{t-1}
+  \]
+  \[
+  \int_0^1 X_T(r)^2\, dr = \sum_{t=1}^T \frac{1}{T} \cdot \frac{Y_{t-1}^2}{\sigma^2 T} = \frac{1}{\sigma^2}\, T^{-2} \sum_{t=1}^T Y_{t-1}^2
+  \]
+  Le théorème de l'application continue, avec $g(x) = \int_0^1 x(r)\,dr$ puis $g(x) = \int_0^1 x(r)^2\,dr$, donne les limites $\sigma \int_0^1 W(r)\,dr$ et $\sigma^2 \int_0^1 W(r)^2\,dr$.
+
+\item \textbf{Conjointement :} les trois statistiques sont des fonctionnelles de la \textbf{même} fonction $X_T$ ; on applique le théorème au triplet $\left( x(1), \int_0^1 x, \int_0^1 x^2 \right)$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Ce que dit la proposition}
+
+\begin{itemize}
+
+\item \textbf{Normalisations :} $T^{-3/2}$ et $T^{-2}$ remplacent le $T^{-1}$ du cas stationnaire. $Y_t$ est d'ordre $\sqrt{t}$, donc $\sum_t Y_{t-1}$ est d'ordre $T^{3/2}$ et $\sum_t Y_{t-1}^2$ d'ordre $T^2$.\newline
+
+\item \textbf{Limites aléatoires :} dans le cas stationnaire, $T^{-1} \sum_t Y_{t-1}^2$ converge vers une \textbf{constante}, $\gamma(0)$ (loi des grands nombres). Ici, la limite $\sigma^2 \int_0^1 W(r)^2\,dr$ est une variable aléatoire : la marche aléatoire ne « oublie » pas ses premières valeurs, et l'information ne se moyenne pas.\newline
+
+\item \textbf{Le cas (b) est différent :} $\sum_t Y_{t-1} \varepsilon_t$ n'est pas une intégrale de $X_T$ en $dr$, mais une somme de produits de $X_T$ par ses propres accroissements. Le théorème de l'application continue ne suffit pas : il faut un calcul direct (transparent suivant), qui conduit à l'intégrale stochastique.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Preuve de (b)}
+
+\begin{itemize}
+
+\item En élevant $Y_t = Y_{t-1} + \varepsilon_t$ au carré :
+  \[
+  Y_t^2 = Y_{t-1}^2 + 2 Y_{t-1} \varepsilon_t + \varepsilon_t^2
+  \quad \Longrightarrow \quad
+  Y_{t-1} \varepsilon_t = \frac{1}{2} \left( Y_t^2 - Y_{t-1}^2 - \varepsilon_t^2 \right)
+  \]
+
+\item En sommant de $t = 1$ à $T$, la somme des $Y_t^2 - Y_{t-1}^2$ se télescope ($Y_0 = 0$) :
+  \[
+  T^{-1} \sum_{t=1}^T Y_{t-1} \varepsilon_t = \frac{1}{2} \left( \frac{Y_T^2}{T} - \frac{1}{T} \sum_{t=1}^T \varepsilon_t^2 \right)
+  \]
+
+\item $Y_T / \sqrt{T} = \sigma X_T(1) \xrightarrow{d} \sigma W(1)$, et $\frac{1}{T} \sum \varepsilon_t^2 \xrightarrow{p} \sigma^2$ (loi des grands nombres), d'où la limite $\frac{\sigma^2}{2} \left( W(1)^2 - 1 \right)$.\newline
+
+\item La limite est une loi du $\chi^2(1)$ recentrée : elle est \textbf{asymétrique}, et négative avec probabilité $P(\chi^2(1) < 1) \approx 0{,}68$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Une intégrale stochastique (1/2)}
+
+\begin{itemize}
+
+\item Avec $r_t = t/T$, on a $X_T(r_t) = Y_t / (\sigma\sqrt{T})$ et $X_T(r_t) - X_T(r_{t-1}) = \varepsilon_t / (\sigma\sqrt{T})$, donc :
+  \[
+  T^{-1} \sum_{t=1}^T Y_{t-1} \varepsilon_t = \sigma^2 \sum_{t=1}^T X_T(r_{t-1}) \left[ X_T(r_t) - X_T(r_{t-1}) \right]
+  \]
+
+\item C'est une somme de Riemann pour $\int_0^1 W(r)\, dW(r)$, dont l'intégrande est pris au \textbf{point gauche} de chaque intervalle : $Y_{t-1}$ est connu avant $\varepsilon_t$.\newline
+
+\item La limite de ces sommes définit l'\textbf{intégrale stochastique d'Itô} (admis). Avec le théorème de Donsker, (b) se lit :
+  \[
+  T^{-1} \sum_{t=1}^T Y_{t-1} \varepsilon_t \xrightarrow{d} \sigma^2 \int_0^1 W(r)\, dW(r)
+  \]
+
+\item Reste à calculer cette intégrale : le calcul ordinaire, $\int_0^1 f\, df = \frac{1}{2} f(1)^2$ pour $f$ dérivable nulle en 0, ne s'applique pas.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Une intégrale stochastique (2/2)}
+
+\begin{itemize}
+
+\item En notant $\Delta W_t = W(r_t) - W(r_{t-1})$, le télescopage de la preuve de (b) donne :
+  \[
+  \sum_{t=1}^T W(r_{t-1})\, \Delta W_t = \frac{1}{2} \Big( W(1)^2 - \sum_{t=1}^T (\Delta W_t)^2 \Big)
+  \quad \text{et} \quad
+  \sum_{t=1}^T (\Delta W_t)^2 \xrightarrow{p} 1
+  \]
+  Chaque $(\Delta W_t)^2$ a pour espérance $1/T$ : c'est la \textbf{variation quadratique} du brownien, nulle pour une fonction dérivable.
+
+\end{itemize}
+
+\begin{proposition}[Formule d'Itô]
+\[
+\int_0^1 W(r)\, dW(r) = \frac{1}{2} \left( W(1)^2 - 1 \right), \qquad \text{soit } d(W^2) = 2 W\, dW + dr.
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item Le point d'évaluation compte : avec la moyenne des deux extrémités, $\sum \frac{1}{2}\left(W(r_{t-1}) + W(r_t)\right) \Delta W_t = \frac{1}{2} W(1)^2$ exactement (intégrale de Stratonovich).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Retour sur la régression fallacieuse}
+
+\begin{itemize}
+
+\item Soient $X_t$ et $Y_t$ deux marches aléatoires indépendantes, d'innovations de variances $\sigma_X^2$ et $\sigma_Y^2$, et $W_X$, $W_Y$ deux mouvements browniens indépendants. On note $\underline{W}(r) = W(r) - \int_0^1 W(s)\,ds$ le mouvement brownien \textbf{centré}.\newline
+
+\item L'estimateur des MCO s'écrit avec les séries centrées. Par le même argument que pour (c) et (d), appliqué au couple $(X_T, Y_T)$ :
+  \[
+  \hat{\beta} = \frac{T^{-2} \sum_t (X_t - \bar{X})(Y_t - \bar{Y})}{T^{-2} \sum_t (X_t - \bar{X})^2}
+  \xrightarrow{d} \frac{\sigma_Y}{\sigma_X} \cdot \frac{\int_0^1 \underline{W}_X(r) \underline{W}_Y(r)\, dr}{\int_0^1 \underline{W}_X(r)^2\, dr}
+  \]
+
+\item La limite est une \textbf{variable aléatoire} : $\hat{\beta}$ ne converge pas vers $0$.\newline
+
+\item La variance résiduelle $s^2$ est d'ordre $T$ (le résidu est intégré), et $\sum (X_t - \bar{X})^2$ d'ordre $T^2$ : la statistique $t = \hat{\beta} \big/ \sqrt{s^2 / \sum (X_t - \bar{X})^2}$ est d'ordre $\sqrt{T}$ et diverge.
+
+\item La dernière section montre quand une telle régression a un sens : la \textbf{cointégration}.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{L'AR(1) avec racine unitaire}
+%==============================================================================
+
+\begin{frame}{L'estimateur des MCO quand $\phi = 1$}
+
+\begin{itemize}
+
+\item On estime $Y_t = \phi Y_{t-1} + \varepsilon_t$ par les MCO (l'EMV conditionnel du chapitre 3) alors que $\phi = 1$ :
+  \[
+  \hat{\phi} - 1 = \frac{\sum_{t=1}^T Y_{t-1} \varepsilon_t}{\sum_{t=1}^T Y_{t-1}^2}
+  \quad \Longrightarrow \quad
+  T(\hat{\phi} - 1) = \frac{T^{-1} \sum_{t=1}^T Y_{t-1} \varepsilon_t}{T^{-2} \sum_{t=1}^T Y_{t-1}^2}
+  \]
+
+\item Le numérateur et le dénominateur convergent conjointement, par (b) et (d).
+
+\end{itemize}
+
+\begin{theorem}[Dickey et Fuller, 1979]
+Sous $\phi = 1$ :
+\[
+T(\hat{\phi} - 1) \xrightarrow{d} \frac{\int_0^1 W(r)\, dW(r)}{\int_0^1 W(r)^2\, dr} = \frac{\frac{1}{2}\left( W(1)^2 - 1 \right)}{\int_0^1 W(r)^2\, dr}
+\]
+\end{theorem}
+
+\begin{itemize}
+
+\item Cette loi ne dépend pas de $\sigma^2$ : elle peut être tabulée une fois pour toutes.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Superconvergence et asymétrie}
+
+\begin{itemize}
+
+\item \textbf{Superconvergence :} $\hat{\phi} - 1$ est d'ordre $1/T$, contre $1/\sqrt{T}$ dans le cas stationnaire. L'estimateur converge \textbf{plus vite} : la variabilité de $Y_{t-1}$, qui croît avec $t$, rend l'information plus abondante.\newline
+
+\item \textbf{Asymétrie :} le dénominateur est positif, et le numérateur est négatif avec probabilité $P(\chi^2(1) < 1) \approx 0{,}68$. Donc $\hat{\phi} < 1$ dans environ deux cas sur trois (0,683 par simulation).\newline
+
+\item \textbf{Biais :} $\hat{\phi}$ sous-estime $\phi = 1$ en moyenne. Avec une constante et $T = 100$, une simulation donne $\E[\hat{\phi}] \approx 0{,}95$.\newline
+
+\item \textbf{Conséquence :} on ne peut pas construire d'intervalle de confiance ou de test sur $\phi$ avec la loi normale au voisinage de $\phi = 1$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{La statistique de Student}
+
+\begin{itemize}
+
+\item La statistique de Student du test de $H_0 : \phi = 1$ est :
+  \[
+  t = \frac{\hat{\phi} - 1}{\hat{\sigma}_{\hat{\phi}}}, \qquad
+  \hat{\sigma}_{\hat{\phi}}^2 = \frac{s^2}{\sum_{t=1}^T Y_{t-1}^2}, \qquad
+  s^2 = \frac{1}{T-1} \sum_{t=1}^T (Y_t - \hat{\phi} Y_{t-1})^2
+  \]
+
+\item Avec les normalisations précédentes, $t = T(\hat{\phi} - 1) \cdot \left( T^{-2} \sum_{t} Y_{t-1}^2 \right)^{1/2} / s$, et $s^2 \xrightarrow{p} \sigma^2$ (superconvergence de $\hat{\phi}$).
+
+\end{itemize}
+
+\begin{proposition}
+Sous $\phi = 1$ :
+\[
+t \xrightarrow{d} \frac{\int_0^1 W(r)\, dW(r)}{\left( \int_0^1 W(r)^2\, dr \right)^{1/2}}
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item Cette loi n'est pas $N(0,1)$ : elle est décalée vers la gauche (quantile à 5\,\% : $-1{,}95$ au lieu de $-1{,}645$).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Loi de la statistique de Student sous $\phi = 1$}
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+    width=0.85\linewidth,
+    height=5.8cm,
+    xmin=-5, xmax=3, ymin=0, ymax=0.55,
+    xtick={-5,-4,-3,-2,-1,0,1,2,3},
+    ytick={0,0.2,0.4},
+    xlabel={$t$},
+    tick label style={font=\scriptsize},
+    label style={font=\scriptsize},
+    legend style={font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+]
+\addplot[darkblue, very thick, smooth] coordinates {(-5.0,0.0000) (-4.9,0.0000) (-4.8,0.0000) (-4.7,0.0000) (-4.6,0.0000) (-4.5,0.0000) (-4.4,0.0000) (-4.3,0.0000) (-4.2,0.0000) (-4.1,0.0000) (-4.0,0.0002) (-3.9,0.0004) (-3.8,0.0010) (-3.7,0.0016) (-3.6,0.0021) (-3.5,0.0025) (-3.4,0.0029) (-3.3,0.0035) (-3.2,0.0047) (-3.1,0.0069) (-3.0,0.0100) (-2.9,0.0136) (-2.8,0.0177) (-2.7,0.0229) (-2.6,0.0294) (-2.5,0.0377) (-2.4,0.0480) (-2.3,0.0604) (-2.2,0.0746) (-2.1,0.0911) (-2.0,0.1105) (-1.9,0.1325) (-1.8,0.1565) (-1.7,0.1827) (-1.6,0.2111) (-1.5,0.2407) (-1.4,0.2701) (-1.3,0.2987) (-1.2,0.3271) (-1.1,0.3562) (-1.0,0.3854) (-0.9,0.4116) (-0.8,0.4303) (-0.7,0.4367) (-0.6,0.4283) (-0.5,0.4082) (-0.4,0.3847) (-0.3,0.3646) (-0.2,0.3494) (-0.1,0.3363) (0.0,0.3220) (0.1,0.3056) (0.2,0.2877) (0.3,0.2696) (0.4,0.2510) (0.5,0.2307) (0.6,0.2086) (0.7,0.1886) (0.8,0.1727) (0.9,0.1589) (1.0,0.1443) (1.1,0.1277) (1.2,0.1100) (1.3,0.0942) (1.4,0.0814) (1.5,0.0704) (1.6,0.0605) (1.7,0.0513) (1.8,0.0427) (1.9,0.0352) (2.0,0.0285) (2.1,0.0226) (2.2,0.0176) (2.3,0.0137) (2.4,0.0107) (2.5,0.0084) (2.6,0.0069) (2.7,0.0058) (2.8,0.0046) (2.9,0.0035) (3.0,0.0027)};
+\addlegendentry{sans constante}
+\addplot[darkgreen, very thick, smooth] coordinates {(-5.0,0.0002) (-4.9,0.0002) (-4.8,0.0001) (-4.7,0.0002) (-4.6,0.0004) (-4.5,0.0006) (-4.4,0.0008) (-4.3,0.0015) (-4.2,0.0023) (-4.1,0.0032) (-4.0,0.0048) (-3.9,0.0075) (-3.8,0.0115) (-3.7,0.0164) (-3.6,0.0220) (-3.5,0.0279) (-3.4,0.0345) (-3.3,0.0440) (-3.2,0.0580) (-3.1,0.0752) (-3.0,0.0943) (-2.9,0.1165) (-2.8,0.1440) (-2.7,0.1760) (-2.6,0.2101) (-2.5,0.2455) (-2.4,0.2817) (-2.3,0.3190) (-2.2,0.3586) (-2.1,0.3995) (-2.0,0.4366) (-1.9,0.4641) (-1.8,0.4859) (-1.7,0.5052) (-1.6,0.5138) (-1.5,0.5058) (-1.4,0.4848) (-1.3,0.4575) (-1.2,0.4286) (-1.1,0.3957) (-1.0,0.3549) (-0.9,0.3126) (-0.8,0.2762) (-0.7,0.2446) (-0.6,0.2169) (-0.5,0.1942) (-0.4,0.1753) (-0.3,0.1544) (-0.2,0.1317) (-0.1,0.1106) (0.0,0.0923) (0.1,0.0773) (0.2,0.0646) (0.3,0.0536) (0.4,0.0442) (0.5,0.0363) (0.6,0.0292) (0.7,0.0229) (0.8,0.0180) (0.9,0.0140) (1.0,0.0104) (1.1,0.0074) (1.2,0.0055) (1.3,0.0042) (1.4,0.0035) (1.5,0.0030) (1.6,0.0025) (1.7,0.0017) (1.8,0.0010) (1.9,0.0006) (2.0,0.0006) (2.1,0.0004) (2.2,0.0002) (2.3,0.0001) (2.4,0.0001) (2.5,0.0002) (2.6,0.0001) (2.7,0.0000) (2.8,0.0000) (2.9,0.0000) (3.0,0.0000)};
+\addlegendentry{avec constante}
+\addplot[darkred, thick, dashed, domain=-5:3, samples=100] {exp(-x^2/2)/sqrt(2*pi)};
+\addlegendentry{$N(0,1)$}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\vspace{-6pt}
+{\small Densités simulées ($T = 1000$, 20\,000 tirages). Ajouter une constante à la régression décale encore la loi vers la gauche.}
+
+\end{frame}
+
+\begin{frame}{Termes déterministes : le cas avec constante}
+
+\begin{itemize}
+
+\item On estime $Y_t = c + \phi Y_{t-1} + \varepsilon_t$ (la série n'a pas de raison d'être centrée), alors que $Y_t = Y_{t-1} + \varepsilon_t$.
+
+\item Par le théorème de Frisch-Waugh-Lovell, $\hat{\phi}$ est l'estimateur de la régression sur les séries centrées :
+  \[
+  T(\hat{\phi} - 1) = \frac{T^{-1} \sum_t Y_{t-1} \varepsilon_t - \left( T^{-3/2} \sum_t Y_{t-1} \right) \left( T^{-1/2} \sum_t \varepsilon_t \right)}{T^{-2} \sum_t Y_{t-1}^2 - \left( T^{-3/2} \sum_t Y_{t-1} \right)^2}
+  \]
+
+\end{itemize}
+
+\begin{proposition}
+Avec (a) à (d), et $\underline{W} = W - \int_0^1 W(s)\,ds$ le mouvement brownien centré :
+\[
+T(\hat{\phi} - 1) \xrightarrow{d} \frac{\int_0^1 \underline{W}(r)\, dW(r)}{\int_0^1 \underline{W}(r)^2\, dr}
+\qquad \text{où} \quad \int_0^1 \underline{W}\, dW = \tfrac{1}{2}\left( W(1)^2 - 1 \right) - W(1) \int_0^1 W
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item La constante estimée remplace $W$ par $\underline{W}$ : la loi limite \textbf{change}, il faut une table par spécification.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Trois spécifications, trois tables}
+
+\begin{center}
+\small
+\begin{tabular}{llccc}
+\hline
+Régression estimée & Statistique & 1\,\% & 5\,\% & 10\,\% \\
+\hline
+$\Delta Y_t = \rho Y_{t-1} + \varepsilon_t$ & $T\hat{\rho}$ & $-13{,}8$ & $-8{,}1$ & $-5{,}7$ \\
+ & $t$ & $-2{,}58$ & $-1{,}95$ & $-1{,}62$ \\
+$\Delta Y_t = c + \rho Y_{t-1} + \varepsilon_t$ & $T\hat{\rho}$ & $-20{,}7$ & $-14{,}1$ & $-11{,}3$ \\
+ & $t$ & $-3{,}43$ & $-2{,}86$ & $-2{,}57$ \\
+$\Delta Y_t = c + \delta t + \rho Y_{t-1} + \varepsilon_t$ & $T\hat{\rho}$ & $-29{,}5$ & $-21{,}8$ & $-18{,}3$ \\
+ & $t$ & $-3{,}96$ & $-3{,}41$ & $-3{,}12$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\begin{itemize}
+
+\item On écrit la régression en différence, $\rho = \phi - 1$ : $H_0 : \rho = 0$ contre $H_1 : \rho < 0$. Valeurs critiques asymptotiques (Fuller, 1976), retrouvées par simulation.\newline
+
+\item \textbf{Choix de la spécification :} elle dépend de l'alternative. Série sans tendance apparente : constante (stationnarité autour d'une moyenne). Série tendancielle : constante et tendance (stationnarité autour d'une tendance déterministe).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Dickey-Fuller augmenté}
+
+\begin{itemize}
+
+\item Si $\Delta Y_t$ est un AR($p - 1$) stationnaire, $Y_t$ est un AR($p$) avec racine unitaire. On ajoute des retards de $\Delta Y_t$ :
+  \[
+  \Delta Y_t = c + \rho Y_{t-1} + \sum_{i=1}^{p-1} \gamma_i \Delta Y_{t-i} + \varepsilon_t
+  \]
+
+\end{itemize}
+
+\begin{theorem}[Admis]
+La statistique $t$ de $\hat{\rho}$ a la \textbf{même} loi limite que sans retards : on utilise les mêmes tables. La statistique $T\hat{\rho}$ doit être divisée par $1 - \sum_i \hat{\gamma}_i$.
+\end{theorem}
+
+\begin{itemize}
+
+\item Les retards $\Delta Y_{t-i}$ sont stationnaires : leurs coefficients sont asymptotiquement normaux, et les tests du chapitre 3 s'appliquent à eux.
+
+\item \textbf{Choix de $p$ :} critères d'information (chapitre 3), ou démarche du général au particulier. On vérifie que les résidus sont un bruit blanc (Ljung-Box).
+
+\item Pour un ARMA, il faut laisser $p$ croître avec $T$ (Said et Dickey, 1984).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Dickey-Fuller sous l'alternative}
+
+\begin{itemize}
+
+\item Sous $H_1$, $|\phi| < 1$ : $Y_t$ est stationnaire, et $\hat{\phi}$ converge vers $\phi$ à la vitesse $\sqrt{T}$ (chapitre 3). Dans
+  \[
+  T(\hat{\phi} - 1) = T(\phi - 1) + T(\hat{\phi} - \phi)
+  \]
+  le premier terme, négatif, est d'ordre $T$ ; le second n'est que d'ordre $\sqrt{T}$.
+
+\item L'écart type estimé de $\hat{\phi}$ est proche de $\sqrt{(1 - \phi^2)/T}$, donc $t \approx -\sqrt{T}\, \sqrt{(1 - \phi)/(1 + \phi)}$.
+
+\end{itemize}
+
+\begin{proposition}
+Sous $H_1$, avec ou sans constante, $T(\hat{\phi} - 1) \to -\infty$ (vitesse $T$) et $t \to -\infty$ (vitesse $\sqrt{T}$). Pour toute valeur critique, la probabilité de rejet tend vers $1$ : le test est \textbf{convergent}.
+\end{proposition}
+
+\begin{itemize}
+
+\item La divergence est lente près de $1$ : pour $\phi = 0{,}95$, $t \approx -0{,}16\sqrt{T}$, qui n'atteint en moyenne la valeur critique $-2{,}86$ que vers $T = 320$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Puissance du test de Dickey-Fuller}
+
+\begin{itemize}
+
+\item Fréquence de rejet à 5\,\% du test $t$ avec constante quand $Y_t = \phi Y_{t-1} + \varepsilon_t$ est \textbf{stationnaire} (5000 tirages) :
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+ & $\phi = 0{,}5$ & $\phi = 0{,}8$ & $\phi = 0{,}9$ & $\phi = 0{,}95$ & $\phi = 0{,}99$ \\
+\hline
+$T = 100$ & 100\,\% & 89\,\% & 36\,\% & 14\,\% & 6\,\% \\
+$T = 200$ & 100\,\% & 100\,\% & 88\,\% & 34\,\% & 7\,\% \\
+$T = 500$ & 100\,\% & 100\,\% & 100\,\% & 97\,\% & 12\,\% \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.3cm}
+
+\item Contre une alternative \textbf{proche de la racine unitaire}, le test a peu de puissance : avec 100 observations, un AR(1) avec $\phi = 0{,}95$ n'est détecté que dans 14\,\% des cas.\newline
+
+\item Ne pas rejeter $H_0$ ne prouve donc pas que la série est intégrée. D'où l'intérêt de tests dont l'hypothèse nulle est la \textbf{stationnarité} (KPSS, plus loin).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{La puissance dépend de $T(1 - \phi)$}
+
+\begin{itemize}
+
+\item Même test, contre $\phi = 1 - c/T$ (5000 tirages) :
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+ & $T = 100$ & $T = 200$ & $T = 500$ & $T = 1000$ \\
+\hline
+$c = 5$ & 14\,\% & 13\,\% & 12\,\% & 13\,\% \\
+$c = 10$ & 37\,\% & 35\,\% & 34\,\% & 32\,\% \\
+$c = 20$ & 90\,\% & 88\,\% & 87\,\% & 87\,\% \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.2cm}
+
+\item À $c = T(1 - \phi)$ fixé, la puissance ne dépend presque pas de $T$. Contre ces \textbf{alternatives locales}, $T(\hat{\phi} - 1)$ et $t$ ont des lois limites non dégénérées, écrites avec un processus d'Ornstein-Uhlenbeck (Phillips, 1987 ; Chan et Wei, 1987, admis) : la puissance limite est strictement inférieure à $1$.
+
+\item \textbf{Interprétation :} la demi-vie d'un choc est d'environ $0{,}69/(1 - \phi)$ périodes : l'échantillon en contient $T(1 - \phi)/0{,}69 \approx 1{,}4\, c$. C'est le nombre de retours vers la moyenne observables qui compte, pas le nombre d'observations.
+
+\item Doubler $T$ ne sert à rien si $1 - \phi$ est deux fois plus petit : à puissance égale, $\phi = 0{,}99$ demande cinq fois plus d'observations que $\phi = 0{,}95$.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{Variance de long terme}
+%==============================================================================
+
+\begin{frame}{Variance de long terme}
+
+\begin{definition}[Variance de long terme]
+Soit $u_t = \psi(L) \varepsilon_t = \sum_{j \geq 0} \psi_j \varepsilon_{t-j}$ un processus linéaire stationnaire, avec $(\varepsilon_t)$ i.i.d. de variance $\sigma^2$. Sa variance de long terme est :
+\[
+\lambda^2 = \sum_{h=-\infty}^{+\infty} \gamma(h) = g_u(1) = \sigma^2 \psi(1)^2 = 2\pi f_u(0)
+\]
+\end{definition}
+
+\begin{itemize}
+
+\item C'est la valeur en 1 de la fonction génératrice des autocovariances (chapitre 2), et la limite de $\Var\left(T^{-1/2} \sum_{t=1}^T u_t\right)$.\newline
+
+\item \textbf{Exemple :} pour un AR(1), $\lambda^2 = \sigma^2/(1 - \phi)^2$ alors que $\gamma(0) = \sigma^2/(1 - \phi^2)$. Avec $\phi = 0{,}5$ : $\lambda^2 = 4\sigma^2$ et $\gamma(0) \approx 1{,}33\,\sigma^2$.\newline
+
+\item Si $u_t$ est autocorrélé, les sommes partielles de $u_t$ varient selon $\lambda^2$, pas selon $\gamma(0)$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{TCL fonctionnel pour un processus linéaire}
+
+\begin{itemize}
+
+\item \textbf{Décomposition de Beveridge-Nelson :} si $\sum_j j |\psi_j| < \infty$,
+  \[
+  \psi(L) = \psi(1) + (1 - L) \tilde{\psi}(L), \qquad \tilde{\psi}_j = -\sum_{k > j} \psi_k
+  \]
+
+\item Donc $u_t = \psi(1) \varepsilon_t + \eta_{t-1} - \eta_t$ avec $\eta_t = -\tilde{\psi}(L) \varepsilon_t$ stationnaire, et la somme se télescope :
+  \[
+  \sum_{t=1}^{n} u_t = \psi(1) \sum_{t=1}^{n} \varepsilon_t + \eta_0 - \eta_n
+  \]
+
+\end{itemize}
+
+\begin{theorem}
+Après division par $\sqrt{T}$, le terme $\eta_0 - \eta_n$ est négligeable, et le théorème de Donsker donne :
+\[
+\frac{1}{\sqrt{T}} \sum_{t=1}^{\lfloor Tr \rfloor} u_t \Rightarrow \sigma \psi(1)\, W(r) = \lambda\, W(r)
+\]
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}{Dickey-Fuller avec des erreurs autocorrélées}
+
+\begin{itemize}
+
+\item Soit $Y_t = Y_{t-1} + u_t$ avec $u_t$ autocorrélé, et la régression de $Y_t$ sur $Y_{t-1}$ sans retards. La preuve de (b) donne :
+  \[
+  T^{-1} \sum_t Y_{t-1} u_t = \frac{1}{2} \left( \frac{Y_T^2}{T} - \frac{1}{T} \sum_t u_t^2 \right) \xrightarrow{d} \frac{1}{2} \left( \lambda^2 W(1)^2 - \gamma(0) \right)
+  \]
+
+\item Avec $T^{-2} \sum_t Y_{t-1}^2 \xrightarrow{d} \lambda^2 \int_0^1 W(r)^2 dr$ :
+
+\end{itemize}
+
+\begin{proposition}
+\[
+T(\hat{\phi} - 1) \xrightarrow{d} \frac{\int_0^1 W(r)\, dW(r) + \frac{1}{2}\left( 1 - \gamma(0)/\lambda^2 \right)}{\int_0^1 W(r)^2\, dr}
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item La variation quadratique des sommes partielles est $\lambda^2$, mais $\frac{1}{T}\sum u_t^2 \to \gamma(0)$ : cet écart crée le \textbf{paramètre de nuisance} $\gamma(0)/\lambda^2$, et les tables de Dickey-Fuller ne s'appliquent plus.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{La correction de Phillips-Perron}
+
+\begin{itemize}
+
+\item Deux remèdes :
+  \begin{itemize}
+  \item ajouter des retards de $\Delta Y_t$ dans la régression (ADF) ;
+  \item corriger la statistique avec des estimateurs de $\lambda^2$ et $\gamma(0)$ (Phillips et Perron, 1988).
+  \end{itemize}\vspace{0.3cm}
+
+\end{itemize}
+
+\begin{proposition}[Phillips et Perron, 1988]
+Si $\hat{\lambda}^2 \xrightarrow{p} \lambda^2$ et $\hat{\gamma}(0) \xrightarrow{p} \gamma(0)$ :
+\[
+Z_\rho = T(\hat{\phi} - 1) - \frac{\frac{1}{2}(\hat{\lambda}^2 - \hat{\gamma}(0))}{T^{-2} \sum_t Y_{t-1}^2} \xrightarrow{d} \frac{\int_0^1 W(r)\, dW(r)}{\int_0^1 W(r)^2\, dr}
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item La correction retire exactement le terme $\frac{1}{2}(1 - \gamma(0)/\lambda^2)$ du numérateur : on retrouve la loi de Dickey-Fuller et ses tables.\newline
+
+\item Il reste à estimer $\lambda^2$ (transparent suivant).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Estimation de la variance de long terme}
+
+\begin{itemize}
+
+\item Remplacer les $\gamma(h)$ par leurs estimateurs dans $\sum_h \gamma(h)$ ne marche pas : la somme des $2T - 1$ autocovariances estimées est \textbf{nulle} (elle vaut $\frac{1}{T}\left(\sum_t (Y_t - \bar{Y})\right)^2$).\newline
+
+\item \textbf{Estimateur de Newey-West} : on tronque la somme à $\ell$ retards et on pondère :
+  \[
+  \hat{\lambda}^2 = \hat{\gamma}(0) + 2 \sum_{h=1}^{\ell} \left( 1 - \frac{h}{\ell + 1} \right) \hat{\gamma}(h)
+  \]
+  Les poids de Bartlett garantissent $\hat{\lambda}^2 \geq 0$.\newline
+
+\item $\hat{\lambda}^2$ converge vers $\lambda^2$ si $\ell \to \infty$ et $\ell / T \to 0$. Une règle courante : $\ell = \left\lfloor 4 (T/100)^{2/9} \right\rfloor$.\newline
+
+\item Le choix de $\ell$ compte en échantillon fini : trop petit, $\hat{\lambda}^2$ ignore une partie de l'autocorrélation ; trop grand, il est très variable. Les tests qui utilisent $\hat{\lambda}^2$ (Phillips-Perron, KPSS) héritent de cette sensibilité.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{Tests du multiplicateur de Lagrange : Schmidt-Phillips et KPSS}
+%==============================================================================
+
+\begin{frame}{Le pont brownien}
+
+\begin{definition}[Pont brownien]
+$V(r) = W(r) - r\, W(1)$, pour $r \in [0,1]$.
+\end{definition}
+
+\begin{itemize}
+
+\item Il part de $0$ et y revient : $V(0) = V(1) = 0$.\newline
+
+\item Il est gaussien, d'espérance nulle et de variance $\Var[V(r)] = r(1 - r)$. En particulier :
+  \[
+  \E\left[ \int_0^1 V(r)^2\, dr \right] = \int_0^1 r(1 - r)\, dr = \frac{1}{6}
+  \]
+
+\item On notera $\underline{V} = V - \int_0^1 V(s)\, ds$ le pont brownien \textbf{centré}.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Sommes partielles de résidus centrés}
+
+\begin{proposition}
+Si $\frac{1}{\sqrt{T}} \sum_{t \leq \lfloor Tr \rfloor} u_t \Rightarrow \lambda W(r)$ et $\bar{u} = \frac{1}{T} \sum_{t=1}^T u_t$, alors
+\[
+\frac{1}{\sqrt{T}} \sum_{t=1}^{\lfloor Tr \rfloor} (u_t - \bar{u}) \Rightarrow \lambda V(r)
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item \textbf{Preuve :}
+  \[
+  \frac{1}{\sqrt{T}} \sum_{t=1}^{\lfloor Tr \rfloor} (u_t - \bar{u})
+  = \frac{1}{\sqrt{T}} \sum_{t=1}^{\lfloor Tr \rfloor} u_t - \frac{\lfloor Tr \rfloor}{T} \cdot \frac{1}{\sqrt{T}} \sum_{t=1}^{T} u_t
+  \Rightarrow \lambda \left( W(r) - r W(1) \right)
+  \]
+
+\item Le centrage force la somme partielle à revenir à $0$ en $t = T$ : c'est ce qui produit le pont.
+
+\item Ce résultat sert aux deux tests de cette section, qui reposent sur des sommes partielles de résidus.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Dickey-Fuller : une partie déterministe qui change de sens}
+
+\begin{itemize}
+
+\item Dans la régression $Y_t = c + \phi Y_{t-1} + \varepsilon_t$, le sens de $c$ dépend de l'hypothèse :
+  \begin{itemize}
+  \item sous $H_1$ ($|\phi| < 1$), $c$ fixe le \textbf{niveau} : $\E[Y_t] = c / (1 - \phi)$ ;
+  \item sous $H_0$ ($\phi = 1$), $c$ est une \textbf{dérive} : $Y_t = Y_0 + c\, t + \sum_{s \leq t} \varepsilon_s$ a une tendance linéaire.
+  \end{itemize}\vspace{0.3cm}
+
+\item De même, avec une tendance $c + \delta t$ : sous $H_1$ la série fluctue autour d'une tendance linéaire, sous $H_0$ elle a une tendance \textbf{quadratique}.\newline
+
+\item Conséquences :
+  \begin{itemize}
+  \item la loi de la statistique dépend des termes déterministes inclus (trois tables) ;
+  \item elle dépend aussi de leur vraie valeur : avec une constante dans la régression et une dérive non nulle sous $H_0$, la statistique $t$ redevient asymptotiquement normale (Hamilton, chapitre 17) ;
+  \item l'alternative « stationnaire autour d'une tendance » n'est pas emboîtée de façon naturelle avec l'hypothèse nulle.
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Une paramétrisation invariante}
+
+\begin{itemize}
+
+\item Schmidt et Phillips (1992) séparent la tendance de la dynamique :
+  \[
+  Y_t = \psi + \xi t + X_t, \qquad X_t = \phi X_{t-1} + \varepsilon_t
+  \]
+
+\item $\psi$ et $\xi$ sont le niveau et la pente de la tendance \textbf{sous les deux hypothèses} : seul $\phi$ change entre $H_0 : \phi = 1$ et $H_1 : |\phi| < 1$.\newline
+
+\item En remplaçant $X_t$ par $Y_t - \psi - \xi t$ dans l'équation de $X_t$ :
+  \[
+  Y_t = \underbrace{\psi(1 - \phi) + \phi \xi}_{c} + \underbrace{\xi(1 - \phi)}_{\delta}\, t + \phi Y_{t-1} + \varepsilon_t
+  \]
+  Les coefficients $c$ et $\delta$ de la régression de Dickey-Fuller sont des \textbf{fonctions de $\phi$}. Sous $H_0$, $\delta = 0$ et $c = \xi$ ; la régression de Dickey-Fuller ignore ces contraintes.\newline
+
+\item On teste $H_0 : \phi = 1$ par un test du \textbf{multiplicateur de Lagrange} : on n'estime le modèle que sous $H_0$ (chapitre 3).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Schmidt-Phillips : estimation sous $H_0$}
+
+\begin{itemize}
+
+\item Sous $H_0$, $\Delta Y_t = \xi + \varepsilon_t$. On estime la pente $\xi$ par la moyenne des différences, et l'on retire la tendance :
+  \[
+  \tilde{\xi} = \frac{1}{T-1} \sum_{t=2}^T \Delta Y_t = \frac{Y_T - Y_1}{T - 1}, \qquad
+  \tilde{S}_t = Y_t - Y_1 - \tilde{\xi}\, (t - 1)
+  \]
+
+\item Sous $H_0$, $\tilde{S}_t = \sum_{s=2}^t (\varepsilon_s - \bar{\varepsilon})$ : ce sont les sommes partielles d'un bruit blanc centré.\newline
+
+\item Elles valent $0$ en $t = 1$ et en $t = T$, et, par la proposition précédente :
+  \[
+  T^{-1/2}\, \tilde{S}_{\lfloor Tr \rfloor} \Rightarrow \sigma V(r)
+  \]
+
+\item \textbf{Statistiques :} on régresse $\Delta Y_t$ sur une constante et $\tilde{S}_{t-1}$. On note $\tilde{\phi}$ le coefficient de $\tilde{S}_{t-1}$, $\tilde{\rho} = T \tilde{\phi}$, et $\tilde{\tau}$ sa statistique de Student.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Schmidt-Phillips : loi limite}
+
+\begin{itemize}
+
+\item On note $a_t = \Delta Y_t - \tilde{\xi} = \Delta \tilde{S}_t$ (sous $H_0$, $a_t = \varepsilon_t - \bar{\varepsilon}$). Comme pour (b), avec $\tilde{S}_1 = \tilde{S}_T = 0$ :
+  \[
+  \sum_{t=2}^T \tilde{S}_{t-1} a_t = \frac{1}{2} \left( \tilde{S}_T^2 - \tilde{S}_1^2 - \sum_{t=2}^T a_t^2 \right) = -\frac{1}{2} \sum_{t=2}^T a_t^2
+  \]
+  donc $T^{-1} \sum_{t} \tilde{S}_{t-1} a_t \xrightarrow{p} -\sigma^2/2$ : le numérateur a une limite \textbf{déterministe}.\newline
+
+\item Le dénominateur, centré à cause de la constante, converge vers $\sigma^2 \int_0^1 \underline{V}(r)^2 dr$.
+
+\end{itemize}
+
+\begin{proposition}[Schmidt et Phillips, 1992]
+Sous $H_0$ :
+\[
+\tilde{\rho} \xrightarrow{d} -\frac{1}{2 \int_0^1 \underline{V}(r)^2\, dr}, \qquad
+\tilde{\tau} \xrightarrow{d} -\frac{1}{2 \left( \int_0^1 \underline{V}(r)^2\, dr \right)^{1/2}}
+\]
+\end{proposition}
+
+\end{frame}
+
+\begin{frame}{Schmidt-Phillips : propriétés}
+
+\begin{itemize}
+
+\item Les lois limites ne dépendent \textbf{ni de $\psi$ ni de $\xi$} : une seule table suffit, que la série ait une tendance ou non. Quantiles par simulation :
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+ & 1\,\% & 5\,\% & 10\,\% \\
+\hline
+$\tilde{\tau}$ & $-3{,}59$ & $-3{,}04$ & $-2{,}76$ \\
+$\tilde{\rho}$ & $-25{,}6$ & $-18{,}4$ & $-15{,}2$ \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.2cm}
+
+\item Les deux statistiques sont toujours \textbf{négatives} : l'identité du transparent précédent vaut pour toutes données, et le numérateur est $-\frac{1}{2}\sum a_t^2 < 0$. On rejette $H_0$ pour les valeurs fortement négatives.\newline
+
+\item Si $\varepsilon_t$ est autocorrélé, le numérateur tend vers $-\gamma(0)/2$ et le dénominateur fait apparaître $\lambda^2$ : on multiplie $\tilde{\rho}$ par $\hat{\lambda}^2 / \hat{\gamma}(0)$, comme pour Phillips-Perron.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Schmidt-Phillips sous l'alternative}
+
+\begin{itemize}
+
+\item L'identité du numérateur vaut sous les deux hypothèses : $\sum_t \tilde{S}_{t-1} a_t = -\frac{1}{2} \sum_t a_t^2$ (la constante n'y change rien, car $\sum_t a_t = 0$).
+
+\item Sous $H_1$, $Y_t = \psi + \xi t + X_t$ avec $X_t$ un AR(1) stationnaire :
+  \[
+  a_t = \Delta X_t - \frac{X_T - X_1}{T - 1}, \qquad
+  \tilde{S}_t = X_t - X_1 - \frac{t - 1}{T - 1} (X_T - X_1)
+  \]
+  Le numérateur vaut environ $-T\, \gamma(0)(1 - \phi)$, car $\frac{1}{T} \sum_t a_t^2 \to \Var[\Delta X_t] = 2\gamma(0)(1 - \phi)$.
+
+\item Toute la différence vient de la taille de $\tilde{S}_t$ :
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+ & $\tilde{S}_t$ & $\sum_t \tilde{S}_{t-1}^2$ & $\tilde{\rho} = T \tilde{\phi}$ \\
+\hline
+$H_0$ : somme de bruits blancs & ordre $\sqrt{T}$ & ordre $T^2$ & borné \\
+$H_1$ : $X_t$ stationnaire & ordre $1$ & ordre $T$ & ordre $T$ \\
+\hline
+\end{tabular}
+\end{center}
+
+\item Sous $H_1$, $\tilde{\phi}$ ne tend pas vers $0$ : $\tilde{\rho} \to -\infty$ à la vitesse $T$, $\tilde{\tau}$ à la vitesse $\sqrt{T}$. Le test est \textbf{convergent}.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{KPSS : modèle et hypothèses}
+
+\begin{itemize}
+
+\item Kwiatkowski, Phillips, Schmidt et Shin (1992) partent du \textbf{modèle de niveau local} du chapitre 4 :
+  \[
+  Y_t = \mu_t + u_t, \qquad \mu_t = \mu_{t-1} + \eta_t, \quad \eta_t \sim \text{i.i.d.}(0, \sigma_\eta^2)
+  \]
+  où $u_t$ est stationnaire.\newline
+
+\item \textbf{Hypothèses :}
+  \begin{itemize}
+  \item $H_0 : \sigma_\eta^2 = 0$. Le niveau $\mu_t$ est constant et $Y_t$ est \textbf{stationnaire} ;
+  \item $H_1 : \sigma_\eta^2 > 0$. $Y_t$ contient une marche aléatoire : il est \textbf{intégré}.
+  \end{itemize}\vspace{0.3cm}
+
+\item Les rôles sont inversés par rapport à Dickey-Fuller et Schmidt-Phillips : l'hypothèse nulle est la stationnarité.\newline
+
+\item $H_0$ est à la frontière de l'espace des paramètres ($\sigma_\eta^2 \geq 0$) : là encore, on construit un test du \textbf{multiplicateur de Lagrange}.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{KPSS : statistique}
+
+\begin{itemize}
+
+\item Sous $H_0$, on estime le modèle $Y_t = \mu + u_t$ :
+  \begin{itemize}
+  \item résidus $e_t = Y_t - \bar{Y}$ ;
+  \item sommes partielles $S_t = e_1 + \cdots + e_t$.
+  \end{itemize}\vspace{0.3cm}
+
+\item La statistique est :
+  \[
+  \text{KPSS} = \frac{T^{-2} \sum_{t=1}^T S_t^2}{\hat{\lambda}^2}
+  \]
+  avec $\hat{\lambda}^2$ l'estimateur de Newey-West de la variance de long terme de $u_t$, calculé sur les $e_t$.\newline
+
+\item \textbf{Intuition :} sous $H_0$, les sommes partielles de résidus restent d'ordre $\sqrt{T}$ ; si $Y_t$ contient une marche aléatoire, elles dérivent et la statistique est grande.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{KPSS : loi limite}
+
+\begin{itemize}
+
+\item Sous $H_0$, $e_t = u_t - \bar{u}$ : par la proposition sur les sommes partielles de résidus centrés, $T^{-1/2} S_{\lfloor Tr \rfloor} \Rightarrow \lambda V(r)$, et
+  \[
+  T^{-2} \sum_{t=1}^T S_t^2 = \frac{1}{T} \sum_{t=1}^T \left( \frac{S_t}{\sqrt{T}} \right)^2 \xrightarrow{d} \lambda^2 \int_0^1 V(r)^2\, dr
+  \]
+
+\end{itemize}
+
+\begin{proposition}[Kwiatkowski, Phillips, Schmidt et Shin, 1992]
+Sous $H_0$, si $\hat{\lambda}^2 \xrightarrow{p} \lambda^2$ :
+\[
+\text{KPSS} \xrightarrow{d} \int_0^1 V(r)^2\, dr
+\]
+\end{proposition}
+
+\begin{itemize}
+
+\item Valeurs critiques (on rejette pour les grandes valeurs) : $0{,}347$ (10\,\%), $0{,}463$ (5\,\%), $0{,}739$ (1\,\%).\newline
+
+\item Avec une tendance dans la régression, $V$ est remplacé par un pont brownien de second niveau : $0{,}119$, $0{,}146$, $0{,}216$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{KPSS : comportement sous l'alternative}
+
+\begin{itemize}
+
+\item Sous $H_1$, $Y_t$ est intégré : les résidus $e_t$ sont d'ordre $\sqrt{T}$ et les sommes partielles $S_t$ d'ordre $T^{3/2}$. Le numérateur $T^{-2} \sum S_t^2$ est d'ordre $T^2$.\newline
+
+\item L'estimateur $\hat{\lambda}^2$, qui somme $\ell$ autocovariances de $e_t$ chacune d'ordre $T$, est d'ordre $\ell\, T$.\newline
+
+\item La statistique est donc d'ordre $T / \ell$ et tend vers l'infini : le test est \textbf{convergent}, mais d'autant moins puissant que la fenêtre $\ell$ est grande.\newline
+
+\item À l'inverse, sous $H_0$ avec une forte autocorrélation (AR(1) avec $\phi$ proche de 1), $\hat{\lambda}^2$ sous-estime $\lambda^2$ en échantillon fini et le test rejette trop souvent.\newline
+
+\item Les deux familles de tests ont donc du mal avec les séries très persistantes : une racine proche de 1 et une racine unitaire se ressemblent sur un échantillon fini.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{En pratique}
+%==============================================================================
+
+\begin{frame}{Confronter les deux hypothèses nulles}
+
+\begin{itemize}
+
+\item On applique un test de racine unitaire (ADF, Schmidt-Phillips) \textbf{et} un test de stationnarité (KPSS) :
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+ & KPSS ne rejette pas & KPSS rejette \\
+\hline
+Racine unitaire rejetée & stationnaire & contradiction \\
+Racine unitaire non rejetée & non concluant & intégrée \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.3cm}
+
+\item Les cas « stationnaire » et « intégrée » sont des conclusions \textbf{confirmées} par deux tests d'hypothèses nulles opposées.\newline
+
+\item Le cas \textbf{non concluant} est typique d'une série persistante et d'un échantillon court : aucun test n'a assez de puissance.\newline
+
+\item Le cas \textbf{contradictoire} peut signaler une rupture, une non-linéarité, ou une mauvaise spécification des termes déterministes.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exemple : ADF et KPSS sur trois séries simulées}
+
+\begin{itemize}
+
+\item Trois séries de $T = 200$ observations ; ADF avec constante (retards choisis par AIC), KPSS avec constante (fenêtre de Newey-West automatique) :
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Série & ADF & $p$-value & KPSS & $p$-value \\
+\hline
+Marche aléatoire & $-1{,}12$ & 0,71 & 1,769 & $< 0{,}01$ \\
+AR(1), $\phi = 0{,}5$ & $-9{,}09$ & $< 0{,}01$ & 0,447 & 0,06 \\
+AR(1), $\phi = 0{,}95$ & $-2{,}79$ & 0,06 & 0,425 & 0,07 \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.3cm}
+
+\item \textbf{Marche aléatoire :} ADF ne rejette pas, KPSS rejette : série intégrée.\newline
+
+\item \textbf{AR(1), $\phi = 0{,}5$ :} ADF rejette, KPSS ne rejette pas (de peu) : série stationnaire.\newline
+
+\item \textbf{AR(1), $\phi = 0{,}95$ :} aucun des deux tests ne rejette à 5\,\% : non concluant, alors que la série est stationnaire. C'est le manque de puissance vu plus haut.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{Cointégration : sauver les régressions entre variables intégrées}
+%==============================================================================
+
+\begin{frame}{Peut-on sauver la régression ?}
+
+\begin{itemize}
+
+\item En introduction : si $X_t$ et $Y_t$ sont deux marches aléatoires indépendantes, la régression de $Y_t$ sur $X_t$ est \textbf{fallacieuse} ($\hat{\beta}$ ne converge pas, $t$ diverge, $R^2$ aléatoire).\newline
+
+\item Trois situations :
+  \begin{itemize}
+  \item \textbf{Régression en différences}, $\Delta Y_t = a + b\, \Delta X_t + u_t$ : les variables sont stationnaires et l'inférence usuelle s'applique. Mais on perd la relation entre les \textbf{niveaux}, c'est-à-dire le long terme.
+  \item $Y_t - \beta X_t$ est I(1) pour tout $\beta$ : aucune relation de long terme, la régression en niveaux est fallacieuse.
+  \item Il existe $\beta$ tel que $Y_t - \beta X_t$ soit \textbf{stationnaire} : les deux séries ne peuvent s'écarter durablement l'une de l'autre, et la régression en niveaux a un sens.
+  \end{itemize}\vspace{0.3cm}
+
+\item La troisième situation est la \textbf{cointégration} (Engle et Granger, 1987). Elle permet de modéliser à la fois le long terme (les niveaux) et le court terme (les différences).
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Cointégration}
+
+\begin{definition}[Cointégration]
+Deux séries $X_t$ et $Y_t$, intégrées d'ordre 1, sont \textbf{cointégrées} s'il existe $\beta$ tel que $z_t = Y_t - \beta X_t$ soit stationnaire. $Y_t = \mu + \beta X_t$ est la \textbf{relation de long terme} et $z_t - \mu$ l'écart à cette relation.
+\end{definition}
+
+\begin{itemize}
+
+\item \textbf{Tendance stochastique commune :} si $X_t = W_t + u_t$ et $Y_t = \beta W_t + v_t$, avec $W_t$ une marche aléatoire et $u_t$, $v_t$ stationnaires, alors $Y_t - \beta X_t = v_t - \beta u_t$ est stationnaire. Les deux séries suivent la même marche aléatoire.\newline
+
+\item \textbf{$\beta$ est unique :} pour $\beta' \neq \beta$, $Y_t - \beta' X_t = (\beta - \beta') X_t + z_t$ est I(1).\newline
+
+\item \textbf{Exemples :} consommation et revenu (en logarithmes), prix d'un même bien sur deux marchés, taux d'intérêt de maturités différentes.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Superconvergence de l'estimateur de cointégration}
+
+\begin{itemize}
+
+\item On régresse $Y_t$ sur $1$ et $X_t$. Avec $z_t$ stationnaire :
+  \[
+  T(\hat{\beta} - \beta) = \frac{T^{-1} \sum_t (X_t - \bar{X}) z_t}{T^{-2} \sum_t (X_t - \bar{X})^2}
+  \]
+  Le dénominateur converge en loi comme en (d), et le numérateur, produit d'une marche aléatoire et d'un processus stationnaire, comme en (b) : $T(\hat{\beta} - \beta)$ a une loi limite. $\hat{\beta}$ est \textbf{superconvergent} (Stock, 1987).\newline
+
+\item Écart type de $\hat{\beta}$ (2000 tirages ; $X_t$ marche aléatoire) :
+\begin{center}
+\small
+\begin{tabular}{lccccc}
+\hline
+$T$ & 50 & 100 & 200 & 500 & 1000 \\
+\hline
+Cointégré : $Y_t = 0{,}5 X_t + z_t$ & 0,172 & 0,097 & 0,050 & 0,021 & 0,010 \\
+\quad $T \times$ écart type & 8,6 & 9,7 & 10,1 & 10,6 & 10,3 \\
+Fallacieux : $Y_t$ indépendant de $X_t$ & 0,63 & 0,64 & 0,63 & 0,63 & 0,64 \\
+\hline
+\end{tabular}
+\end{center}
+
+\item \textbf{Intuition :} pour $\beta' \neq \beta$, le résidu est I(1) et sa somme des carrés croît comme $T^2$ ; les MCO repèrent $\beta$ très vite.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{L'inférence sur $\beta$ reste délicate}
+
+\begin{itemize}
+
+\item La loi limite de $T(\hat{\beta} - \beta)$ n'est en général \textbf{pas normale}, et elle est décentrée si $z_t$ est corrélé avec $\Delta X_t$, ce qui est la règle : $X_t$ et $Y_t$ sont déterminés ensemble.\newline
+
+\item Les erreurs $z_t$ sont de plus autocorrélées. Les statistiques $t$ de la régression en niveaux ne suivent ni la loi normale ni la loi de Student : on \textbf{ne} les utilise \textbf{pas}.\newline
+
+\item Des estimateurs corrigés rendent l'inférence sur $\beta$ possible (admis) :
+  \begin{itemize}
+  \item les \textbf{MCO dynamiques} (DOLS) ajoutent à la régression des avances et des retards de $\Delta X_t$ (Stock et Watson, 1993) ;
+  \item les \textbf{MCO modifiés} (FM-OLS) corrigent l'estimateur avec la variance de long terme (Phillips et Hansen, 1990).
+  \end{itemize}\vspace{0.3cm}
+
+\item Ce qui est sûr sans correction : $\hat{\beta}$ comme estimation ponctuelle, et l'usage des résidus $\hat{z}_t$ dans une seconde étape.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Modèle à correction d'erreur}
+
+\begin{theorem}[Représentation de Granger, admis]
+Si $X_t$ et $Y_t$ sont cointégrées, avec $z_t = Y_t - \mu - \beta X_t$, elles admettent une représentation à correction d'erreur (ECM) :
+\[
+\Delta Y_t = c + \alpha\, z_{t-1} + \sum_{i \geq 1} \gamma_i \Delta Y_{t-i} + \sum_{i \geq 0} \delta_i \Delta X_{t-i} + \varepsilon_t
+\]
+et une équation semblable pour $\Delta X_t$, l'un au moins des deux coefficients $\alpha$ étant non nul. Réciproquement, un tel modèle engendre des séries cointégrées.
+\end{theorem}
+
+\begin{itemize}
+
+\item Toutes les variables du modèle sont \textbf{stationnaires} : $\Delta Y_t$, $\Delta X_t$ et $z_{t-1}$.
+
+\item \textbf{Interprétation :} si $z_{t-1} > 0$, $Y$ est au-dessus de sa relation de long terme ; avec $\alpha < 0$, il y revient. $|\alpha|$ mesure la vitesse de retour, les $\gamma_i$, $\delta_i$ la dynamique de court terme.
+
+\item \textbf{Exemple :} si $Y_t = \mu + 0{,}5 X_t + z_t$ avec $z_t = 0{,}7 z_{t-1} + \varepsilon_t$, alors $\Delta Y_t = 0{,}5\, \Delta X_t - 0{,}3\, z_{t-1} + \varepsilon_t$.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{La méthode en deux étapes d'Engle et Granger}
+
+\begin{enumerate}
+
+\item \textbf{Relation de long terme :} MCO de $Y_t$ sur $1$ et $X_t$. On obtient $\hat{\beta}$ et les résidus $\hat{z}_t = Y_t - \hat{\mu} - \hat{\beta} X_t$.\newline
+
+\item \textbf{Test de cointégration} sur $\hat{z}_t$ (transparent suivant). Sans cointégration, on s'arrête : on modélise les différences.\newline
+
+\item \textbf{Dynamique de court terme :} MCO du modèle à correction d'erreur, avec $\hat{z}_{t-1}$ à la place de $z_{t-1}$ :
+  \[
+  \Delta Y_t = c + \alpha\, \hat{z}_{t-1} + \sum_{i \geq 1} \gamma_i \Delta Y_{t-i} + \sum_{i \geq 0} \delta_i \Delta X_{t-i} + \varepsilon_t
+  \]
+
+\end{enumerate}
+
+\begin{itemize}
+
+\item $\hat{\beta}$ étant superconvergent, $\hat{z}_{t-1} - z_{t-1}$ est d'ordre $1/T$ : à l'étape 3, tout se passe comme si $\beta$ était connu. Les régresseurs sont stationnaires et l'\textbf{inférence usuelle} (chapitre 3) s'applique à $\alpha$, aux $\gamma_i$ et aux $\delta_i$.\newline
+
+\item C'est en ce sens que la régression entre variables intégrées est \textbf{sauvée}.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Tester la cointégration}
+
+\begin{itemize}
+
+\item $H_0$ : pas de cointégration ($\hat{z}_t$ est I(1)) ; $H_1$ : cointégration. On calcule la statistique $t$ de Dickey-Fuller (ou ADF) sur les résidus : $\Delta \hat{z}_t = \rho\, \hat{z}_{t-1} + \cdots$\newline
+
+\item Les tables de Dickey-Fuller \textbf{ne conviennent pas} : $\hat{\beta}$ minimise la somme des carrés des résidus, donc rend $\hat{z}_t$ aussi « stationnaire » que possible, même sous $H_0$. Les valeurs critiques sont plus négatives :
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+ & 1\,\% & 5\,\% & 10\,\% \\
+\hline
+Dickey-Fuller avec constante & $-3{,}43$ & $-2{,}86$ & $-2{,}57$ \\
+Engle-Granger, deux variables & $-3{,}92$ & $-3{,}34$ & $-3{,}06$ \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.2cm}
+
+\item Valeurs obtenues par simulation, proches de celles de MacKinnon (1991). Elles deviennent encore plus négatives quand on ajoute des variables explicatives.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Exemple : la méthode d'Engle et Granger}
+
+\begin{itemize}
+
+\item Deux couples de séries de $T = 200$ observations : $Y_t = 2 + 0{,}5 X_t + z_t$, $z_t$ AR(1) avec $\phi = 0{,}7$ (cointégré), et deux marches aléatoires indépendantes (fallacieux) :
+\begin{center}
+\small
+\begin{tabular}{lcc}
+\hline
+ & Cointégré & Fallacieux \\
+\hline
+Étape 1 : $\hat{\beta}$ ($R^2$) & 0,519 (0,57) & 0,354 (0,29) \\
+Étape 2 : $t$ de Dickey-Fuller sur $\hat{z}_t$ & $-6{,}13$ & $-2{,}26$ \\
+Étape 3 : $\hat{\alpha}$ ($t$) & $-0{,}31$ ($-5{,}95$) & $-0{,}06$ ($-2{,}44$) \\
+\phantom{Étape 3 :} $\hat{\delta}_0$ ($t$) & 0,60 (8,84) & $-0{,}02$ ($-0{,}28$) \\
+\hline
+\end{tabular}
+\end{center}\vspace{0.2cm}
+
+\item \textbf{Cointégré :} $-6{,}13 < -3{,}34$, cointégration détectée ; $\hat{\alpha} \approx -0{,}3$ et $\hat{\delta}_0 \approx 0{,}5$, comme prévu.\newline
+
+\item \textbf{Fallacieux :} $-2{,}26 > -3{,}34$, pas de cointégration : on s'arrête à l'étape 2. Le $t$ de $\hat{\alpha}$ ($-2{,}44$) paraît significatif, mais sans cointégration $\hat{z}_t$ est I(1) et ce $t$ ne suit pas la loi $N(0,1)$ : c'est pourquoi on teste d'abord.\newline
+
+\item Le $R^2$ ne distingue pas les deux cas.
+
+\end{itemize}
+
+\end{frame}
+
+%==============================================================================
+\section{Conclusion}
+%==============================================================================
+
+\begin{frame}{Pour aller plus loin}
+
+\begin{itemize}
+
+\item \textbf{Tests plus puissants :} le test DF-GLS (Elliott, Rothenberg et Stock, 1996) retire les termes déterministes par une quasi-différence avant d'appliquer Dickey-Fuller ; il est proche de la puissance maximale possible contre les alternatives proches de 1.\newline
+
+\item \textbf{Ruptures :} une rupture de niveau ou de tendance dans une série stationnaire fait croire à une racine unitaire (Perron, 1989). Des tests autorisent une rupture à une date inconnue.\newline
+
+\item \textbf{Plus de deux séries :} il peut exister plusieurs relations de cointégration. On estime alors un modèle vectoriel à correction d'erreur (VECM), et le test de Johansen (1988) détermine leur nombre.\newline
+
+\item \textbf{Ordre d'intégration 2 :} on teste d'abord la racine unitaire sur $\Delta Y_t$, puis sur $Y_t$ (Dickey et Pantula, 1987). Des tests spécifiques traitent les racines unitaires saisonnières.
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}{Résumé}
+
+\begin{itemize}
+
+\item Le \textbf{TCL fonctionnel} et le \textbf{théorème de l'application continue} donnent les lois limites des sommes de marches aléatoires (intégrales du mouvement brownien) ; $\sum Y_{t-1}\varepsilon_t$ donne une \textbf{intégrale d'Itô}.
+
+\item Sous $\phi = 1$, $\hat{\phi}$ est \textbf{superconvergent} et ses statistiques ont des lois non standard, une par spécification des termes déterministes (Dickey-Fuller).
+
+\item Avec des erreurs autocorrélées : retards de $\Delta Y_t$ (ADF) ou correction par la \textbf{variance de long terme} (Phillips-Perron).
+
+\item Les tests du multiplicateur de Lagrange s'appuient sur le \textbf{pont brownien} : Schmidt-Phillips (racine unitaire, paramétrisation invariante de la tendance, une seule table) et KPSS (stationnarité).
+
+\item Les tests sont convergents, mais leur puissance dépend de $T(1 - \phi)$ : on confronte les deux hypothèses nulles.
+
+\item Régresser des séries intégrées les unes sur les autres produit des relations \textbf{fallacieuses}, sauf si elles sont \textbf{cointégrées} : la régression en niveaux estime alors la relation de long terme, et le modèle à correction d'erreur la dynamique de court terme (Engle et Granger).
+
+\end{itemize}
+
+\end{frame}
+
+\end{document}

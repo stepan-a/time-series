@@ -2,7 +2,9 @@
 
 Ces scripts produisent les données des figures et tableaux des transparents
 qui reposent sur des simulations. Leurs résultats sont recopiés en dur dans
-les fichiers =.tex= : les PDF se compilent sans Python. Chaque script décrit
+les fichiers =.tex=, ou, quand ils sont trop volumineux, écrits dans
+=cours/donnees/= (fichiers versionnés, lus par =pgfplots=) : les PDF se
+compilent sans Python. Chaque script décrit
 dans sa documentation le transparent qu'il alimente, le modèle simulé et la
 façon de reporter sa sortie dans le =.tex=. Les graines sont fixées : les
 scripts redonnent exactement les chiffres des transparents.
@@ -12,6 +14,9 @@ scripts redonnent exactement les chiffres des transparents.
 | =chapitre-2-prevision.py=       |        2 | Exemple : prévision d'un AR(2) à racines complexes ; Marche aléatoire : illustration |
 | =chapitre-3-ljung-box.py=       |        3 | Exemple : diagnostic sur un AR(2) simulé                                       |
 | =chapitre-3-racine-unitaire.py= |        3 | Le test de Student échoue en φ = 1                                             |
+| =chapitre-5-lois-limites.py=    |        5 | Valeurs critiques de Dickey-Fuller, KPSS, Schmidt-Phillips et Engle-Granger ; Loi de la statistique de Student sous φ = 1 |
+| =chapitre-5-illustrations.py=   |        5 | Régression fallacieuse ; Du bruit blanc au mouvement brownien ; Puissance du test de Dickey-Fuller ; Exemple : ADF et KPSS ; La puissance dépend de T(1 − φ) ; Superconvergence de l'estimateur de cointégration ; Exemple : la méthode d'Engle et Granger |
+| =chapitre-5-brownien.py=        |        5 | Quelques trajectoires du mouvement brownien ; Autosimilarité ; Non-dérivabilité : des sécantes de plus en plus courtes ; Non-dérivabilité et autosimilarité (écrit dans =cours/donnees/=) |
 
 Les autres graphiques du cours ne reposent pas sur des simulations : les
 courbes théoriques (autocorrélations, densités spectrales, triangle de
@@ -26,6 +31,9 @@ python3 chapitre-2-prevision.py
 python3 chapitre-3-ljung-box.py               # tableau seul
 python3 chapitre-3-ljung-box.py --puissance   # avec les taux de rejet (environ 20 s)
 python3 chapitre-3-racine-unitaire.py
+python3 chapitre-5-lois-limites.py
+python3 chapitre-5-illustrations.py
+python3 chapitre-5-brownien.py
 #+end_src
 
 Dépendances : =numpy=, =scipy= et =statsmodels=.

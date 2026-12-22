@@ -12,4 +12,5 @@
  - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-2.pdf][Chapitre 2]]. Modèles ARMA.
  - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-3.pdf][Chapitre 3]]. Estimation des modèles ARMA.
  - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-4.pdf][Chapitre 4]]. Modèles état-mesure et filtre de Kalman.
+ - [[https://le-mans.adjemian.eu/séries-temporelles/chapitre-5.pdf][Chapitre 5]]. Processus non stationnaires et tests de racine unitaire.
 \\
