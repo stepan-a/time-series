@@ -8,7 +8,7 @@
 MARIMO ?= marimo
 
 build/index.html: introduction.py $(wildcard public/*.csv)
-	$(MARIMO) export html-wasm introduction.py -o build --mode run --show-code -f
+	$(MARIMO) export html-wasm introduction.py -o build --mode run -f
 	@rm -f build/CLAUDE.md
 
 donnees:

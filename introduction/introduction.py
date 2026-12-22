@@ -52,9 +52,11 @@ def _(mo):
 
     Cette page est un *notebook* [marimo](https://marimo.io) : un fichier Python
     qui mélange du texte, du code et ses résultats. Elle s'exécute dans votre
-    navigateur, et les curseurs permettent de modifier les exemples ; le bouton
-    en haut à droite affiche le code. Pour la reprendre sur votre ordinateur,
-    installez Python, puis
+    navigateur, et les curseurs permettent de modifier les exemples. Le code
+    n'est pas affiché ici : il est dans le fichier
+    [`introduction.py`](https://github.com/stepan-a/time-series/blob/master/introduction/introduction.py)
+    du dépôt du cours. Pour exécuter la page sur votre ordinateur, et y voir
+    le code, installez Python, puis
 
     ```sh
     pip install marimo numpy pandas scipy matplotlib statsmodels
